@@ -86,6 +86,9 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer-hls:1.11.1")
     implementation("androidx.media3:media3-exoplayer-dash:1.11.1")
     implementation("androidx.media3:media3-ui:1.11.1")
+    // Media3's FFmpeg audio extension (Dolby Digital / Plus, DTS, TrueHD), built by .github/workflows/ffmpeg-audio-decoder.yml.
+    // Media3 finds it at run time; see app/libs/FFMPEG-NOTICE.txt for its licences.
+    implementation(fileTree("libs") { include("*.aar") })
     implementation("com.google.zxing:core:3.5.3")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")

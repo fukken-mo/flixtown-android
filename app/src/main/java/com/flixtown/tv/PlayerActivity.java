@@ -369,7 +369,10 @@ public class PlayerActivity extends Activity {
         // Xtream servers commonly redirect streams to another host, sometimes from http to https.
         DefaultHttpDataSource.Factory http=new DefaultHttpDataSource.Factory()
             .setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(15000).setReadTimeoutMs(20000);
-        player=new ExoPlayer.Builder(this,new DefaultRenderersFactory(this).setEnableDecoderFallback(true))
+        player=new ExoPlayer.Builder(this,new DefaultRenderersFactory(this).setEnableDecoderFallback(true)
+                // The TV's own decoders and Dolby/DTS passthrough first; when the TV can play neither (no Dolby
+                // decoder, no soundbar on), the bundled FFmpeg decoder turns the sound into ordinary stereo/PCM.
+                .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON))
             .setMediaSourceFactory(new DefaultMediaSourceFactory(new DefaultDataSource.Factory(this,http))).build();
         video.setPlayer(player);listenToAudio(player);
         applyPreferences(this,player);
