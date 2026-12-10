@@ -1,11 +1,11 @@
 PASS  signed in (demo) and reached Home past the profile picker
 
 == T Audio & Subtitles menu ==
-INFO  
-INFO  
-FAIL  T the Audio panel opened with every audio track
-FAIL  T the Subtitles panel opened with every subtitle track
-FAIL  T choosing a subtitle closes the panel and turns subtitles on
+INFO  picker Audio: English · Stereo · AAC|Spanish · Stereo · AAC|English · 5.1 · Dolby Digital|German · Stereo · DTS selected=0
+INFO  picker Subtitles: Off|English|French|Portuguese selected=0
+PASS  T the Audio panel opened with every audio track
+PASS  T the Subtitles panel opened with every subtitle track
+PASS  T choosing a subtitle closes the panel and turns subtitles on
 
 == D Dolby Digital Plus without a TV decoder ==
 INFO  audio tracks=eac3 6ch 48k en ok *selected | decoder=ffmpegLavc60.3.100-eac3 | output=pcm16 6ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[eac3]=none
@@ -21,12 +21,12 @@ PASS  S1 a normal end autoplays the next episode
 INFO  S2 outcome: next
 INFO  player error: Playback failed: ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ExoPlaybackException: Source error <- HttpDataSourceException: java.net.ProtocolException: unexpected end of stream <- ProtocolException: unexpected end of stream
 INFO  recovery: action=advance attempt=0 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=109 duration=120 episode=9102
-INFO  server: drop /ep.mkv range=bytes=23652092- at byte 27655767 (cut 27655767, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=27655767- at byte 27655767 (cut 27655767, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=27655767- at byte 27655767 (cut 27655767, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=27655767- at byte 27655767 (cut 27655767, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=27655767- at byte 27655767 (cut 27655767, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=27655767- at byte 27655767 (cut 27655767, size 30172575)
+INFO  server: drop /ep.mkv range=bytes=23651585- at byte 27653399 (cut 27653399, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=27653399- at byte 27653399 (cut 27653399, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=27653399- at byte 27653399 (cut 27653399, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=27653399- at byte 27653399 (cut 27653399, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=27653399- at byte 27653399 (cut 27653399, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=27653399- at byte 27653399 (cut 27653399, size 30172304)
 PASS  S2 a stream failure in the closing seconds still autoplays the next episode (no error card)
 
 == S3 the next episode is refused for 20 s ==
@@ -38,12 +38,12 @@ INFO  player error: Playback failed: ERROR_CODE_IO_BAD_HTTP_STATUS ExoPlaybackEx
 INFO  recovery: action=retry attempt=0 error=ERROR_CODE_IO_BAD_HTTP_STATUS position=0 duration=-9223372036854775 episode=9104
 INFO  recovery: action=retry attempt=1 error=ERROR_CODE_IO_BAD_HTTP_STATUS position=0 duration=-9223372036854775 episode=9104
 INFO  recovery: action=retry attempt=2 error=ERROR_CODE_IO_BAD_HTTP_STATUS position=0 duration=-9223372036854775 episode=9104
-INFO  server: refuse /ep.mkv range= (10.6 s left)
-INFO  server: refuse /ep.mkv range= (8.5 s left)
-INFO  server: refuse /ep.mkv range= (4.5 s left)
-INFO  server: refuse /ep.mkv range= (4.5 s left)
-INFO  server: refuse /ep.mkv range= (3.5 s left)
-INFO  server: refuse /ep.mkv range= (1.5 s left)
+INFO  server: refuse /ep.mkv range= (10.4 s left)
+INFO  server: refuse /ep.mkv range= (8.4 s left)
+INFO  server: refuse /ep.mkv range= (4.4 s left)
+INFO  server: refuse /ep.mkv range= (4.4 s left)
+INFO  server: refuse /ep.mkv range= (3.4 s left)
+INFO  server: refuse /ep.mkv range= (1.4 s left)
 PASS  S3 the next episode starts once the server accepts it again (no error card)
 
 == S4 the stream breaks mid-way ==
@@ -58,14 +58,14 @@ INFO  recovery: action=retry attempt=1 error=ERROR_CODE_IO_NETWORK_CONNECTION_FA
 INFO  recovery: action=retry attempt=2 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=59 duration=120 episode=9101
 INFO  recovery: action=retry attempt=3 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=59 duration=120 episode=9101
 INFO  recovery: action=error attempt=4 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=59 duration=120 episode=9101
-INFO  server: drop /ep.mkv range=bytes=15126997- at byte 15126997 (cut 15126997, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=15126997- at byte 15126997 (cut 15126997, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=14623115- at byte 15126997 (cut 15126997, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=15126997- at byte 15126997 (cut 15126997, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=15126997- at byte 15126997 (cut 15126997, size 30172575)
-INFO  server: drop /ep.mkv range=bytes=15126997- at byte 15126997 (cut 15126997, size 30172575)
+INFO  server: drop /ep.mkv range=bytes=15127604- at byte 15127604 (cut 15127604, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=15127604- at byte 15127604 (cut 15127604, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=14623865- at byte 15127604 (cut 15127604, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=15127604- at byte 15127604 (cut 15127604, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=15127604- at byte 15127604 (cut 15127604, size 30172304)
+INFO  server: drop /ep.mkv range=bytes=15127604- at byte 15127604 (cut 15127604, size 30172304)
 PASS  S4 a lasting failure mid-way still shows the error card and does not skip the episode
 PASS  S4 the error card explains the connection problem
 PASS  no Flix Town crash
 
-autoplay recovery: 10 passed, 3 failed
+autoplay recovery: 13 passed, 0 failed
