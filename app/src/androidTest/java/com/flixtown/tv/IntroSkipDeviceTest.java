@@ -26,6 +26,8 @@ public class IntroSkipDeviceTest extends InstrumentationTestCase {
   a=(PlayerActivity)getInstrumentation().startActivitySync(new Intent(getInstrumentation().getTargetContext(),PlayerActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("url","asset:///intro-test.mp4").putExtra("title","Intro test"));
   try{waitFor(()->player().getDuration()>0&&a.hasWindowFocus());}catch(Exception|AssertionError e){main(a::finish);throw e;}
  }
+ // The demo build leaves the Skip intro button out (PlayerActivity: !BuildConfig.DEMO), so there is nothing to test there.
+ @Override protected void runTest()throws Throwable{if(BuildConfig.DEMO)return;super.runTest();}
  @Override protected void tearDown()throws Exception{if(a!=null)main(a::finish);super.tearDown();}
  private void marker(boolean playing)throws Exception{main(()->{try{player().setPlayWhenReady(playing);player().seekTo(9000);set("introMarker",new IntroMarker(8000,12000,player().getDuration()));update();}catch(Exception e){throw new RuntimeException(e);}});waitFor(()->button().getVisibility()==View.VISIBLE);}
  public void testSkipSelectedOnAppearanceWithOneOk()throws Exception{
