@@ -1,0 +1,73 @@
+name: FFmpeg audio decoder (one-time build)
+
+# Builds Media3's official FFmpeg audio extension (androidx/media libraries/decoder_ffmpeg, Apache 2.0) for the
+# Media3 version the app uses, with FFmpeg's LGPL code only (no --enable-gpl, no --enable-nonfree) and only the
+# decoders TVs often lack: Dolby Digital (ac3), Dolby Digital Plus (eac3), DTS (dca), Dolby TrueHD (truehd, mlp).
+# The AAR is committed to app/libs/ so normal app builds need no NDK. Run again only when Media3 is upgraded.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/youthful-feynman-v2bnqb"]
+    paths: [".github/workflows/ffmpeg-audio-decoder.yml"]
+permissions:
+  contents: write
+env:
+  MEDIA3_VERSION: "1.11.1"
+  FFMPEG_BRANCH: "release/6.0"
+  NDK_VERSION: "26.1.10909125"   # r26b, the version the Media3 instructions are tested with
+  ANDROID_ABI: "23"              # = the app's minSdk
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '17'}
+      - name: NDK and CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}" "cmake;3.22.1" > /dev/null
+          echo "NDK_PATH=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+      - name: Media3 and FFmpeg sources
+        run: |
+          git clone --depth 1 --branch "${MEDIA3_VERSION}" https://github.com/androidx/media.git /tmp/media
+          git clone --depth 1 --branch "${FFMPEG_BRANCH}" https://github.com/FFmpeg/FFmpeg.git /tmp/media/libraries/decoder_ffmpeg/src/main/jni/ffmpeg
+          git -C /tmp/media/libraries/decoder_ffmpeg/src/main/jni/ffmpeg log -1 --format='FFmpeg %H %s' | tee /tmp/ffmpeg-commit.txt
+      - name: Build FFmpeg (LGPL, audio decoders only)
+        run: |
+          M=/tmp/media/libraries/decoder_ffmpeg/src/main
+          cd "$M/jni" && ./build_ffmpeg.sh "$M" "$NDK_PATH" linux-x86_64 "$ANDROID_ABI" ac3 eac3 dca truehd mlp
+          grep -h "^License:" ffmpeg/ffbuild/config.log 2>/dev/null | head -1 || true
+          ! grep -q "CONFIG_GPL 1" ffmpeg/config.h   # fail if anything turned GPL on
+      - name: Build the extension AAR
+        run: |
+          cd /tmp/media
+          echo "sdk.dir=$ANDROID_HOME" > local.properties; echo "ndk.dir=$NDK_PATH" >> local.properties
+          ./gradlew :lib-decoder-ffmpeg:assembleRelease --console=plain
+          AAR=$(find libraries/decoder_ffmpeg -name '*release*.aar' | head -1); echo "AAR=$AAR"; test -n "$AAR"
+          mkdir -p "$GITHUB_WORKSPACE/app/libs"
+          cp "$AAR" "$GITHUB_WORKSPACE/app/libs/media3-decoder-ffmpeg-${MEDIA3_VERSION}.aar"
+          unzip -l "$GITHUB_WORKSPACE/app/libs/media3-decoder-ffmpeg-${MEDIA3_VERSION}.aar" | grep -E '\.so|classes.jar'
+      - name: Licence notice
+        run: |
+          cat > app/libs/FFMPEG-NOTICE.txt <<EOF
+          media3-decoder-ffmpeg-${MEDIA3_VERSION}.aar
+          - Media3 FFmpeg extension: https://github.com/androidx/media (tag ${MEDIA3_VERSION}), Apache License 2.0.
+          - FFmpeg (${FFMPEG_BRANCH}): https://github.com/FFmpeg/FFmpeg, GNU LGPL 2.1 or later. Built without GPL or
+            non-free parts, decoders ac3 eac3 dca truehd mlp only. $(cat /tmp/ffmpeg-commit.txt)
+          Built by .github/workflows/ffmpeg-audio-decoder.yml (run ${GITHUB_RUN_ID}); the exact sources are the two
+          repositories above at those versions.
+          EOF
+          sed -i 's/^          //' app/libs/FFMPEG-NOTICE.txt; cat app/libs/FFMPEG-NOTICE.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: media3-decoder-ffmpeg, path: app/libs/ }
+      - name: Commit the AAR
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp -r app/libs /tmp/libs
+          for i in 1 2 3 4 5; do
+            git fetch -q origin ${GITHUB_REF_NAME} && git checkout -q -f -B results FETCH_HEAD && mkdir -p app/libs && cp /tmp/libs/* app/libs/ \
+              && git add app/libs && { git diff --cached --quiet || git commit -q -m "FFmpeg audio decoder AAR (Media3 ${MEDIA3_VERSION}, LGPL) [skip ci]"; } \
+              && git push -q origin HEAD:${GITHUB_REF_NAME} && echo pushed && break
+            sleep $((i*3))
+          done
