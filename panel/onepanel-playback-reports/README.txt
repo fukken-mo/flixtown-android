@@ -22,6 +22,17 @@ and the Media3 error-code name if present. No stream URLs, passwords, tokens, ra
 IP address, full catalog payload or Seerr key stored in report rows. Device/format diagnostics
 are customer-supplied context, not proof of a file defect.
 
+Automatic reports (app 3.8.29+)
+When a title fails to play because of the file or the server (HTTP error, unreadable or undecodable
+file; never a customer's own connection failure), or has no sound this TV can play, the app sends
+the report itself, once per title and problem, without asking the customer. The player first tries
+the same title as mp4, mkv and m3u8; the report's details say which types it tried, plus the sound
+diagnostics. Automatic reports are marked "Sent automatically by the app" on the admin page and are
+never shown to the customer as resolved. If the customer then reports the same problem, their report
+takes over the automatic one (one row, kept details) and they get the resolved notice as usual.
+Update: run sql/migrations/2026-12-10-playback-reports-automatic.sql FIRST, then upload
+includes/playback_reports.php and playback-reports.php. Older apps keep working unchanged.
+
 Deduplication and limits
 Same customer + title/episode + issue: one report per rolling 24 hours.
 Request UUID is idempotent across network timeout/retry. Separate customers can report the

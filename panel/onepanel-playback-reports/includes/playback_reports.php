@@ -54,6 +54,9 @@ function tvr_validate(array $in): array {
     'version_code'=>tvr_int($in,'version_code',1,2147483647),
     'android_api'=>tvr_int($in,'android_api',23,100)];
   foreach(['version_name'=>40,'device'=>120,'video_format'=>80,'audio_format'=>80,'error_code'=>80] as $k=>$n)$out[$k]=tvr_text($in[$k]??'',$n);
+  // Sent by the app itself when a title fails (3.8.29+); older apps send neither field.
+  $out['source']=($in['source']??'customer')==='automatic'?'automatic':'customer';
+  $out['details']=tvr_text($in['details']??'',1000);
   return $out; // Any unknown keys (including URLs, credentials and user-supplied titles) are dropped.
 }
 function tvr_rate(PDO $db,string $key,int $max,int $window): bool {
@@ -101,14 +104,23 @@ function tvr_submit(PDO $db,string $username,array $in): array {
   try {
     // A request ID is idempotent for this account, including after a network timeout/retry.
     $requestKey=hash('sha256',$username.'|'.$r['request_id']);
-    $q=$db->prepare('SELECT id FROM tv_playback_reports WHERE request_key=? OR (dedupe_key=? AND created_at>=DATE_SUB(UTC_TIMESTAMP(), INTERVAL 24 HOUR)) LIMIT 1');
-    $q->execute([$requestKey,$key]);
-    if($q->fetchColumn())return ['ok'=>true,'duplicate'=>true,'message'=>'You already reported this problem. Thank you.'];
+    $q=$db->prepare('SELECT id,source,request_key=? AS same_request FROM tv_playback_reports WHERE request_key=? OR (dedupe_key=? AND created_at>=DATE_SUB(UTC_TIMESTAMP(), INTERVAL 24 HOUR)) ORDER BY same_request DESC LIMIT 1');
+    $q->execute([$requestKey,$requestKey,$key]);$old=$q->fetch();$q->closeCursor();
+    if($old) {
+      // The app already reported this automatically: the customer's own report takes it over, so it counts
+      // once, keeps the app's details, and the customer gets the "resolved" notice when it is fixed.
+      if(!$old['same_request']&&$old['source']==='automatic'&&$r['source']==='customer') {
+        $q=$db->prepare("UPDATE tv_playback_reports SET source='customer',position_ms=?,version_code=?,version_name=?,android_api=?,device=?,video_format=?,audio_format=?,error_code=? WHERE id=?");
+        $q->execute([$r['position_ms'],$r['version_code'],$r['version_name'],$r['android_api'],$r['device'],$r['video_format'],$r['audio_format'],$r['error_code'],$old['id']]);
+        return ['ok'=>true,'duplicate'=>false,'message'=>'Report sent. Thank you for letting us know.'];
+      }
+      return ['ok'=>true,'duplicate'=>true,'message'=>'You already reported this problem. Thank you.'];
+    }
     if(!tvr_rate($db,'submit:'.$username,10,3600))tvr_fail(429,'busy','You have sent several reports. Please try again later.');
     tvr_require_active($username);
     $m=tvr_media($username,$r);
-    $q=$db->prepare('INSERT INTO tv_playback_reports(request_key,dedupe_key,username,media_type,media_id,episode_id,title,episode_title,season_number,episode_number,issue,position_ms,version_code,version_name,android_api,device,video_format,audio_format,error_code,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,UTC_TIMESTAMP())');
-    $q->execute([$requestKey,$key,$username,$r['type'],$r['media_id'],$r['episode_id'],$m['title'],$m['episode_title'],$m['season'],$m['episode'],$r['issue'],$r['position_ms'],$r['version_code'],$r['version_name'],$r['android_api'],$r['device'],$r['video_format'],$r['audio_format'],$r['error_code']]);
+    $q=$db->prepare('INSERT INTO tv_playback_reports(request_key,dedupe_key,username,media_type,media_id,episode_id,title,episode_title,season_number,episode_number,issue,source,position_ms,version_code,version_name,android_api,device,video_format,audio_format,error_code,details,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,UTC_TIMESTAMP())');
+    $q->execute([$requestKey,$key,$username,$r['type'],$r['media_id'],$r['episode_id'],$m['title'],$m['episode_title'],$m['season'],$m['episode'],$r['issue'],$r['source'],$r['position_ms'],$r['version_code'],$r['version_name'],$r['android_api'],$r['device'],$r['video_format'],$r['audio_format'],$r['error_code'],$r['details']]);
     return ['ok'=>true,'duplicate'=>false,'message'=>'Report sent. Thank you for letting us know.'];
   } finally {try{$q=$db->prepare('SELECT RELEASE_LOCK(?)');$q->execute([$lock]);$q->closeCursor();}catch(Throwable $e){}}
 }
@@ -119,7 +131,7 @@ function tvr_resolved(PDO $db,string $username,array $in): array {
   if(!is_int($before)||$before<0||$before>PHP_INT_MAX)tvr_fail(400,'invalid','Invalid page.');
   tvr_require_active($username);
   if(!tvr_rate($db,'history:'.$username,120,900))tvr_fail(429,'busy','Please try again later.');
-  $sql="SELECT id,media_type,media_id,episode_id,title,season_number,episode_number FROM tv_playback_reports WHERE username=? AND status='resolved'";
+  $sql="SELECT id,media_type,media_id,episode_id,title,season_number,episode_number FROM tv_playback_reports WHERE username=? AND status='resolved' AND source='customer'";
   $args=[$username];if($before>0){$sql.=' AND id<?';$args[]=$before;}
   $q=$db->prepare($sql.' ORDER BY id DESC LIMIT 51');$q->execute($args);$rows=$q->fetchAll();
   $more=count($rows)>50;$rows=array_slice($rows,0,50);$out=[];

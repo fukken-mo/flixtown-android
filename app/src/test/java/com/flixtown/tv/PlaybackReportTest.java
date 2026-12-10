@@ -24,4 +24,12 @@ public class PlaybackReportTest {
         assertFalse(ReportsApi.safeUrl("http://example.invalid"));assertFalse(ReportsApi.safeUrl("https://user:pass@example.invalid"));
         assertFalse(ReportsApi.safeUrl("https://example.invalid/?token=x"));assertFalse(ReportsApi.safeUrl("https://example.invalid/#x"));}
     @Test(expected=IllegalArgumentException.class) public void rejectsUnknownIssue()throws Exception{movie().payload(6);}
+    @Test public void automaticReportsSayWhatThePlayerTried()throws Exception{
+        JSONObject manual=movie().payload(0);assertEquals("customer",manual.getString("source"));
+        JSONObject auto=movie().payload(PlaybackReport.WONT_PLAY,true,"tried file types: mkv, mp4, m3u8");
+        assertEquals("automatic",auto.getString("source"));assertEquals("wont_play",auto.getString("issue"));
+        assertTrue(auto.getString("details").startsWith("tried file types: mkv, mp4, m3u8"));
+        assertEquals("no_audio",movie().payload(PlaybackReport.NO_AUDIO,true,"").getString("issue"));
+        assertFalse(movie().payload(PlaybackReport.WONT_PLAY,true,"see https://host/movie/u/p/1.mkv").getString("details").contains("http"));
+    }
 }

@@ -26,7 +26,7 @@ try {
     ON g.media_type=r.media_type AND g.media_id=r.media_id AND g.episode_id=r.episode_id AND g.issue=r.issue '.$where.' ORDER BY r.created_at DESC,r.id DESC LIMIT '.$limit.' OFFSET '.$offset);
   $q->execute($args);$rows=$q->fetchAll();
 } catch(Throwable $e){$problem='Playback reports are not ready. Apply the supplied database migration, then refresh this page.';}
-page_top('Playback Reports','playback-reports',['subtitle'=>'Customer-reported video, audio and subtitle problems. Reports never change or replace your media.','actions'=>'<a class="btn btn--ghost" href="playback-reports.php?status='.e($tab).'">Refresh</a>']);
+page_top('Playback Reports','playback-reports',['subtitle'=>'Video, audio and subtitle problems reported by customers or sent automatically by the app. Reports never change or replace your media.','actions'=>'<a class="btn btn--ghost" href="playback-reports.php?status='.e($tab).'">Refresh</a>']);
 ?>
 <section class="card" style="padding:20px">
 <nav class="segmented" aria-label="Report status">
@@ -40,7 +40,7 @@ page_top('Playback Reports','playback-reports',['subtitle'=>'Customer-reported v
 <article data-report-id="<?=(int)$r['id']?>" data-status="<?=e($r['status'])?>" style="border-top:1px solid var(--border,#ddd);padding:20px 0;overflow-wrap:anywhere">
 <h2><?=e($r['title'])?><?php if($r['media_type']==='series'):?> · S<?=(int)$r['season_number']?> E<?=(int)$r['episode_number']?><?php endif;?></h2>
 <?php if($r['episode_title']!==''):?><p><?=e($r['episode_title'])?></p><?php endif;?>
-<p><strong><?=e($issues[$r['issue']]??'Playback problem')?></strong> · <?=e($states[$r['status']]??$r['status'])?></p>
+<p><strong><?=e($issues[$r['issue']]??'Playback problem')?></strong> · <?=e($states[$r['status']]??$r['status'])?><?php if(($r['source']??'customer')==='automatic'):?> · <em>Sent automatically by the app</em><?php endif;?></p>
 <p><?=(int)$r['report_count']?> report(s) from <?=(int)$r['customer_count']?> customer(s) for this title/episode and issue.</p>
 <details><summary>Report details</summary>
 <dl>
@@ -52,6 +52,7 @@ page_top('Playback Reports','playback-reports',['subtitle'=>'Customer-reported v
 <dt>Device (customer-reported)</dt><dd><?=e($r['device'])?></dd>
 <dt>Video / audio (customer-reported)</dt><dd><?=e($r['video_format'])?> / <?=e($r['audio_format'])?></dd>
 <dt>Player error code</dt><dd><?=e($r['error_code'])?></dd>
+<?php if(($r['details']??'')!==''):?><dt>What the app tried / sound details</dt><dd><?=e($r['details'])?></dd><?php endif;?>
 </dl></details>
 <form method="post" action="playback-reports.php?status=<?=e($tab)?>" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px">
 <input type="hidden" name="_csrf" value="<?=e(csrf_token())?>"><input type="hidden" name="id" value="<?=(int)$r['id']?>">

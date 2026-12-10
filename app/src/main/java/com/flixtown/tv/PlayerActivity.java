@@ -72,7 +72,9 @@ public class PlayerActivity extends Activity {
     private EpisodeNavigation episodeNavigation;private boolean nextAfterMenu;
     private org.json.JSONObject episodeCatalog;private boolean loadingEpisodes;private int episodeLoadGeneration;
     private boolean reporting,reportWasPlaying,reportFromError,stopping,reportEnded;
-    private String lastPlayerError="";private boolean lastErrorNetwork;
+    private String lastPlayerError="";private boolean lastErrorNetwork;private int lastHttpStatus;
+    /** This title's file types tried so far (see StreamFallback), and the problems already reported automatically. */
+    private final List<String> triedTypes=new ArrayList<>();private final java.util.Set<Integer> autoReported=new java.util.HashSet<>();
     /** Audio facts for reports and Playback info (see AudioDiagnostics): reset for every new title. */
     private List<AudioDiagnostics.Track> audioTracks=new ArrayList<>();
     private String audioDecoder="",audioOutput="",audioDevice,pendingAudioNotice;private List<String> audioErrors=new ArrayList<>();
@@ -414,9 +416,13 @@ public class PlayerActivity extends Activity {
                 // Connection problems (including a stream that timed out) are not a format problem.
                 boolean network=(error.errorCode>=PlaybackException.ERROR_CODE_IO_UNSPECIFIED && error.errorCode<PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED)
                     || error.errorCode==PlaybackException.ERROR_CODE_TIMEOUT;
-                lastPlayerError=error.getErrorCodeName();lastErrorNetwork=network;
+                int http=httpStatus(error);
+                lastPlayerError=error.getErrorCodeName()+(http>0?" HTTP "+http:"");lastErrorNetwork=network;lastHttpStatus=http;
                 if(!reporting && dialog==null && !stopping && !isFinishing() && player!=null){
-                    int action=PlaybackRecovery.decide(network,recoveryAttempts,isTailStreamFailure(),canAutoplayNext());
+                    // The server says this file isn't there: ask for another file type at once, never retry the same one.
+                    boolean missing=StreamFallback.missingFile(http);
+                    if(missing&&tryOtherFileType())return;
+                    int action=PlaybackRecovery.decide(network&&!missing,recoveryAttempts,isTailStreamFailure(),canAutoplayNext());
                     android.util.Log.i("FlixTownPlayer","Recovery: "+PlaybackRecovery.name(action)+" after "+recoveryAttempts+" retries at "
                         +player.getCurrentPosition()/1000+" of "+Math.max(0,player.getDuration()/1000)+" s");
                     if(BuildConfig.DEMO)android.util.Log.i("FlixTownQA","playback_recovery action="+PlaybackRecovery.name(action)+" attempt="+recoveryAttempts
@@ -428,6 +434,7 @@ public class PlayerActivity extends Activity {
                         if(card.getVisibility()!=View.VISIBLE){showControls(null);flash("Reconnecting to the server…");}
                         return;
                     }
+                    if(StreamFallback.couldHelp(network,http)&&tryOtherFileType())return;
                 }
                 if(!reporting)showPlaybackError();
             }
@@ -485,7 +492,33 @@ public class PlayerActivity extends Activity {
             && EpisodeEndRecovery.shouldAdvance(player.getDuration(), player.getCurrentPosition(), lastSavedAt);
     }
 
+    /** The server's HTTP answer behind a playback error, or 0 when there was none. */
+    @androidx.annotation.OptIn(markerClass=androidx.media3.common.util.UnstableApi.class)
+    private static int httpStatus(Throwable error){
+        for(Throwable c=error;c!=null;c=c.getCause())
+            if(c instanceof androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException)
+                return ((androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException)c).responseCode;
+        return 0;
+    }
+    /** "Video won't play": ask the server for this title as another file type, from the same point (see StreamFallback). */
+    private boolean tryOtherFileType(){
+        if(player==null)return false;
+        String current=StreamFallback.type(url);if(current.isEmpty())return false;
+        if(!triedTypes.contains(current))triedTypes.add(current);
+        List<String> left=StreamFallback.remaining(url,triedTypes);if(left.isEmpty())return false;
+        String next=left.get(0);triedTypes.add(next);
+        long at=Math.max(0,player.getCurrentPosition());boolean ready=player.getPlayWhenReady();
+        android.util.Log.i("FlixTownPlayer","Trying the "+next+" file after "+current+" failed ("+lastPlayerError+")");
+        url=StreamFallback.withType(url,next);resetRecovery();
+        if(watchCoverage!=null)watchCoverage.discontinuity();
+        player.setMediaItem(MediaItem.fromUri(url),at);player.prepare();player.setPlayWhenReady(ready);
+        return true;
+    }
+    private void resetTitleFailures(){triedTypes.clear();autoReported.clear();lastHttpStatus=0;}
     private void showPlaybackError(){
+        // A file or server problem (not the customer's own connection) reaches the panel without anyone reporting it.
+        if(StreamFallback.couldHelp(lastErrorNetwork,lastHttpStatus))
+            autoReport(PlaybackReport.WONT_PLAY,triedTypes.size()>1?"tried file types: "+android.text.TextUtils.join(", ",triedTypes):"");
         String message=lastErrorNetwork?"The server didn't send the video. Check the connection and try again.":"This video's format isn't supported on this TV.";
         if(reportable())showCard("This title couldn't be played",message,new String[]{"Try again","Report a problem","Back"},0,i->{
             if(i==0)retry();else if(i==1){cardForError=true;showReport();}else finish();});
@@ -498,6 +531,9 @@ public class PlayerActivity extends Activity {
         if(pendingSeek>=0){long target=pendingSeek;clearPendingSeek();player.seekTo(target);}
         reportFromError=cardForError;reportWasPlaying=player.getPlayWhenReady()&&!reportFromError;
         reportPlayer=player;reportEnded=false;reporting=true;player.pause();handler.removeCallbacks(hideControls);
+        showReportIssues(reportSnapshot());
+    }
+    private PlaybackReport reportSnapshot(){
         Format vf=player.getVideoFormat(),af=player.getAudioFormat();
         // Audio: the selected track, or why none is ("none selected: ..."), plus the full detail (tracks, support,
         // decoder, output, this TV's audio capabilities, audio errors). No address, account or file label.
@@ -505,7 +541,21 @@ public class PlayerActivity extends Activity {
         String error=!lastPlayerError.isEmpty()?lastPlayerError:AudioDiagnostics.errorField(audioTracks,audioErrors);
         PlaybackReport snapshot=new PlaybackReport(kind,contentId,episodeId,player.getCurrentPosition(),android.os.Build.VERSION.SDK_INT,
             android.os.Build.MANUFACTURER+" "+android.os.Build.MODEL,reportFormat(vf),audio,error,audioDetail());
-        showReportIssues(snapshot);
+        return snapshot;
+    }
+    /**
+     * Sent quietly, once per title and problem, when playback fails or a title has no playable sound, so the
+     * panel shows what broke without the customer reporting it. The panel marks it "sent automatically",
+     * keeps it out of the customer's "resolved" notices, and merges it with the customer's own report.
+     */
+    private void autoReport(int issue,String tried){
+        if(player==null||autoReported.contains(issue)||!reportable())return;
+        String endpoint=ReportsApi.url(this);String[] account=AccountStore.read(this);if(account==null)return;
+        final org.json.JSONObject payload;
+        try{payload=reportSnapshot().payload(issue,true,tried);}catch(Exception e){return;}
+        autoReported.add(issue);
+        if(BuildConfig.DEMO)android.util.Log.i("FlixTownQA","auto_report "+PlaybackReport.ISSUES[issue]+(tried.isEmpty()?"":" "+tried));
+        Api.IO.execute(()->ReportsApi.submit(endpoint,account,payload));
     }
     private static String reportFormat(Format f){
         if(f==null)return "";
@@ -843,7 +893,7 @@ public class PlayerActivity extends Activity {
         audioTracks=list;
         if(BuildConfig.DEMO)android.util.Log.i("FlixTownQA","audio "+audioDetail());
         if(audioNoticeShown)return;
-        if(AudioDiagnostics.nonePlayable(list)){audioNoticeShown=true;
+        if(AudioDiagnostics.nonePlayable(list)){audioNoticeShown=true;autoReport(PlaybackReport.NO_AUDIO,"");
             audioNotice("No sound: this title's audio ("+AudioDiagnostics.friendly(list.get(0))+(list.size()>1?" and "+(list.size()-1)+" more":"")
                 +") can't be played on this TV or its current sound setup.");return;}
         AudioDiagnostics.Track chosen=AudioDiagnostics.selected(list);
@@ -1064,7 +1114,7 @@ public class PlayerActivity extends Activity {
         if(card.getVisibility()==View.VISIBLE)hideCard();
         // A seek still waiting to be applied belongs to the episode that just ended, not to the next one.
         clearPendingSeek();
-        resetAudioDiagnostics();
+        resetAudioDiagnostics();resetTitleFailures();
         resetRecovery();
         url=nextUrl;nextUrl="";lastPlayerError="";position=0;promptShown=false;ended=false;lastSavedAt=0;resumeAsked=true;
         episodeId=nextEpisodeId;episodeExt=nextEpisodeExt;nextEpisodeId="";nextEpisodeExt="";
@@ -1101,7 +1151,7 @@ public class PlayerActivity extends Activity {
         clearPendingSeek();
         player.pause();nextAfterMenu=false;select.run();
         url=targetUrl;episodeId=target.id;episodeExt=target.extension;subtitle=target.label;
-        resetAudioDiagnostics();
+        resetAudioDiagnostics();resetTitleFailures();
         resetRecovery();
         position=0;lastSavedAt=0;lastPlayerError="";promptShown=false;nextCanceled=false;ended=false;resumeAsked=true;
         syncEpisodeNeighbors();showSubtitle();updateEpisodeButtons();status.setVisibility(View.GONE);

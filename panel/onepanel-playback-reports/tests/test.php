@@ -10,6 +10,8 @@ function check($v,$label): void {global $pass;if(!$v)throw new RuntimeException(
 function rejects(callable $fn,int $status,string $label): void{try{$fn();}catch(TvrError $e){check($e->http===$status,$label);return;}throw new RuntimeException('FAIL '.$label);}
 $sql=file_get_contents(__DIR__.'/../sql/migrations/2026-10-18-playback-reports.sql');
 $pdo->exec($sql);$pdo->exec($sql);
+$auto=file_get_contents(__DIR__.'/../sql/migrations/2026-12-10-playback-reports-automatic.sql');
+$pdo->exec($auto);$pdo->exec($auto);
 $pdo->exec('DELETE FROM tv_playback_reports');$pdo->exec('DELETE FROM tv_playback_report_rate');
 check(true,'migration re-runs without error');
 $token=tvr_token('alice',1000);check(tvr_user($token,1001)==='alice','valid session');check(tvr_user($token,1900)===null,'expired session');
@@ -55,4 +57,23 @@ rejects(function()use($pdo){tvr_resolved($pdo,'alice',['before_id'=>'1']);},400,
 rejects(function()use($pdo){tvr_resolved($pdo,'disabled',[]);},403,'disabled user cannot read resolutions');
 rejects(function()use($pdo){tvr_resolved($pdo,'outage',[]);},503,'account outage fails closed for resolutions');
 check(count(tvr_resolved($pdo,'nobody',[])['reports'])===0,'another account cannot see any resolutions');
+// Automatic reports (sent by the app when a title fails): marked, never in the customer's resolved feed,
+// and taken over by the customer's own report of the same problem instead of counting twice.
+$p=payload();$p['issue']='wont_play';$p['source']='automatic';$p['details']='tried file types: mkv, mp4, m3u8';
+check(tvr_validate($p)['source']==='automatic'&&tvr_validate(payload())['source']==='customer','source validated, customer by default');
+$p['source']='admin';check(tvr_validate($p)['source']==='customer','unknown source treated as customer');$p['source']='automatic';
+$p['details']='https://host/movie/u/p/1.mkv';check(tvr_validate($p)['details']==='','URL refused in details');$p['details']='tried file types: mkv, mp4, m3u8';
+$a=tvr_submit($pdo,'dave',$p);check($a['ok']&&!$a['duplicate'],'automatic report stored');
+$row=$pdo->query("SELECT * FROM tv_playback_reports WHERE username='dave'")->fetch();
+check($row['source']==='automatic'&&$row['details']==='tried file types: mkv, mp4, m3u8','automatic source and details stored');
+$p2=$p;$p2['request_id']=uuid4();check(tvr_submit($pdo,'dave',$p2)['duplicate'],'second automatic report deduplicated');
+$pdo->exec("UPDATE tv_playback_reports SET status='resolved' WHERE username='dave'");
+check(count(tvr_resolved($pdo,'dave',[])['reports'])===0,'automatic report never shown to the customer as resolved');
+$m=payload();$m['issue']='wont_play';$m['position_ms']=777;$b=tvr_submit($pdo,'dave',$m);
+check($b['ok']&&!$b['duplicate'],'customer report of the same problem is accepted');
+$rows=$pdo->query("SELECT * FROM tv_playback_reports WHERE username='dave'")->fetchAll();
+check(count($rows)===1&&$rows[0]['source']==='customer'&&(int)$rows[0]['position_ms']===777&&$rows[0]['details']==='tried file types: mkv, mp4, m3u8','customer report takes over the automatic one, keeping its details');
+check(count(tvr_resolved($pdo,'dave',[])['reports'])===1,'taken-over report reaches the customer when resolved');
+check(tvr_submit($pdo,'dave',$m)['duplicate'],'customer retry stays idempotent');
+$p3=$p;$p3['request_id']=uuid4();check(tvr_submit($pdo,'dave',$p3)['duplicate'],'automatic report after the customer one is deduplicated');
 echo "Backend reports: $pass passed, 0 failed\n";
