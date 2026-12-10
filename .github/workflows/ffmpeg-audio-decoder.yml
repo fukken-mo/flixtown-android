@@ -14,7 +14,8 @@ permissions:
 env:
   MEDIA3_VERSION: "1.11.1"
   FFMPEG_BRANCH: "release/6.0"
-  NDK_VERSION: "26.1.10909125"   # r26b, the version the Media3 instructions are tested with
+  NDK_VERSION: "26.1.10909125"   # r26b, the version the Media3 instructions are tested with (FFmpeg itself)
+  MODULE_NDK_VERSION: "28.2.13676358"   # android.ndkVersion of the Media3 1.11.1 module (its JNI wrapper)
   ANDROID_ABI: "23"              # = the app's minSdk
 jobs:
   build:
@@ -26,7 +27,7 @@ jobs:
         with: {distribution: temurin, java-version: '17'}
       - name: NDK and CMake
         run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}" "cmake;3.22.1" > /dev/null
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;${NDK_VERSION}" "ndk;${MODULE_NDK_VERSION}" "cmake;3.22.1" > /dev/null
           echo "NDK_PATH=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
       - name: Media3 and FFmpeg sources
         run: |
@@ -42,7 +43,7 @@ jobs:
       - name: Build the extension AAR
         run: |
           cd /tmp/media
-          echo "sdk.dir=$ANDROID_HOME" > local.properties; echo "ndk.dir=$NDK_PATH" >> local.properties
+          echo "sdk.dir=$ANDROID_HOME" > local.properties; echo "ndk.dir=$ANDROID_HOME/ndk/$MODULE_NDK_VERSION" >> local.properties
           ./gradlew :lib-decoder-ffmpeg:assembleRelease --console=plain
           AAR=$(find libraries/decoder_ffmpeg -name '*release*.aar' | head -1); echo "AAR=$AAR"; test -n "$AAR"
           mkdir -p "$GITHUB_WORKSPACE/app/libs"
