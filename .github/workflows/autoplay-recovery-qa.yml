@@ -61,6 +61,9 @@ jobs:
             -metadata:s:a:0 language=eng -metadata:s:a:1 language=eng -metadata:s:a:2 language=spa -metadata:s:a:3 language=deu \
             -metadata:s:s:0 language=eng -metadata:s:s:1 language=fra -metadata:s:s:2 language=por -t 60 media/tracks.mkv; }
           tracks dca || tracks aac
+          # Dolby Digital Plus 5.1 as the only audio (the emulator, like many TVs, has no decoder for it)
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i "testsrc2=s=640x360:r=25:d=40" -f lavfi -i "sine=frequency=500:sample_rate=48000:duration=40" \
+            -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a eac3 -ac 6 -b:a 384k -metadata:s:a:0 language=eng -t 40 media/eac3.mkv
           ffprobe -v error -show_entries stream=index,codec_name,channels:stream_tags=language -of csv=p=0 media/tracks.mkv
           nohup python3 .github/qa/media_server.py 8000 media > media.log 2>&1 &
           sleep 1; curl -sI http://127.0.0.1:8000/ep.mkv | head -1

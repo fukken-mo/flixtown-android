@@ -107,6 +107,15 @@ check "T the Subtitles panel opened with every subtitle track" 'qa " picker Subt
 check "T choosing a subtitle closes the panel and turns subtitles on" '[ "$(qaf dialog)" = "false" ] && qaf subs | grep -qv "Off$"'
 key BACK; sleep 1
 
+# D  Dolby Digital Plus only: the bundled FFmpeg decoder plays it (before: "No sound: ... can't be played on this TV")
+note ""; note "== D Dolby Digital Plus without a TV decoder =="
+stream "$M/eac3.mkv"; fresh
+player_open; sleep 6; shot D1-eac3-playing 0.3
+note "INFO  $(qa ' audio ' | sed 's/^.*audio /audio /' | cut -c1-400)"
+check "D Dolby Digital Plus plays through the FFmpeg decoder" 'qa " audio " | grep -qi ffmpeg'
+check "D no \"No sound\" notice" '! adb logcat -d -s FlixTownQA:I | grep -q "audio_notice No sound.*Dolby Digital Plus"'
+back_home
+
 # S1 manual playback, then a normal end
 note ""; note "== S1 manual playback and a normal end =="
 stream "$M/ep.mkv"; fresh
