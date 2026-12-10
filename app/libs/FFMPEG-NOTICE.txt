@@ -1,0 +1,6 @@
+media3-decoder-ffmpeg-1.11.1.aar
+- Media3 FFmpeg extension: https://github.com/androidx/media (tag 1.11.1), Apache License 2.0.
+- FFmpeg (release/6.0): https://github.com/FFmpeg/FFmpeg, GNU LGPL 2.1 or later. Built without GPL or
+  non-free parts, decoders ac3 eac3 dca truehd mlp only. FFmpeg 573f2b81ebd97da81def2ba762e81b0328547004 avcodec/mvcdec: zero-initialize color array
+Built by .github/workflows/ffmpeg-audio-decoder.yml (run 48646772507); the exact sources are the two
+repositories above at those versions.
