@@ -669,15 +669,26 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         openDetails(item,false);
     }
     /** Movies go straight to the player (it offers Continue / Start over); shows resume the right episode. */
+    private boolean movieStarting;
     private void watch(Catalog.Item item){watch(item,null);}
     /** mode: null = as a normal OK press, "resume_now" or "start_over" (chosen in the Continue Watching menu). */
     private void watch(Catalog.Item item,String mode){
         if("movie".equals(item.kind)){
+            if(movieStarting)return;movieStarting=true;
             Catalog.remember(this,item);
-            Intent i=new Intent(this,PlayerActivity.class);i.putExtra("url",Api.stream(this,"movie",item.id,item.extension));
-            i.putExtra("title",item.title);i.putExtra("content_kind",item.kind);i.putExtra("content_id",item.id);
-            if(mode!=null)i.putExtra(mode,true);
-            startActivity(i);
+            // Same file as Details plays: the movie's own container from get_vod_info. The catalog list's
+            // container_extension can differ (or be stale), which made Continue Watching play another version.
+            Api.IO.execute(()->{String ext=item.extension;
+                try{JSONObject data=Api.get(Api.xtream(this,"get_vod_info","&vod_id="+Api.enc(item.id)));
+                    JSONObject movieData=data.optJSONObject("movie_data");
+                    if(movieData!=null){String e=movieData.optString("container_extension","").trim();if(!e.isEmpty())ext=e;}
+                }catch(Exception ignored){}
+                String chosen=ext;
+                runOnUiThread(()->{movieStarting=false;if(destroyed||isFinishing())return;
+                    Intent i=new Intent(this,PlayerActivity.class);i.putExtra("url",Api.stream(this,"movie",item.id,chosen));
+                    i.putExtra("title",item.title);i.putExtra("content_kind",item.kind);i.putExtra("content_id",item.id);
+                    if(mode!=null)i.putExtra(mode,true);
+                    startActivity(i);});});
         }else openDetails(item,true,mode);
     }
     @Override public void onMenu(Catalog.Item item,HomeFeed.Section section){
