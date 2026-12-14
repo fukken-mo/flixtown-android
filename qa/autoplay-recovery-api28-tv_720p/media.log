@@ -1,148 +1,148 @@
-10/Dec/2026 23:00:45 code 501, message Unsupported method ('HEAD')
-10/Dec/2026 23:00:45 "HEAD /ep.mkv HTTP/1.1" 501 -
-10/Dec/2026 23:03:08 "GET /tracks.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:03:08 "GET /tracks.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:03:08 "GET /tracks.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:04:04 "GET /eac3.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:04:04 "GET /eac3.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:04:04 "GET /eac3.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:04:04 "GET /eac3.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:04:06 "GET /eac3.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:04:54 "GET /ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:04:54 "GET /ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:04:54 "GET /ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:04:55 "GET /ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:04:56 "GET /ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:05:42 "GET /ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:05:57 "GET /ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:05:57 "GET /ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:05:57 "GET /ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:06:34 "GET /cut/ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:06:35 "GET /cut/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:06:35 "GET /cut/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:06:52 "GET /cut/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=23653786- at byte 27654121 (cut 27654121, size 30172889)
-10/Dec/2026 23:06:52 "GET /cut/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=27654121- at byte 27654121 (cut 27654121, size 30172889)
-10/Dec/2026 23:06:53 "GET /cut/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=27654121- at byte 27654121 (cut 27654121, size 30172889)
-10/Dec/2026 23:06:55 "GET /cut/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=27654121- at byte 27654121 (cut 27654121, size 30172889)
-10/Dec/2026 23:06:58 "GET /cut/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=27654121- at byte 27654121 (cut 27654121, size 30172889)
-10/Dec/2026 23:07:02 "GET /cut/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=27654121- at byte 27654121 (cut 27654121, size 30172889)
-10/Dec/2026 23:07:07 "GET /cut/ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:07:07 "GET /cut/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:07:07 "GET /cut/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:53:15 code 501, message Unsupported method ('HEAD')
+14/Dec/2026 19:53:15 "HEAD /ep.mkv HTTP/1.1" 501 -
+14/Dec/2026 19:55:16 "GET /tracks.mkv HTTP/1.1" 200 -
+14/Dec/2026 19:55:16 "GET /tracks.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:55:16 "GET /tracks.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:56:15 "GET /eac3.mkv HTTP/1.1" 200 -
+14/Dec/2026 19:56:15 "GET /eac3.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:56:15 "GET /eac3.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:56:15 "GET /eac3.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:56:17 "GET /eac3.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:57:05 "GET /ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 19:57:05 "GET /ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:57:05 "GET /ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:57:05 "GET /ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:57:07 "GET /ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:57:27 "GET /ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:57:43 "GET /ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 19:57:43 "GET /ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:57:43 "GET /ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:58:21 "GET /cut/ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 19:58:21 "GET /cut/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:58:22 "GET /cut/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:58:40 "GET /cut/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=23652462- at byte 27656300 (cut 27656300, size 30171965)
+14/Dec/2026 19:58:40 "GET /cut/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=27656300- at byte 27656300 (cut 27656300, size 30171965)
+14/Dec/2026 19:58:42 "GET /cut/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=27656300- at byte 27656300 (cut 27656300, size 30171965)
+14/Dec/2026 19:58:44 "GET /cut/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=27656300- at byte 27656300 (cut 27656300, size 30171965)
+14/Dec/2026 19:58:47 "GET /cut/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=27656300- at byte 27656300 (cut 27656300, size 30171965)
+14/Dec/2026 19:58:51 "GET /cut/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=27656300- at byte 27656300 (cut 27656300, size 30171965)
+14/Dec/2026 19:58:55 "GET /cut/ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 19:58:55 "GET /cut/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:58:55 "GET /cut/ep.mkv HTTP/1.1" 206 -
 arm refuse for 0 s
-10/Dec/2026 23:07:12 "GET /arm?refuse=0 HTTP/1.1" 200 -
-10/Dec/2026 23:07:44 "GET /refuse/ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:07:45 "GET /refuse/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:07:45 "GET /refuse/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:08:02 "GET /refuse/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:59:01 "GET /arm?refuse=0 HTTP/1.1" 200 -
+14/Dec/2026 19:59:34 "GET /refuse/ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 19:59:34 "GET /refuse/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:59:34 "GET /refuse/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 19:59:53 "GET /refuse/ep.mkv HTTP/1.1" 206 -
 arm refuse for 20 s
-10/Dec/2026 23:08:19 "GET /arm?refuse=20 HTTP/1.1" 200 -
-refuse /ep.mkv range= (16.7 s left)
-10/Dec/2026 23:08:22 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (16.7 s left)
-10/Dec/2026 23:08:22 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (15.7 s left)
-10/Dec/2026 23:08:23 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (13.7 s left)
-10/Dec/2026 23:08:25 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (11.7 s left)
-10/Dec/2026 23:08:27 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (11.7 s left)
-10/Dec/2026 23:08:27 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (10.6 s left)
-10/Dec/2026 23:08:28 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (8.6 s left)
-10/Dec/2026 23:08:30 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (4.6 s left)
-10/Dec/2026 23:08:34 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (4.6 s left)
-10/Dec/2026 23:08:34 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (3.6 s left)
-10/Dec/2026 23:08:35 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-refuse /ep.mkv range= (1.6 s left)
-10/Dec/2026 23:08:37 "GET /refuse/ep.mkv HTTP/1.1" 403 -
-10/Dec/2026 23:08:45 "GET /refuse/ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:08:45 "GET /refuse/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:08:45 "GET /refuse/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:00:10 "GET /arm?refuse=20 HTTP/1.1" 200 -
+refuse /ep.mkv range= (16.5 s left)
+14/Dec/2026 20:00:13 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (16.5 s left)
+14/Dec/2026 20:00:14 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (15.5 s left)
+14/Dec/2026 20:00:15 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (13.5 s left)
+14/Dec/2026 20:00:17 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (11.5 s left)
+14/Dec/2026 20:00:19 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (11.5 s left)
+14/Dec/2026 20:00:19 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (10.5 s left)
+14/Dec/2026 20:00:20 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (8.4 s left)
+14/Dec/2026 20:00:22 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (4.4 s left)
+14/Dec/2026 20:00:26 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (4.4 s left)
+14/Dec/2026 20:00:26 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (3.4 s left)
+14/Dec/2026 20:00:27 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+refuse /ep.mkv range= (1.4 s left)
+14/Dec/2026 20:00:29 "GET /refuse/ep.mkv HTTP/1.1" 403 -
+14/Dec/2026 20:00:37 "GET /refuse/ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 20:00:37 "GET /refuse/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:00:37 "GET /refuse/ep.mkv HTTP/1.1" 206 -
 arm refuse for 0 s
-10/Dec/2026 23:08:50 "GET /arm?refuse=0 HTTP/1.1" 200 -
-10/Dec/2026 23:09:51 "GET /cut50/ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:09:52 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:09:52 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=768- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:00 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:01 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:03 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:06 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:11 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:16 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:21 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:26 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:31 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:36 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:41 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:46 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:51 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:54 "GET /cut50/ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:10:54 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:10:54 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:10:54 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=14623855- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:54 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:55 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:10:57 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:01 "GET /cut50/ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:11:01 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:11:01 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:11:01 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=14623855- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:01 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:02 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:04 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:13 "GET /cut50/ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:11:13 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:11:13 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:11:13 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=14623855- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:13 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:14 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:16 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:24 "GET /cut50/ep.mkv HTTP/1.1" 200 -
-10/Dec/2026 23:11:24 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:11:24 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-10/Dec/2026 23:11:24 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=14623855- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:24 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:25 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
-10/Dec/2026 23:11:27 "GET /cut50/ep.mkv HTTP/1.1" 206 -
-drop /ep.mkv range=bytes=15128115- at byte 15128115 (cut 15128115, size 30172889)
+14/Dec/2026 20:00:42 "GET /arm?refuse=0 HTTP/1.1" 200 -
+14/Dec/2026 20:01:45 "GET /cut50/ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 20:01:45 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:01:45 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=768- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:01:54 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:01:55 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:01:57 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:00 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:04 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:09 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:14 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:19 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:24 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:29 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:34 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:39 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:44 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:47 "GET /cut50/ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 20:02:47 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:02:47 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:02:47 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=14622816- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:47 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:48 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:50 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:54 "GET /cut50/ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 20:02:55 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:02:55 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:02:55 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=14622816- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:55 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:56 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:02:58 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:03:06 "GET /cut50/ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 20:03:06 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:03:06 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:03:06 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=14622816- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:03:06 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:03:07 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:03:09 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:03:17 "GET /cut50/ep.mkv HTTP/1.1" 200 -
+14/Dec/2026 20:03:17 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:03:17 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+14/Dec/2026 20:03:17 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=14622816- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:03:17 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:03:18 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
+14/Dec/2026 20:03:20 "GET /cut50/ep.mkv HTTP/1.1" 206 -
+drop /ep.mkv range=bytes=15127539- at byte 15127539 (cut 15127539, size 30171965)
