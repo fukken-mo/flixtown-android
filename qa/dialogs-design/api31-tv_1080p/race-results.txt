@@ -7,7 +7,7 @@ ok   report Sending→reply #1
 ok   update Update now→progress #1
 ok   exit Stay→Back #2
 ok   exit Back→Back #2
-ok   notices Got it→next #2  [lost focus notification recovered x1]
+ok   notices Got it→next #2
 ok   report picker→Send report? #2
 ok   report Sending→reply #2
 ok   update Update now→progress #2
