@@ -80,6 +80,9 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     private HeroHolder hero;
     private NavRail nav;
     private String tab="Home",category="",searchText="";private int sortMode;
+    /** My List shows: 0 everything, 1 movies, 2 TV shows. Remembered per profile. */
+    private static final String[] LIST_KINDS={"All","Movies","TV Shows"};
+    private int listKind(){int k=Api.prefs(this).getInt("my_list_kind",0);return k<0||k>2?0:k;}
     private boolean rendered,pendingRender,cacheLoaded,overlayUp,destroyed,heroMode=true,resumed;
     private int restoreGridPosition=-1,keyline,heroHeight,artWidth,artHeight;
     private long overlayShownAt,lastKeyAt;
@@ -481,14 +484,15 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
             if(!overlayUp)focusGrid();}
         browseGrid.setSelectedPosition(start);
         if(filtered.isEmpty()){emptyMessage.setVisibility(View.VISIBLE);
-            emptyMessage.setText(tab.equals("Favorites")?"Titles you add to My List appear here":movies.isEmpty()&&series.isEmpty()?"Your titles will appear here once they load":"No titles in this category");}
+            emptyMessage.setText(tab.equals("Favorites")?new String[]{"Titles you add to My List appear here","Movies you add to My List appear here","TV shows you add to My List appear here"}[listKind()]:movies.isEmpty()&&series.isEmpty()?"Your titles will appear here once they load":"No titles in this category");}
     }
     /** The current poster page's titles, after My List, category and sort. */
     private List<Catalog.Item> browseItems(){
         List<Catalog.Item> source=tab.equals("Series")?series:movies;
         if(tab.equals("Favorites")){source=new ArrayList<>();String saved=Api.prefs(this).getString("favorites","");
-            for(Catalog.Item item:movies)if(saved.contains("|movie:"+item.id+"|"))source.add(item);
-            for(Catalog.Item item:series)if(saved.contains("|series:"+item.id+"|"))source.add(item);
+            int kind=listKind();
+            if(kind!=2)for(Catalog.Item item:movies)if(saved.contains("|movie:"+item.id+"|"))source.add(item);
+            if(kind!=1)for(Catalog.Item item:series)if(saved.contains("|series:"+item.id+"|"))source.add(item);
         }
         ArrayList<Catalog.Item> filtered=new ArrayList<>();for(Catalog.Item item:source)if(category.isEmpty()||category.equals(item.categoryId))filtered.add(item);
         if(sortMode==0)filtered=new ArrayList<>(Catalog.recent(filtered,filtered.size()));
@@ -557,7 +561,9 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
             if(browseGrid.getAdapter()==null || browseGrid.getAdapter().getItemCount()==0)return false;
             focusGrid();return true;});
         return b;}
-    private void buildFilters(){filters.removeAllViews();if(!tab.equals("Movies") && !tab.equals("Series"))return;
+    private void buildFilters(){filters.removeAllViews();
+        if(tab.equals("Favorites")){buildListFilters();return;}
+        if(!tab.equals("Movies") && !tab.equals("Series"))return;
         Button sort=chip(sortLabel(),()->
             Ui.picker(this,"Sort by",SORTS,sortMode,which->{sortMode=which;render();restoreFilterFocus(0);}));
         filters.addView(sort,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,Ui.dp(this,46)));
@@ -569,6 +575,22 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
             Ui.picker(this,"Categories",options,selected,which->{category=which==0?"":list.get(which-1).id;render();restoreFilterFocus(1);});
         });cats.setMaxWidth(Ui.dp(this,280));
         LinearLayout.LayoutParams b=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,Ui.dp(this,46));b.leftMargin=Ui.dp(this,10);filters.addView(cats,b);
+    }
+    /** My List: All · Movies · TV Shows (the chosen one highlighted), then Sort. */
+    private void buildListFilters(){
+        int kind=listKind();
+        for(int i=0;i<LIST_KINDS.length;i++){final int which=i;
+            Button b=chip(LIST_KINDS[i],()->{if(which==listKind())return;
+                Api.prefs(this).edit().putInt("my_list_kind",which).apply();render();restoreFilterFocus(which);});
+            if(i==kind)Ui.styleButton(b,Ui.SELECTED);
+            b.setContentDescription("My List: "+LIST_KINDS[i]+(i==kind?", selected":""));
+            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,Ui.dp(this,46));if(i>0)p.leftMargin=Ui.dp(this,10);
+            filters.addView(b,p);
+        }
+        Button sort=chip(sortLabel(),()->
+            Ui.picker(this,"Sort by",SORTS,sortMode,which->{sortMode=which;render();restoreFilterFocus(LIST_KINDS.length);}));
+        LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,Ui.dp(this,46));p.leftMargin=Ui.dp(this,24);
+        filters.addView(sort,p);
     }
     private void restoreFilterFocus(int index){filters.post(()->{
         if(filters.getChildCount()>index)filters.getChildAt(index).requestFocus();

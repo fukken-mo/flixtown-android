@@ -56,6 +56,8 @@ public class DetailsActivity extends Activity {
     private boolean enrichedCast,movie;
     private final List<JSONObject> castPeople=new ArrayList<>();
     private List<JSONObject> orderedEpisodes;private int seasonIndex;private boolean playedOnOpen;
+    /** The episode the page opens on and highlights (see SeriesResume), and its card once shown. */
+    private String openEpisodeId="";private View openEpisodeCard;
     /** "resume_now" / "start_over" from Home's Continue Watching menu, for the play-on-open episode only. */
     private String openPlayMode;
     /** This title as the catalog knows it (for its TMDB rating), and the server's details once loaded. */
@@ -336,18 +338,25 @@ public class DetailsActivity extends Activity {
         }
         seasons.sort((a,b)->Integer.compare(parseSeason(a),parseSeason(b)));
         List<JSONObject> ordered=new ArrayList<>();
+        List<String> seasonOf=new ArrayList<>();
         for(String season:seasons){JSONArray list=episodes.optJSONArray(season);if(list!=null)for(int i=0;i<list.length();i++){
-            JSONObject episode=list.optJSONObject(i);if(episode!=null)ordered.add(episode);
+            JSONObject episode=list.optJSONObject(i);if(episode==null)continue;
+            // Some servers leave "season" out of the episode itself; the list it is in says which season it is.
+            if(episode.optInt("season",0)<=0 && parseSeason(season)!=Integer.MAX_VALUE)try{episode.put("season",parseSeason(season));}catch(Exception ignored){}
+            ordered.add(episode);seasonOf.add(season);
         }}
         orderedEpisodes=ordered;
         resolveFinished(ordered);
         episodeArea.removeAllViews();
         seasonContent=Ui.column(this);seasonContent.setClipChildren(false);episodeArea.addView(seasonContent);
         if(seasons.isEmpty()){TextView none=Ui.text(this,"No episodes available yet",15);none.setTextColor(Ui.TEXT_3);episodeArea.addView(none,0);return;}
-        // Open on the season that holds the episode the viewer is watching.
-        String saved=Api.prefs(this).getString("resume_episode_"+resumeKey(),"");seasonIndex=0;
-        if(!saved.isEmpty())for(int i=0;i<seasons.size();i++){JSONArray list=episodes.optJSONArray(seasons.get(i));
-            if(list!=null)for(int j=0;j<list.length();j++){JSONObject ep=list.optJSONObject(j);if(ep!=null && saved.equals(ep.optString("id")))seasonIndex=i;}}
+        // Open on the season that holds the episode the viewer is watching (see SeriesResume).
+        android.content.SharedPreferences prefs=Api.prefs(this);
+        String saved=prefs.getString("resume_episode_"+resumeKey(),"");seasonIndex=0;
+        List<String> labels=new ArrayList<>();labels.add(prefs.getString("resume_label_"+resumeKey(),""));labels.addAll(otherListingLabels());
+        int open=SeriesResume.pick(ordered,saved,labels,ep->!ep.isEmpty()&&prefs.getBoolean(ViewerOptions.watchedKey("series",id,ep),false));
+        openEpisodeId=open<0?"":ordered.get(open).optString("id");openEpisodeCard=null;
+        if(open>=0){int at=seasons.indexOf(seasonOf.get(open));if(at>=0)seasonIndex=at;}
         String[] names=new String[seasons.size()];for(int i=0;i<seasons.size();i++)names[i]="Season "+seasons.get(i);
         Button select=Ui.button(this,names[seasonIndex]+"  ›");select.setTextSize(16);
         seasonSelector=select;select.setId(View.generateViewId());
@@ -361,6 +370,8 @@ public class DetailsActivity extends Activity {
         playOnOpen();
     }
     private void focusFirstEpisode(){
+        // "Watch Now" with no saved episode: go to the episode the page suggests (see SeriesResume), else the first.
+        if(openEpisodeCard!=null && openEpisodeCard.isAttachedToWindow()){openEpisodeCard.requestFocus();return;}
         if(seasonContent!=null && seasonContent.getChildCount()>0 && seasonContent.getChildAt(0) instanceof HorizontalScrollView){
             View row=((HorizontalScrollView)seasonContent.getChildAt(0)).getChildAt(0);
             if(row instanceof LinearLayout && ((LinearLayout)row).getChildCount()>0)((LinearLayout)row).getChildAt(0).requestFocus();
@@ -383,6 +394,20 @@ public class DetailsActivity extends Activity {
         }
         if(view instanceof ViewGroup)for(int i=0;i<((ViewGroup)view).getChildCount();i++)updateWatchedBadges(((ViewGroup)view).getChildAt(i));
     }
+    /**
+     * Saved labels ("S4 · E5   Title") of other listings of this same show: a catalog can list one show in several
+     * categories, each with its own ID, and progress is saved under the listing that was played. Newest first.
+     */
+    private List<String> otherListingLabels(){
+        List<String> out=new ArrayList<>();String me=TitleMatch.normalize(title);if(me.isEmpty())return out;
+        java.util.Set<String> same=new java.util.HashSet<>();
+        for(Catalog.Item item:Catalog.Store.series)if(!id.equals(item.id)&&me.equals(TitleMatch.normalize(item.title)))same.add("series:"+item.id);
+        if(same.isEmpty())return out;
+        android.content.SharedPreferences prefs=Api.prefs(this);
+        for(String key:prefs.getString("continue_ids","").split(","))
+            if(same.contains(key)){String label=prefs.getString("resume_label_"+key,"");if(!label.isEmpty())out.add(label);}
+        return out;
+    }
     private static int parseSeason(String value){try{return Integer.parseInt(value);}catch(Exception e){return Integer.MAX_VALUE;}}
     private void showSeason(JSONObject seasons,String season,List<JSONObject> ordered){
         restoreSeriesPreview();
@@ -391,7 +416,7 @@ public class DetailsActivity extends Activity {
         scroller.setClipChildren(false);scroller.setClipToPadding(false);scroller.setPadding(0,Ui.dp(this,8),Ui.dp(this,10),Ui.dp(this,9));
         seasonContent.addView(scroller,new LinearLayout.LayoutParams(-1,Ui.dp(this,143)));
         LinearLayout row=Ui.row(this);row.setClipChildren(false);row.setClipToPadding(false);scroller.addView(row);
-        String saved=Api.prefs(this).getString("resume_episode_"+resumeKey(),"");View resume=null;
+        String saved=openEpisodeId;View resume=null;
         for(int i=0;i<list.length();i++){
             JSONObject ep=list.optJSONObject(i);if(ep==null)continue;
             String episodeId=ep.optString("id");String ext=extensionOf(ep,"mp4");
@@ -405,6 +430,7 @@ public class DetailsActivity extends Activity {
             card.setOnClickListener(v->{rememberArt(ep);playEpisode(episodeId,ext,nextId,nextExt,label,nextLabel);});
             if(episodeId.equals(saved))resume=card;
         }
+        openEpisodeCard=resume;
         // Bring the episode being watched into view (without taking focus away from Watch).
         if(resume!=null){View target=resume;scroller.post(()->scroller.scrollTo(Math.max(0,target.getLeft()-Ui.dp(this,8)),0));}
     }
