@@ -1,245 +1,132 @@
-12-16 12:27:31.927  2978  3011 I FlixTownQA: seasonal_refresh_done
-12-16 12:27:46.499  2978  2978 I FlixTown: Refresh started
-12-16 12:27:46.623  2978  2978 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-16 12:27:48.080  2978  2978 I FlixTown: Refresh finished: updated
-12-16 12:27:48.099  2978  2978 I FlixTownQA: splash end shown_ms=1501
-12-16 12:27:48.161  2978  2978 I FlixTownQA: screen_awake ProfilesActivity=true
-12-16 12:28:07.037  2978  2978 I FlixTownQA: screen_awake ProfilesActivity=false
-12-16 12:28:07.299  2978  2978 I FlixTownQA: home_resumed
-12-16 12:28:07.299  2978  2978 I FlixTownQA: screen_awake HomeActivity=true
-12-16 12:28:07.433  2978  2978 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
-12-16 12:28:07.442  2978  2978 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:28:07.729  2978  2978 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:28:08.481  2978  2978 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:28:08.574  2978  2978 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:28:09.015  2978  2978 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:28:14.443  2978  2978 I FlixTownQA: home_card key=movie:1003
-12-16 12:28:14.895  2978  2978 I FlixTownQA: home_focus key=movie:1003 row=trending
-12-16 12:28:14.899  2978  2978 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:28:16.134  2978  2978 I FlixTownQA: home_card key=movie:1000
-12-16 12:28:16.733  2978  2978 I FlixTownQA: home_focus key=movie:1000 row=latest_movies
-12-16 12:28:16.749  2978  2978 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:28:18.290  2978  2978 I FlixTownQA: home_card key=series:5001
-12-16 12:28:18.699  2978  2978 I FlixTownQA: home_focus key=series:5001 row=latest_series
-12-16 12:28:18.712  2978  2978 I FlixTownQA: home_art key=series:5001 branded (unsuitable 480x270)
-12-16 12:28:21.656  2978  2978 I FlixTownQA: home_card key=movie:1000
-12-16 12:28:22.086  2978  2978 I FlixTownQA: home_focus key=movie:1000 row=latest_movies
-12-16 12:28:22.090  2978  2978 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:28:22.321  2978  2978 I FlixTownQA: home_card key=movie:1003
-12-16 12:28:22.695  2978  2978 I FlixTownQA: home_focus key=movie:1003 row=trending
-12-16 12:28:22.698  2978  2978 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:28:22.983  2978  2978 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:28:25.067  2978  2978 I FlixTownQA: nav_open
-12-16 12:28:34.252  2978  2978 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:28:34.346  2978  2978 I FlixTownQA: screen_awake DetailsActivity=true
-12-16 12:28:38.282  2978  2978 I FlixTownQA: screen_awake DetailsActivity=false
-12-16 12:28:38.306  2978  2978 I FlixTownQA: home_resumed
-12-16 12:28:38.307  2978  2978 I FlixTownQA: screen_awake HomeActivity=true
-12-16 12:28:44.007  2978  2978 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:28:44.077  2978  2978 I FlixTownQA: screen_awake DetailsActivity=true
-12-16 12:28:53.247  2978  2978 I FlixTownQA: screen_awake DetailsActivity=false
-12-16 12:28:53.336  2978  2978 I FlixTownQA: subtitle_builtin_parent=video_frame
-12-16 12:28:53.416  2978  2978 I FlixTownQA: screen_awake PlayerActivity=true
-12-16 12:28:53.436  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[] subs=[] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:28:54.558  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=- | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:28:55.076  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:28:55.530  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:28:55.651  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:28:55.786  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=play elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:28:55.939  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:28:56.372  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:28:56.889  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=play elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:28:58.460  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:00.009  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=play elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:00.545  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=audio elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:01.695  2978  2978 I FlixTownQA: tracks type=1 count=6 [English · Stereo · AAC, German · Stereo · AAC, Italian · Stereo · AAC, French · Stereo · AAC, Spanish · Stereo · AAC, English · 5.1 · AAC]
-12-16 12:29:01.698  2978  2978 I FlixTownQA: tracks type=3 count=5 [Off, English, Greek, French, Portuguese (Brazil)]
-12-16 12:29:01.699  2978  2978 I FlixTownQA: picker Audio: English · Stereo · AAC|German · Stereo · AAC|Italian · Stereo · AAC|French · Stereo · AAC|Spanish · Stereo · AAC|English · 5.1 · AAC selected=0
-12-16 12:29:01.704  2978  2978 I FlixTownQA: picker Subtitles: Off|English|Greek|French|Portuguese (Brazil) selected=0
-12-16 12:29:02.082  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=true playing=false reporting=false focus=audio elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:04.716  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:05.122  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:05.146  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=audio elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:06.740  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:08.062  2978  2978 I FlixTownQA: player controls=true pending=10 status=[→ 0:10   (+0:10)] dialog=false playing=false reporting=false focus=progress elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:08.063  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:08.514  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=10 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:08.515  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:08.541  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:08.701  2978  2978 I FlixTownQA: player controls=true pending=20 status=[→ 0:20   (+0:10)] dialog=false playing=false reporting=false focus=progress elapsed=10 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:08.711  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:09.152  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=20 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:09.161  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:09.182  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:11.334  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=20 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:11.898  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=21 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:12.937  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=22 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:13.961  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=23 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:14.152  2978  2978 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
-12-16 12:29:14.479  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=23 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:14.994  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=24 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:15.433  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:15.439  2978  2978 I FlixTownQA: player controls=true pending=34 status=[→ 0:34   (+0:10)] dialog=false playing=true reporting=false focus=progress elapsed=24 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:15.444  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:15.907  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=34 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:15.917  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:15.934  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:17.212  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=35 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:18.238  2978  2978 I FlixTownQA: player controls=true pending=46 status=[→ 0:46   (+0:10)] dialog=false playing=true reporting=false focus=progress elapsed=36 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:18.240  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:18.684  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=46 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:18.689  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:18.808  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:19.560  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=46 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:20.081  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=47 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:20.493  2978  2978 I FlixTownQA: player controls=true pending=37 status=[→ 0:37   (−0:10)] dialog=false playing=true reporting=false focus=progress elapsed=47 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:20.498  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:20.939  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=37 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:20.954  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:21.186  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:21.199  2978  2978 I FlixTownQA: player controls=true pending=27 status=[→ 0:27   (−0:10)] dialog=false playing=false reporting=false focus=progress elapsed=37 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:21.201  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:21.663  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=27 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:21.668  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:21.956  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:21.972  2978  2978 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
-12-16 12:29:22.280  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=27 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:23.583  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=28 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:24.656  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=29 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:24.984  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:24.993  2978  2978 I FlixTownQA: player controls=true pending=19 status=[→ 0:19   (−0:10)] dialog=false playing=true reporting=false focus=progress elapsed=29 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:24.995  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:25.448  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=19 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:25.452  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:25.903  2978  2978 I FlixTownQA: player controls=true pending=9 status=[→ 0:09   (−0:10)] dialog=false playing=false reporting=false focus=progress elapsed=19 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:25.913  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:25.942  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:26.425  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=9 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:26.427  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:26.707  2978  2978 I FlixTownQA: player controls=true pending=0 status=[→ 0:00   (−0:09)] dialog=false playing=false reporting=false focus=progress elapsed=9 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:26.711  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:26.990  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:27.232  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:27.236  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:27.451  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:28.146  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:29.246  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=1 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:30.316  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=2 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:30.825  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=2 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:33.645  2978  2978 I FlixTownQA: player controls=true pending=12 status=[→ 0:12   (+0:10)] dialog=false playing=false reporting=false focus=progress elapsed=2 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:33.646  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=359 frame=359 bar_top=743
-12-16 12:29:34.100  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:34.101  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:29:34.135  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok, aac 2ch de ok, aac 2ch it ok *selected, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:35.922  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=play elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:39.997  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=options elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:40.259  2978  2978 I FlixTownQA: picker Player options: Go to time|Playback info|Playback speed|Subtitle size|Subtitle appearance|Mark as watched selected=0
-12-16 12:29:40.516  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=true playing=false reporting=false focus=options elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:44.551  2978  2978 I FlixTownQA: screen_awake PlayerActivity=false
-12-16 12:29:49.986  2978  2978 I FlixTown: Back from background in the player: refresh waits
-12-16 12:29:50.014  2978  2978 I FlixTownQA: screen_awake PlayerActivity=true
-12-16 12:29:50.236  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=options elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · IT] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:50.811  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:51.073  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:51.120  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:29:51.307  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=options elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:51.855  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=13 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:52.919  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=14 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:53.964  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=15 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:55.016  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=16 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:56.054  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=17 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:57.082  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=18 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:58.175  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=19 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:59.235  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=20 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:29:59.765  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=21 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:00.795  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=22 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:01.840  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=23 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:02.878  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=24 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:03.922  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=options elapsed=25 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:04.969  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=26 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:05.490  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=26 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:06.014  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=27 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:07.044  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=28 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:07.553  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=28 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:13.182  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=28 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:13.699  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=29 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:14.759  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=30 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:15.812  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=31 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:16.322  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=31 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:19.382  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=31 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:19.898  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=32 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:20.936  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=33 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:21.989  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=34 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:22.498  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=34 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:25.050  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=35 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:26.091  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=36 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:27.151  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=37 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:28.189  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=38 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:32.276  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=38 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:33.313  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=39 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:34.342  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=40 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:34.859  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=41 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:35.155  2978  2978 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
-12-16 12:30:35.370  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=41 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:35.896  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=42 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:36.988  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=43 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:37.025  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:30:37.520  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=play elapsed=43 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:39.088  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=options elapsed=43 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:43.171  2978  2978 I FlixTownQA: picker Player options: Go to time|Playback info|Playback speed|Subtitle size|Subtitle appearance|Mark as watched selected=0
-12-16 12:30:43.671  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=true playing=false reporting=false focus=options elapsed=43 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:57.376  2978  2978 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:30:57.422  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=progress elapsed=43 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:58.956  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=43 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:30:59.984  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=progress elapsed=44 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:00.687  2978  2978 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
-12-16 12:31:01.004  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=44 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:02.031  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=45 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:03.073  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=46 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:03.606  2978  2978 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:31:04.114  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=47 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:04.624  2978  2978 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=play elapsed=47 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:07.252  2978  2978 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
-12-16 12:31:07.676  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=47 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:08.232  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=48 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:08.742  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=49 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:10.787  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=50 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:11.832  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=51 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:12.868  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=52 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:13.903  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=53 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:14.943  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=54 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:15.987  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=55 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:17.030  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=56 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:18.066  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=57 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:19.090  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=58 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:20.123  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=59 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:20.760  2978  2978 I FlixTownQA: screen_awake PlayerActivity=false
-12-16 12:31:20.802  2978  2978 I FlixTown: Back from background
-12-16 12:31:20.802  2978  2978 I FlixTown: Refresh started
-12-16 12:31:20.803  2978  2978 I FlixTownQA: screen_awake DetailsActivity=true
-12-16 12:31:21.150  2978  2978 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=60 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:31:22.480  2978  2978 I FlixTown: Refresh finished: updated
-12-16 12:31:24.534  2978  2978 I FlixTownQA: screen_awake DetailsActivity=false
-12-16 12:31:24.670  2978  2978 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:31:24.672  2978  2978 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
-12-16 12:31:24.723  2978  2978 I FlixTownQA: screen_awake ProfilesActivity=true
-12-16 12:31:25.166  2978  2978 I FlixTownQA: screen_awake ProfilesActivity=false
-12-16 12:31:31.085  7520  7520 I FlixTown: Refresh started
-12-16 12:31:31.146  7520  7520 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-16 12:31:32.620  7520  7520 I FlixTownQA: splash end shown_ms=1501
-12-16 12:31:32.670  7520  7520 I FlixTownQA: screen_awake ProfilesActivity=true
-12-16 12:31:32.844  7520  7520 I FlixTown: Refresh finished: updated
-12-16 12:31:35.742  7520  7520 I FlixTownQA: screen_awake ProfilesActivity=false
-12-16 12:31:35.897  7520  7520 I FlixTownQA: home_resumed
-12-16 12:31:35.897  7520  7520 I FlixTownQA: screen_awake HomeActivity=true
-12-16 12:31:36.080  7520  7520 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
-12-16 12:31:36.081  7520  7520 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:31:36.369  7520  7520 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:31:36.865  7520  7520 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:31:41.448  7520  7520 I FlixTownQA: nav_open
-12-16 12:31:53.230  7520  7520 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:31:53.274  7520  7520 I FlixTownQA: screen_awake RemoteGuideActivity=true
-12-16 12:31:59.765  7757  7757 I FlixTown: Refresh started
-12-16 12:31:59.809  7757  7757 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-16 12:32:00.368  7757  7757 I FlixTown: Refresh finished: account expired
-12-16 12:32:01.287  7757  7757 I FlixTownQA: splash end shown_ms=1501
+12-16 12:39:44.305  2849  2886 I FlixTownQA: seasonal_refresh_done
+12-16 12:39:59.224  2849  2849 I FlixTown: Refresh started
+12-16 12:39:59.289  2849  2849 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-16 12:40:00.778  2849  2849 I FlixTownQA: splash end shown_ms=1501
+12-16 12:40:00.937  2849  2849 I FlixTownQA: screen_awake ProfilesActivity=true
+12-16 12:40:01.939  2849  2849 I FlixTown: Refresh finished: updated
+12-16 12:40:20.961  2849  2849 I FlixTownQA: screen_awake ProfilesActivity=false
+12-16 12:40:21.176  2849  2849 I FlixTownQA: home_resumed
+12-16 12:40:21.176  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
+12-16 12:40:21.432  2849  2849 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
+12-16 12:40:21.534  2849  2849 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 12:40:22.519  2849  2849 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 12:40:22.693  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:40:23.159  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:40:28.410  2849  2849 I FlixTownQA: home_card key=movie:1003
+12-16 12:40:28.990  2849  2849 I FlixTownQA: home_focus key=movie:1003 row=trending
+12-16 12:40:28.997  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:40:30.142  2849  2849 I FlixTownQA: home_card key=movie:1000
+12-16 12:40:30.732  2849  2849 I FlixTownQA: home_focus key=movie:1000 row=latest_movies
+12-16 12:40:30.735  2849  2849 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 12:40:32.504  2849  2849 I FlixTownQA: home_card key=series:5001
+12-16 12:40:32.869  2849  2849 I FlixTownQA: home_focus key=series:5001 row=latest_series
+12-16 12:40:32.953  2849  2849 I FlixTownQA: home_art key=series:5001 branded (unsuitable 480x270)
+12-16 12:40:36.122  2849  2849 I FlixTownQA: home_card key=movie:1000
+12-16 12:40:36.504  2849  2849 I FlixTownQA: home_focus key=movie:1000 row=latest_movies
+12-16 12:40:36.528  2849  2849 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 12:40:36.862  2849  2849 I FlixTownQA: home_card key=movie:1003
+12-16 12:40:37.283  2849  2849 I FlixTownQA: home_focus key=movie:1003 row=trending
+12-16 12:40:37.294  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:40:37.526  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:40:39.645  2849  2849 I FlixTownQA: nav_open
+12-16 12:41:00.358  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:41:00.365  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:41:00.378  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:41:02.816  2849  2849 I FlixTownQA: nav_open
+12-16 12:41:06.912  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:41:06.919  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:41:06.933  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:41:09.076  2849  2849 I FlixTownQA: nav_open
+12-16 12:41:22.636  2849  2849 I FlixTownQA: picker Sort by: Recently Added|Title A–Z|Top Rated|Release Year selected=0
+12-16 12:41:30.414  2849  2849 I FlixTownQA: picker Categories: All Movies|Action|Drama|Comedy|Thriller|Family|Sci-Fi selected=0
+12-16 12:41:40.548  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
+12-16 12:41:40.678  2849  2849 I FlixTownQA: screen_awake DetailsActivity=true
+12-16 12:41:48.240  2849  2849 I FlixTownQA: screen_awake DetailsActivity=false
+12-16 12:41:48.273  2849  2849 I FlixTownQA: home_resumed
+12-16 12:41:48.273  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
+12-16 12:41:52.616  2849  2849 I FlixTownQA: nav_open
+12-16 12:42:03.152  2849  2849 I FlixTownQA: nav_open
+12-16 12:42:09.653  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
+12-16 12:42:15.023  2849  2849 I FlixTown: Back from background
+12-16 12:42:15.023  2849  2849 I FlixTown: Refresh started
+12-16 12:42:15.226  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
+12-16 12:42:15.232  2849  2849 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
+12-16 12:42:15.511  2849  2849 I FlixTownQA: screen_awake ProfilesActivity=true
+12-16 12:42:16.967  2849  2849 I FlixTown: Refresh finished: updated
+12-16 12:42:19.376  2849  2849 I FlixTownQA: screen_awake ProfilesActivity=false
+12-16 12:42:19.600  2849  2849 I FlixTownQA: home_resumed
+12-16 12:42:19.600  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
+12-16 12:42:19.809  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:42:19.826  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:42:19.956  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:42:19.973  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:42:20.370  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:42:27.524  2849  2849 I FlixTownQA: nav_open
+12-16 12:42:34.249  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
+12-16 12:43:19.956  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:19.976  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:20.000  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:20.004  2849  2849 I FlixTownQA: home_resumed
+12-16 12:43:20.004  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
+12-16 12:43:20.028  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:22.025  2849  2849 I FlixTownQA: home_card key=movie:1003
+12-16 12:43:22.444  2849  2849 I FlixTownQA: home_focus key=movie:1003 row=trending
+12-16 12:43:22.449  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:22.668  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
+12-16 12:43:22.736  2849  2849 I FlixTownQA: screen_awake DetailsActivity=true
+12-16 12:43:26.077  2849  2849 I FlixTownQA: screen_awake DetailsActivity=false
+12-16 12:43:26.165  2849  2849 I FlixTownQA: subtitle_builtin_parent=video_frame
+12-16 12:43:26.247  2849  2849 I FlixTownQA: screen_awake PlayerActivity=true
+12-16 12:43:26.265  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[] subs=[] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:27.229  2849  2849 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=- | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
+12-16 12:43:27.297  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:27.906  2849  2849 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
+12-16 12:43:28.260  2849  2849 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
+12-16 12:43:28.353  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:29.911  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=1 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:30.448  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=2 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:31.497  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=3 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:32.528  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=4 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:33.548  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=5 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:34.574  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=6 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:35.599  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=7 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:36.625  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=8 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:37.650  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=9 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:38.695  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=10 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:39.721  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=11 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:40.724  2849  2849 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
+12-16 12:43:40.757  2849  2849 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=11 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:42.339  2849  2849 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:42.851  2849  2849 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=13 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:43.711  2849  2849 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
+12-16 12:43:43.899  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=14 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 12:43:44.029  2849  2849 I FlixTownQA: screen_awake PlayerActivity=false
+12-16 12:43:44.064  2849  2849 I FlixTownQA: screen_awake DetailsActivity=true
+12-16 12:43:45.005  2849  2849 I FlixTownQA: screen_awake DetailsActivity=false
+12-16 12:43:45.086  2849  2849 I FlixTownQA: home_resumed
+12-16 12:43:45.086  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
+12-16 12:43:47.020  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:47.039  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:47.057  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:47.081  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:47.091  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:50.083  5632  5632 I FlixTown: Refresh started
+12-16 12:43:50.176  5632  5632 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-16 12:43:51.649  5632  5632 I FlixTownQA: splash end shown_ms=1501
+12-16 12:43:51.711  5632  5632 I FlixTownQA: screen_awake ProfilesActivity=true
+12-16 12:43:51.972  5632  5632 I FlixTown: Refresh finished: updated
+12-16 12:43:54.919  5632  5632 I FlixTownQA: screen_awake ProfilesActivity=false
+12-16 12:43:55.169  5632  5632 I FlixTownQA: home_resumed
+12-16 12:43:55.170  5632  5632 I FlixTownQA: screen_awake HomeActivity=true
+12-16 12:43:55.368  5632  5632 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 12:43:55.454  5632  5632 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
+12-16 12:43:56.028  5632  5632 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:56.654  5632  5632 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:43:56.655  5632  5632 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 12:44:00.658  5632  5632 I FlixTownQA: nav_open
+12-16 12:44:12.550  5632  5632 I FlixTownQA: screen_awake HomeActivity=false
+12-16 12:44:12.575  5632  5632 I FlixTownQA: screen_awake RemoteGuideActivity=true
+12-16 12:44:19.219  5860  5860 I FlixTown: Refresh started
+12-16 12:44:19.299  5860  5860 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-16 12:44:19.858  5860  5860 I FlixTown: Refresh finished: account expired
+12-16 12:44:20.758  5860  5860 I FlixTownQA: splash end shown_ms=1501
