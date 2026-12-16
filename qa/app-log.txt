@@ -1,132 +1,135 @@
-12-16 12:39:44.305  2849  2886 I FlixTownQA: seasonal_refresh_done
-12-16 12:39:59.224  2849  2849 I FlixTown: Refresh started
-12-16 12:39:59.289  2849  2849 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-16 12:40:00.778  2849  2849 I FlixTownQA: splash end shown_ms=1501
-12-16 12:40:00.937  2849  2849 I FlixTownQA: screen_awake ProfilesActivity=true
-12-16 12:40:01.939  2849  2849 I FlixTown: Refresh finished: updated
-12-16 12:40:20.961  2849  2849 I FlixTownQA: screen_awake ProfilesActivity=false
-12-16 12:40:21.176  2849  2849 I FlixTownQA: home_resumed
-12-16 12:40:21.176  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
-12-16 12:40:21.432  2849  2849 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
-12-16 12:40:21.534  2849  2849 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:40:22.519  2849  2849 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:40:22.693  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:40:23.159  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:40:28.410  2849  2849 I FlixTownQA: home_card key=movie:1003
-12-16 12:40:28.990  2849  2849 I FlixTownQA: home_focus key=movie:1003 row=trending
-12-16 12:40:28.997  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:40:30.142  2849  2849 I FlixTownQA: home_card key=movie:1000
-12-16 12:40:30.732  2849  2849 I FlixTownQA: home_focus key=movie:1000 row=latest_movies
-12-16 12:40:30.735  2849  2849 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:40:32.504  2849  2849 I FlixTownQA: home_card key=series:5001
-12-16 12:40:32.869  2849  2849 I FlixTownQA: home_focus key=series:5001 row=latest_series
-12-16 12:40:32.953  2849  2849 I FlixTownQA: home_art key=series:5001 branded (unsuitable 480x270)
-12-16 12:40:36.122  2849  2849 I FlixTownQA: home_card key=movie:1000
-12-16 12:40:36.504  2849  2849 I FlixTownQA: home_focus key=movie:1000 row=latest_movies
-12-16 12:40:36.528  2849  2849 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:40:36.862  2849  2849 I FlixTownQA: home_card key=movie:1003
-12-16 12:40:37.283  2849  2849 I FlixTownQA: home_focus key=movie:1003 row=trending
-12-16 12:40:37.294  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:40:37.526  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:40:39.645  2849  2849 I FlixTownQA: nav_open
-12-16 12:41:00.358  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:41:00.365  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:41:00.378  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:41:02.816  2849  2849 I FlixTownQA: nav_open
-12-16 12:41:06.912  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:41:06.919  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:41:06.933  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:41:09.076  2849  2849 I FlixTownQA: nav_open
-12-16 12:41:22.636  2849  2849 I FlixTownQA: picker Sort by: Recently Added|Title A–Z|Top Rated|Release Year selected=0
-12-16 12:41:30.414  2849  2849 I FlixTownQA: picker Categories: All Movies|Action|Drama|Comedy|Thriller|Family|Sci-Fi selected=0
-12-16 12:41:40.548  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:41:40.678  2849  2849 I FlixTownQA: screen_awake DetailsActivity=true
-12-16 12:41:48.240  2849  2849 I FlixTownQA: screen_awake DetailsActivity=false
-12-16 12:41:48.273  2849  2849 I FlixTownQA: home_resumed
-12-16 12:41:48.273  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
-12-16 12:41:52.616  2849  2849 I FlixTownQA: nav_open
-12-16 12:42:03.152  2849  2849 I FlixTownQA: nav_open
-12-16 12:42:09.653  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:42:15.023  2849  2849 I FlixTown: Back from background
-12-16 12:42:15.023  2849  2849 I FlixTown: Refresh started
-12-16 12:42:15.226  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:42:15.232  2849  2849 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
-12-16 12:42:15.511  2849  2849 I FlixTownQA: screen_awake ProfilesActivity=true
-12-16 12:42:16.967  2849  2849 I FlixTown: Refresh finished: updated
-12-16 12:42:19.376  2849  2849 I FlixTownQA: screen_awake ProfilesActivity=false
-12-16 12:42:19.600  2849  2849 I FlixTownQA: home_resumed
-12-16 12:42:19.600  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
-12-16 12:42:19.809  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:42:19.826  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:42:19.956  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:42:19.973  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:42:20.370  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:42:27.524  2849  2849 I FlixTownQA: nav_open
-12-16 12:42:34.249  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:43:19.956  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:19.976  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:20.000  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:20.004  2849  2849 I FlixTownQA: home_resumed
-12-16 12:43:20.004  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
-12-16 12:43:20.028  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:22.025  2849  2849 I FlixTownQA: home_card key=movie:1003
-12-16 12:43:22.444  2849  2849 I FlixTownQA: home_focus key=movie:1003 row=trending
-12-16 12:43:22.449  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:22.668  2849  2849 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:43:22.736  2849  2849 I FlixTownQA: screen_awake DetailsActivity=true
-12-16 12:43:26.077  2849  2849 I FlixTownQA: screen_awake DetailsActivity=false
-12-16 12:43:26.165  2849  2849 I FlixTownQA: subtitle_builtin_parent=video_frame
-12-16 12:43:26.247  2849  2849 I FlixTownQA: screen_awake PlayerActivity=true
-12-16 12:43:26.265  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[] subs=[] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:27.229  2849  2849 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=- | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:43:27.297  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:27.906  2849  2849 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:43:28.260  2849  2849 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-16 12:43:28.353  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:29.911  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=1 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:30.448  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=2 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:31.497  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=3 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:32.528  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=4 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:33.548  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=5 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:34.574  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=6 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:35.599  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=7 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:36.625  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=8 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:37.650  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=9 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:38.695  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=10 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:39.721  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=11 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:40.724  2849  2849 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-16 12:43:40.757  2849  2849 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=11 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:42.339  2849  2849 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:42.851  2849  2849 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=13 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:43.711  2849  2849 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
-12-16 12:43:43.899  2849  2849 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=14 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-16 12:43:44.029  2849  2849 I FlixTownQA: screen_awake PlayerActivity=false
-12-16 12:43:44.064  2849  2849 I FlixTownQA: screen_awake DetailsActivity=true
-12-16 12:43:45.005  2849  2849 I FlixTownQA: screen_awake DetailsActivity=false
-12-16 12:43:45.086  2849  2849 I FlixTownQA: home_resumed
-12-16 12:43:45.086  2849  2849 I FlixTownQA: screen_awake HomeActivity=true
-12-16 12:43:47.020  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:47.039  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:47.057  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:47.081  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:47.091  2849  2849 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:50.083  5632  5632 I FlixTown: Refresh started
-12-16 12:43:50.176  5632  5632 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-16 12:43:51.649  5632  5632 I FlixTownQA: splash end shown_ms=1501
-12-16 12:43:51.711  5632  5632 I FlixTownQA: screen_awake ProfilesActivity=true
-12-16 12:43:51.972  5632  5632 I FlixTown: Refresh finished: updated
-12-16 12:43:54.919  5632  5632 I FlixTownQA: screen_awake ProfilesActivity=false
-12-16 12:43:55.169  5632  5632 I FlixTownQA: home_resumed
-12-16 12:43:55.170  5632  5632 I FlixTownQA: screen_awake HomeActivity=true
-12-16 12:43:55.368  5632  5632 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-16 12:43:55.454  5632  5632 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
-12-16 12:43:56.028  5632  5632 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:56.654  5632  5632 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:43:56.655  5632  5632 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-16 12:44:00.658  5632  5632 I FlixTownQA: nav_open
-12-16 12:44:12.550  5632  5632 I FlixTownQA: screen_awake HomeActivity=false
-12-16 12:44:12.575  5632  5632 I FlixTownQA: screen_awake RemoteGuideActivity=true
-12-16 12:44:19.219  5860  5860 I FlixTown: Refresh started
-12-16 12:44:19.299  5860  5860 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-16 12:44:19.858  5860  5860 I FlixTown: Refresh finished: account expired
-12-16 12:44:20.758  5860  5860 I FlixTownQA: splash end shown_ms=1501
+12-16 13:01:28.221  2837  2876 I FlixTownQA: seasonal_refresh_done
+12-16 13:01:42.907  2837  2837 I FlixTown: Refresh started
+12-16 13:01:43.057  2837  2837 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-16 13:01:44.546  2837  2837 I FlixTownQA: splash end shown_ms=1501
+12-16 13:01:44.611  2837  2837 I FlixTownQA: screen_awake ProfilesActivity=true
+12-16 13:01:44.755  2837  2837 I FlixTown: Refresh finished: updated
+12-16 13:02:02.701  2837  2837 I FlixTownQA: screen_awake ProfilesActivity=false
+12-16 13:02:03.028  2837  2837 I FlixTownQA: home_resumed
+12-16 13:02:03.028  2837  2837 I FlixTownQA: screen_awake HomeActivity=true
+12-16 13:02:03.180  2837  2837 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
+12-16 13:02:03.198  2837  2837 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 13:02:04.105  2837  2837 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 13:02:04.181  2837  2837 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 13:02:04.258  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:04.765  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:10.160  2837  2837 I FlixTownQA: home_card key=movie:1003
+12-16 13:02:10.777  2837  2837 I FlixTownQA: home_focus key=movie:1003 row=trending
+12-16 13:02:10.779  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:11.885  2837  2837 I FlixTownQA: home_card key=movie:1000
+12-16 13:02:12.442  2837  2837 I FlixTownQA: home_focus key=movie:1000 row=latest_movies
+12-16 13:02:12.444  2837  2837 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 13:02:14.266  2837  2837 I FlixTownQA: home_card key=series:5001
+12-16 13:02:14.660  2837  2837 I FlixTownQA: home_focus key=series:5001 row=latest_series
+12-16 13:02:14.746  2837  2837 I FlixTownQA: home_art key=series:5001 branded (unsuitable 480x270)
+12-16 13:02:17.687  2837  2837 I FlixTownQA: home_card key=movie:1000
+12-16 13:02:18.083  2837  2837 I FlixTownQA: home_focus key=movie:1000 row=latest_movies
+12-16 13:02:18.089  2837  2837 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-16 13:02:18.407  2837  2837 I FlixTownQA: home_card key=movie:1003
+12-16 13:02:18.796  2837  2837 I FlixTownQA: home_focus key=movie:1003 row=trending
+12-16 13:02:18.797  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:19.144  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:21.261  2837  2837 I FlixTownQA: nav_open
+12-16 13:02:41.848  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:41.851  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:41.857  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:44.268  2837  2837 I FlixTownQA: nav_open
+12-16 13:02:48.345  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:48.348  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:48.355  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:02:50.505  2837  2837 I FlixTownQA: nav_open
+12-16 13:03:03.936  2837  2837 I FlixTownQA: picker Sort by: Recently Added|Title A–Z|Top Rated|Release Year selected=0
+12-16 13:03:11.630  2837  2837 I FlixTownQA: picker Categories: All Movies|Action|Drama|Comedy|Thriller|Family|Sci-Fi selected=0
+12-16 13:03:21.496  2837  2837 I FlixTownQA: screen_awake HomeActivity=false
+12-16 13:03:21.597  2837  2837 I FlixTownQA: screen_awake DetailsActivity=true
+12-16 13:03:29.127  2837  2837 I FlixTownQA: screen_awake DetailsActivity=false
+12-16 13:03:29.156  2837  2837 I FlixTownQA: home_resumed
+12-16 13:03:29.157  2837  2837 I FlixTownQA: screen_awake HomeActivity=true
+12-16 13:03:33.345  2837  2837 I FlixTownQA: nav_open
+12-16 13:03:43.596  2837  2837 I FlixTownQA: nav_open
+12-16 13:03:50.044  2837  2837 I FlixTownQA: screen_awake HomeActivity=false
+12-16 13:03:54.968  2837  2837 I FlixTown: Back from background
+12-16 13:03:54.968  2837  2837 I FlixTown: Refresh started
+12-16 13:03:55.099  2837  2837 I FlixTownQA: screen_awake HomeActivity=false
+12-16 13:03:55.119  2837  2837 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
+12-16 13:03:55.184  2837  2837 I FlixTownQA: screen_awake ProfilesActivity=true
+12-16 13:03:56.807  2837  2837 I FlixTown: Refresh finished: updated
+12-16 13:03:59.127  2837  2837 I FlixTownQA: screen_awake ProfilesActivity=false
+12-16 13:03:59.386  2837  2837 I FlixTownQA: home_resumed
+12-16 13:03:59.386  2837  2837 I FlixTownQA: screen_awake HomeActivity=true
+12-16 13:03:59.513  2837  2837 I FlixTownQA: home_art key=movie:1999 branded (unsuitable 480x270)
+12-16 13:03:59.594  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:03:59.602  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:03:59.606  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:03:59.710  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:04:00.045  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:04:07.230  2837  2837 I FlixTownQA: nav_open
+12-16 13:04:13.876  2837  2837 I FlixTownQA: screen_awake HomeActivity=false
+12-16 13:04:59.131  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:04:59.134  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:04:59.140  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:04:59.141  2837  2837 I FlixTownQA: home_resumed
+12-16 13:04:59.141  2837  2837 I FlixTownQA: screen_awake HomeActivity=true
+12-16 13:04:59.157  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:01.199  2837  2837 I FlixTownQA: home_card key=movie:1003
+12-16 13:05:01.586  2837  2837 I FlixTownQA: home_focus key=movie:1003 row=trending
+12-16 13:05:01.588  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:01.846  2837  2837 I FlixTownQA: screen_awake HomeActivity=false
+12-16 13:05:01.974  2837  2837 I FlixTownQA: screen_awake DetailsActivity=true
+12-16 13:05:05.242  2837  2837 I FlixTownQA: screen_awake DetailsActivity=false
+12-16 13:05:05.336  2837  2837 I FlixTownQA: subtitle_builtin_parent=video_frame
+12-16 13:05:05.397  2837  2837 I FlixTownQA: screen_awake PlayerActivity=true
+12-16 13:05:05.404  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[] subs=[] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:06.469  2837  2837 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=- | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
+12-16 13:05:06.925  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:07.176  2837  2837 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
+12-16 13:05:07.499  2837  2837 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
+12-16 13:05:07.995  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:09.008  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=1 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:10.015  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=2 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:11.019  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=3 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:12.024  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=4 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:13.028  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=5 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:14.032  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=6 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:15.037  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=7 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:16.044  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=8 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:17.055  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=9 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:18.063  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=10 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:19.068  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=11 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:19.888  2837  2837 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
+12-16 13:05:20.098  2837  2837 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=11 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:21.115  2837  2837 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:22.123  2837  2837 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=play elapsed=13 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:22.881  2837  2837 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
+12-16 13:05:23.134  2837  2837 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=14 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-16 13:05:23.485  2837  2837 I FlixTownQA: screen_awake PlayerActivity=false
+12-16 13:05:23.542  2837  2837 I FlixTownQA: screen_awake DetailsActivity=true
+12-16 13:05:24.631  2837  2837 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder | errors=underrun
+12-16 13:05:24.653  2837  2837 I FlixTownQA: screen_awake DetailsActivity=false
+12-16 13:05:24.724  2837  2837 I FlixTownQA: home_resumed
+12-16 13:05:24.725  2837  2837 I FlixTownQA: screen_awake HomeActivity=true
+12-16 13:05:26.738  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:26.759  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:26.775  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:26.786  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:26.796  2837  2837 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:29.790  5727  5727 I FlixTown: Refresh started
+12-16 13:05:29.893  5727  5727 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-16 13:05:31.357  5727  5727 I FlixTownQA: splash end shown_ms=1501
+12-16 13:05:31.420  5727  5727 I FlixTownQA: screen_awake ProfilesActivity=true
+12-16 13:05:31.671  5727  5727 I FlixTown: Refresh finished: updated
+12-16 13:05:34.610  5727  5727 I FlixTownQA: screen_awake ProfilesActivity=false
+12-16 13:05:34.942  5727  5727 I FlixTownQA: home_resumed
+12-16 13:05:34.942  5727  5727 I FlixTownQA: screen_awake HomeActivity=true
+12-16 13:05:35.141  5727  5727 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
+12-16 13:05:35.612  5727  5727 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:35.686  5727  5727 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:35.750  5727  5727 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:36.406  5727  5727 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-16 13:05:40.333  5727  5727 I FlixTownQA: nav_open
+12-16 13:05:52.514  5727  5727 I FlixTownQA: screen_awake HomeActivity=false
+12-16 13:05:52.561  5727  5727 I FlixTownQA: screen_awake RemoteGuideActivity=true
+12-16 13:05:59.282  5956  5956 I FlixTown: Refresh started
+12-16 13:05:59.359  5956  5956 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-16 13:05:59.925  5956  5956 I FlixTown: Refresh finished: account expired
+12-16 13:06:00.832  5956  5956 I FlixTownQA: splash end shown_ms=1502

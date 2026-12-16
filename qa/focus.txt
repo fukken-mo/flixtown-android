@@ -1,123 +1,123 @@
 == home
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.LinearLayout{254d16b VFE...C.. .F...... 0,0-218,104 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.LinearLayout{2cf5048 VFE...C.. .F...... 0,0-218,104 aid=1073741825}
 == row-1
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                      android.widget.FrameLayout{d575cd1 VFE...C.. .F...... 16,10-428,530 aid=1073741826}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.FrameLayout{90acab6 VFE...C.. .F...... 16,10-428,530 aid=1073741826}
 == row-2
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                      android.widget.FrameLayout{5d4d69e VFE...C.. .F...... 16,10-296,506 aid=1073741827}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.FrameLayout{30c96ff VFE...C.. .F...... 16,10-296,506 aid=1073741827}
 == row-3
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                      android.widget.FrameLayout{362766c VFE...C.. .F...... 16,10-296,506 aid=1073741828}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.FrameLayout{34741b5 VFE...C.. .F...... 16,10-296,506 aid=1073741828}
 == row-last-down
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                      android.widget.FrameLayout{362766c VFE...C.. .F...... 16,10-296,506 aid=1073741828}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.FrameLayout{34741b5 VFE...C.. .F...... 16,10-296,506 aid=1073741828}
 == hero-again
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.LinearLayout{254d16b VFE...C.. .F...... 0,0-218,104 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.LinearLayout{2cf5048 VFE...C.. .F...... 0,0-218,104 aid=1073741825}
 == search-open
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.TextView{19ec291 VFED..C.. .F...... 0,0-40,92 aid=1073741831}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.TextView{3651d76 VFED..C.. .F...... 0,0-40,92 aid=1073741831}
 == search-typed
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.TextView{19ec291 VFED..C.. .F...... 0,0-40,92 aid=1073741831}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.TextView{3651d76 VFED..C.. .F...... 0,0-40,92 aid=1073741831}
 == search-results
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                    android.widget.LinearLayout{ad18cdc VFE...C.. .F...... 0,12-230,437 aid=1073741833}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{580cf65 VFE...C.. .F...... 0,12-230,437 aid=1073741833}
 == search-movies-tab
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                      android.widget.LinearLayout{43e0ac6 VFE...C.. .F...... 130,0-323,96 aid=1073741835}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.LinearLayout{2734c07 VFE...C.. .F...... 130,0-323,96 aid=1073741835}
 == search-scrolled
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                    android.widget.LinearLayout{4be0314 VFE...C.. .F...... 0,12-230,437 aid=1073741837}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{cb5a53d VFE...C.. .F...... 0,12-230,437 aid=1073741837}
 == search-back-up
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                      android.widget.LinearLayout{43e0ac6 VFE...C.. .F...... 130,0-323,96 aid=1073741835}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.LinearLayout{2734c07 VFE...C.. .F...... 130,0-323,96 aid=1073741835}
 == search-keys
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.TextView{c71df7 VFED..C.. .F...... 81,0-122,92 aid=1073741839}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.TextView{cba27e4 VFED..C.. .F...... 81,0-122,92 aid=1073741839}
 == back-home
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.LinearLayout{254d16b VFE...C.. .F...... 0,0-218,104 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.LinearLayout{2cf5048 VFE...C.. .F...... 0,0-218,104 aid=1073741825}
 == search-fresh
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.TextView{19ec291 VFED..C.. .F...... 0,0-40,92 aid=1073741831}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.TextView{3651d76 VFED..C.. .F...... 0,0-40,92 aid=1073741831}
 == movies-enter
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{f33bc00 VFE...C.. .F...... 16,8-288,496 aid=1073741841}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{b78c04d VFE...C.. .F...... 16,8-288,496 aid=1073741841}
 == grid-right
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{f8d0b18 VFE...C.. .F...... 288,8-560,496 aid=1073741842}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{caaac05 VFE...C.. .F...... 288,8-560,496 aid=1073741842}
 == grid-down
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{a83aca8 VFE...C.. .F...... 288,217-560,705 aid=1073741843}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{1927d55 VFE...C.. .F...... 288,217-560,705 aid=1073741843}
 == grid-left
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{b73fb90 VFE...C.. .F...... 16,217-288,705 aid=1073741844}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{5daf79d VFE...C.. .F...... 16,217-288,705 aid=1073741844}
 == grid-up
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{f33bc00 VFE...C.. .F...... 16,8-288,496 aid=1073741841}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{b78c04d VFE...C.. .F...... 16,8-288,496 aid=1073741841}
 == up-to-sort
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                    android.widget.Button{6144720 VFED..C.. .F...... 0,0-385,92 aid=1073741845}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.Button{a398aed VFED..C.. .F...... 0,0-385,92 aid=1073741845}
 == after-sort
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                    android.widget.Button{4edd631 VFED..C.. .F...... 0,0-294,92 aid=1073741848}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.Button{eb661a VFED..C.. .F...... 0,0-294,92 aid=1073741848}
 == sort-to-grid
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{a9348f7 VFE...C.. .F...... 16,8-288,496 aid=1073741849}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{5b42408 VFE...C.. .F...... 16,8-288,496 aid=1073741849}
 == category-chip
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                    android.widget.Button{b6d5116 VFED..C.. .F...... 314,0-583,92 aid=1073741850}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.Button{f72954b VFED..C.. .F...... 314,0-583,92 aid=1073741850}
 == after-category
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                    android.widget.Button{66146c4 VFED..C.. .F...... 314,0-496,92 aid=1073741854}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.Button{250d4c VFED..C.. .F...... 314,0-496,92 aid=1073741854}
 == category-to-grid
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{87f1f0d VFE...C.. .F...... 16,8-288,496 aid=1073741855}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{f85daf5 VFE...C.. .F...... 16,8-288,496 aid=1073741855}
 == grid-moved
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{1a9b7f7 VFE...C.. .F...... 560,380-832,868 aid=1073741858}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{348ef9f VFE...C.. .F...... 560,380-832,868 aid=1073741858}
 == back-from-details
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{1a9b7f7 VFE...C.. .F...... 560,380-832,868 aid=1073741858}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{348ef9f VFE...C.. .F...... 560,380-832,868 aid=1073741858}
 == tv-enter
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{21d1b10 VFE...C.. .F...... 16,8-288,496 aid=1073741862}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{c097a19 VFE...C.. .F...... 16,8-288,496 aid=1073741862}
 == tv-moved
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{3e09b8 VFE...C.. .F...... 288,217-560,705 aid=1073741864}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{65ca5a1 VFE...C.. .F...... 288,217-560,705 aid=1073741864}
 == tv-up
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{a413c28 VFE...C.. .F...... 288,8-560,496 aid=1073741865}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{a475351 VFE...C.. .F...... 288,8-560,496 aid=1073741865}
 == before-background
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{e94479c VFE...C.. .F...... 560,8-832,496 aid=1073741868}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{92252b5 VFE...C.. .F...... 560,8-832,496 aid=1073741868}
 == returned
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.LinearLayout{49dd357 VFE...C.. .F...... 0,0-218,104 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.LinearLayout{522d00 VFE...C.. .F...... 0,0-218,104 aid=1073741825}
 == after-refresh
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.LinearLayout{49dd357 VFE...C.. .F...... 0,0-218,104 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.LinearLayout{522d00 VFE...C.. .F...... 0,0-218,104 aid=1073741825}
 == new-title-first
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.LinearLayout{b9b97c7 VFE...C.. .F...... 20,310-508,402 aid=1073741826}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.LinearLayout{bf44fb0 VFE...C.. .F...... 20,310-508,402 aid=1073741826}
 == settings-enter
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  android.widget.EditText{b4b92e0 VFED..CL. .F...... 300,0-1196,92 #5 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.EditText{429485c VFED..CL. .F...... 300,0-1196,92 #5 aid=1073741824}
 == settings-autoplay
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  androidx.leanback.widget.VerticalGridView{aaf803f VFE...... .F...... 0,0-1728,926 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  androidx.leanback.widget.VerticalGridView{e43e0eb VFE...... .F...... 0,0-1728,926 aid=1073741825}
 == settings-lower
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  androidx.leanback.widget.VerticalGridView{aaf803f VFE...... .F...... 0,0-1728,926 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  androidx.leanback.widget.VerticalGridView{e43e0eb VFE...... .F...... 0,0-1728,926 aid=1073741825}
 == sign-out-cancelled
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                  androidx.leanback.widget.VerticalGridView{aaf803f VFE...... .F...... 0,0-1728,926 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  androidx.leanback.widget.VerticalGridView{e43e0eb VFE...... .F...... 0,0-1728,926 aid=1073741825}
 == launch-home
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F....ID 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                        android.widget.LinearLayout{d464066 VFE...C.. .F...... 0,0-288,104 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F....ID 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.LinearLayout{ad02127 VFE...C.. .F...... 0,0-288,104 aid=1073741825}
 == sign-out-row
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{13dc573 VFE...C.. .F....ID 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
-                    android.widget.LinearLayout{74239d2 VFE...C.. .F...... 16,85-1536,216 aid=1073741832}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{7936486 VFE...C.. .F....ID 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{87ea45b VFE...C.. .F...... 16,85-1536,216 aid=1073741840}
