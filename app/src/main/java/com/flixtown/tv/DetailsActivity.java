@@ -366,26 +366,31 @@ public class DetailsActivity extends Activity {
         openEpisodeId=open<0?"":ordered.get(open).optString("id");openEpisodeCard=null;
         if(open>=0){int at=seasons.indexOf(seasonOf.get(open));if(at>=0)seasonIndex=at;}
         String[] names=new String[seasons.size()];for(int i=0;i<seasons.size();i++)names[i]="Season "+seasons.get(i);
-        // Seasons as a row of chips (the shown one highlighted); a long run of seasons scrolls sideways.
-        HorizontalScrollView chipScroll=new HorizontalScrollView(this);chipScroll.setHorizontalScrollBarEnabled(false);
-        chipScroll.setClipChildren(false);chipScroll.setClipToPadding(false);
-        LinearLayout chips=Ui.row(this);chips.setClipChildren(false);chips.setClipToPadding(false);chipScroll.addView(chips);
-        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,Ui.dp(this,46));sp.bottomMargin=Ui.dp(this,4);sp.leftMargin=-Ui.dp(this,Ui.HALO);
-        episodeArea.addView(chipScroll,0,sp);
+        // One "Season N ▾" button; OK opens the season panel on the right (SeasonPanel), with progress per season.
+        LinearLayout seasonBar=Ui.row(this);seasonBar.setGravity(Gravity.CENTER_VERTICAL);seasonBar.setClipChildren(false);seasonBar.setClipToPadding(false);
+        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,Ui.dp(this,50));sp.bottomMargin=Ui.dp(this,4);sp.leftMargin=-Ui.dp(this,Ui.HALO);
+        episodeArea.addView(seasonBar,0,sp);
         seasonChips.clear();
-        for(int i=0;i<names.length;i++){final int index=i;
-            Button chip=Ui.button(this,names[i]);chip.setTextSize(16);chip.setId(View.generateViewId());chip.setPadding(Ui.dp(this,20),0,Ui.dp(this,20),0);
-            if(i==seasonIndex){Ui.styleButton(chip,Ui.SELECTED);seasonSelector=chip;}
-            chip.setNextFocusUpId(episodeMoreInfo.getId());
-            LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,-1);if(i>0)cp.leftMargin=Ui.dp(this,4);
-            chips.addView(chip,cp);seasonChips.add(chip);
-            chip.setOnClickListener(v->{
-                if(index==seasonIndex){focusFirstEpisode();return;}
-                Ui.styleButton(seasonSelector,Ui.SECONDARY);Ui.styleButton(chip,Ui.SELECTED);
-                seasonIndex=index;seasonSelector=chip;episodeMoreInfo.setNextFocusDownId(chip.getId());
-                showSeason(episodes,seasons.get(index),ordered);
+        Button pick=Ui.button(this,"");pick.setTextSize(17);pick.setId(View.generateViewId());pick.setPadding(Ui.dp(this,24),0,Ui.dp(this,22),0);
+        pick.setNextFocusUpId(episodeMoreInfo.getId());pick.setNextFocusLeftId(pick.getId());pick.setNextFocusRightId(pick.getId());
+        seasonBar.addView(pick,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,-1));
+        TextView count=Ui.text(this,"",16);count.setTextColor(Ui.TEXT_3);
+        LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-2,-2);cp.leftMargin=Ui.dp(this,10);seasonBar.addView(count,cp);
+        seasonSelector=pick;seasonChips.add(pick);
+        Runnable label=()->{JSONArray list=episodes.optJSONArray(seasons.get(seasonIndex));int n=list==null?0:list.length();
+            pick.setText(names[seasonIndex]+(names.length>1?"   ▾":""));count.setText(n+(n==1?" episode":" episodes"));};
+        label.run();
+        pick.setOnClickListener(v->{
+            if(names.length<2){focusFirstEpisode();return;}
+            int[] counts=new int[names.length],watched=new int[names.length];
+            for(int i=0;i<names.length;i++){JSONArray list=episodes.optJSONArray(seasons.get(i));if(list==null)continue;counts[i]=list.length();
+                for(int e=0;e<list.length();e++){JSONObject ep=list.optJSONObject(e);
+                    if(ep!=null&&prefs.getBoolean(ViewerOptions.watchedKey("series",id,ep.optString("id")),false))watched[i]++;}}
+            SeasonPanel.show(this,title,names,counts,watched,seasonIndex,index->{
+                if(index==seasonIndex){pick.requestFocus();return;}
+                seasonIndex=index;label.run();showSeason(episodes,seasons.get(index),ordered);pick.requestFocus();
             });
-        }
+        });
         episodeMoreInfo.setNextFocusDownId(seasonSelector.getId());
         showSeason(episodes,seasons.get(seasonIndex),ordered);
         playOnOpen();
@@ -555,7 +560,8 @@ public class DetailsActivity extends Activity {
         TextView label=Ui.text(this,ep.optString("title","Episode "+number),15);label.setMaxLines(2);label.setEllipsize(TextUtils.TruncateAt.END);
         Ui.pad(label,this,12,0,12,8);
         frame.addView(label,new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM));
-        GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(this,3),Ui.CARD_RING);ring.setColor(0);
+        // Episodes highlight in the app's red (posters elsewhere keep the white ring).
+        GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(this,3),Ui.GLOW);ring.setColor(0);
         frame.setTag(ep);
         frame.setOnFocusChangeListener((v,focused)->{
             if(focused)scheduleEpisodePreview(ep,frame);else cancelEpisodePreview();

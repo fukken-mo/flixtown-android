@@ -142,7 +142,8 @@ final class SearchPage implements HomeCards.Listener {
             tab.setBackground(keyBackground(false));Ui.pad(tab,a,12,6,12,0);
             TextView label=Ui.heading(a,KINDS[i],22);label.setTextColor(on?Ui.TEXT:Ui.TEXT_3);tab.addView(label);
             View line=new View(a);line.setBackground(Ui.rounded(Ui.GLOW,2,a));line.setVisibility(on?View.VISIBLE:View.INVISIBLE);
-            LinearLayout.LayoutParams up=new LinearLayout.LayoutParams(-1,Ui.dp(a,3));up.topMargin=Ui.dp(a,5);tab.addView(line,up);
+            // Sized to the label: a match_parent View inside a wrap_content column would take the whole row.
+            LinearLayout.LayoutParams up=new LinearLayout.LayoutParams((int)Math.ceil(label.getPaint().measureText(KINDS[i])),Ui.dp(a,3));up.topMargin=Ui.dp(a,5);tab.addView(line,up);
             tab.setContentDescription("Search "+KINDS[i]+(on?", selected":""));
             tab.setOnFocusChangeListener((v,f)->{Ui.focusScale(v,f);label.setTextColor(f||which==kind?Ui.TEXT:Ui.TEXT_3);
                 line.setBackground(Ui.rounded(f?0xFFFFFFFF:Ui.GLOW,2,a));if(f)host.searchFocused(v);});
