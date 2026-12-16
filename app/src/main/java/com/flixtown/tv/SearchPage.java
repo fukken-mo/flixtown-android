@@ -96,8 +96,8 @@ final class SearchPage {
         grid.setClipChildren(true);grid.setClipToPadding(true);
         int glow=Ui.dp(a,PosterAdapter.GLOW_DP),side=edge-glow;
         android.util.DisplayMetrics m=a.getResources().getDisplayMetrics();
-        int space=m.widthPixels-Ui.dp(a,NavRail.COLLAPSED_DP)-side-right;
-        columns=7;int cardWidth=space/columns;artWidth=cardWidth-2*glow;artHeight=artWidth*3/2;
+        int gridSpace=m.widthPixels-Ui.dp(a,NavRail.COLLAPSED_DP)-side-right;
+        columns=7;int cardWidth=gridSpace/columns;artWidth=cardWidth-2*glow;artHeight=artWidth*3/2;
         grid.setNumColumns(columns);grid.setHorizontalSpacing(0);grid.setVerticalSpacing(Ui.dp(a,4));
         grid.setPadding(0,Ui.dp(a,6),0,safeY);
         grid.setWindowAlignment(BaseGridView.WINDOW_ALIGN_LOW_EDGE);
