@@ -17,36 +17,33 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.leanback.widget.BaseGridView;
-import androidx.leanback.widget.HorizontalGridView;
-import androidx.leanback.widget.OnChildViewHolderSelectedListener;
 import androidx.leanback.widget.VerticalGridView;
-import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /**
  * Search ("Spotlight"): a wide search bar, the alphabet on one line under it, All / Movies / TV Shows
- * tabs, and results laid out exactly like Home: a row of landscape Top Results, then poster rows.
+ * tabs, and one grid of posters (with names) under them that fills in as you type; Up from its top row goes to the tabs.
  *
  * The keyboard is Flix Town's own, so nothing depends on the TV's system keyboard; letters typed on a
  * remote or keyboard also go straight in (HomeActivity forwards them). Letters are plain text that
  * light up red only when the remote is on them (the app's one focus rule). Left from the first key or
- * a row's first card leaves the page (HomeActivity opens the menu). Every change updates the rows at once.
+ * the grid's first column leaves the page (HomeActivity opens the menu). Every change updates the grid at once.
  */
-final class SearchPage implements HomeCards.Listener {
+final class SearchPage {
     interface Host { void searchFocused(View v); void openTitle(Catalog.Item item); }
 
     private static final String[] KINDS={"All","Movies","TV Shows"};
     private static final String LETTERS="abcdefghijklmnopqrstuvwxyz",DIGITS="1234567890";
-    private static final int TOP=10,ROW=30,MAX_QUERY=40;
+    private static final int RECENT=42,ROW=200,MAX_RESULTS=140,MAX_QUERY=40;
 
     final FrameLayout root;
     private final Activity a;private final Host host;
     private final TextView field,count,empty;
     private final LinearLayout letters,tabs;private final TextView toggle;
-    private final VerticalGridView rows;private final RowsAdapter adapter=new RowsAdapter();
-    private final List<HomeFeed.Section> sections=new ArrayList<>();
+    private final VerticalGridView grid;private final TextView heading;private PosterAdapter posters;
+    private final List<Catalog.Item> results=new ArrayList<>();private final int columns,artWidth,artHeight;
     private final List<Catalog.Item> movies=new ArrayList<>(),series=new ArrayList<>();
     private final StringBuilder query=new StringBuilder();
     private int kind;private boolean digits;
@@ -90,19 +87,32 @@ final class SearchPage implements HomeCards.Listener {
         LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(-2,Ui.dp(a,48));tp.topMargin=Ui.dp(a,8);tp.leftMargin=-Ui.dp(a,12);header.addView(tabs,tp);
         buildTabs(-1);
 
-        /* ---- Results: Home-style rows ---- */
+        /* ---- Results: one poster grid that fills in as you type ---- */
         int top=safeY+Ui.dp(a,56+10+46+8+48+8);
-        rows=new VerticalGridView(a);rows.setItemAnimator(null);rows.setClipChildren(false);rows.setClipToPadding(false);
-        rows.setPadding(0,0,0,safeY);rows.setAdapter(adapter);
-        rows.setWindowAlignment(BaseGridView.WINDOW_ALIGN_LOW_EDGE);
-        rows.setWindowAlignmentOffsetPercent(BaseGridView.WINDOW_ALIGN_OFFSET_PERCENT_DISABLED);rows.setWindowAlignmentOffset(0);
-        rows.setItemAlignmentOffsetPercent(0f);rows.setItemAlignmentOffset(0);
-        FrameLayout.LayoutParams rp=new FrameLayout.LayoutParams(-1,-1);rp.topMargin=top;root.addView(rows,rp);
-        // Fade the bottom edge so a peeking row reads as "more below".
+        heading=Ui.heading(a,"",22);heading.setSingleLine(true);
+        FrameLayout.LayoutParams hl=new FrameLayout.LayoutParams(-1,Ui.dp(a,34));hl.leftMargin=edge;hl.topMargin=top;root.addView(heading,hl);
+        grid=new VerticalGridView(a);grid.setItemAnimator(null);
+        // Cards are clipped to the grid, so a scrolled row never draws over the keyboard and tabs.
+        grid.setClipChildren(true);grid.setClipToPadding(true);
+        int glow=Ui.dp(a,PosterAdapter.GLOW_DP),side=edge-glow;
+        android.util.DisplayMetrics m=a.getResources().getDisplayMetrics();
+        int space=m.widthPixels-Ui.dp(a,NavRail.COLLAPSED_DP)-side-right;
+        columns=7;int cardWidth=space/columns;artWidth=cardWidth-2*glow;artHeight=artWidth*3/2;
+        grid.setNumColumns(columns);grid.setHorizontalSpacing(0);grid.setVerticalSpacing(Ui.dp(a,4));
+        grid.setPadding(0,Ui.dp(a,6),0,safeY);
+        grid.setWindowAlignment(BaseGridView.WINDOW_ALIGN_LOW_EDGE);
+        grid.setWindowAlignmentOffsetPercent(BaseGridView.WINDOW_ALIGN_OFFSET_PERCENT_DISABLED);grid.setWindowAlignmentOffset(Ui.dp(a,6));
+        grid.setItemAlignmentOffsetPercent(0f);grid.setItemAlignmentOffset(0);
+        // Up from the top row always goes back to the tabs (and from there to the keyboard).
+        grid.setOnKeyInterceptListener(e->{
+            if(e.getAction()==KeyEvent.ACTION_DOWN&&e.getKeyCode()==KeyEvent.KEYCODE_DPAD_UP&&grid.getSelectedPosition()<columns){
+                tabs.getChildAt(kind).requestFocus();return true;}
+            return false;});
+        FrameLayout.LayoutParams rp=new FrameLayout.LayoutParams(-1,-1);rp.leftMargin=side;rp.rightMargin=right-glow;rp.topMargin=top+Ui.dp(a,34);root.addView(grid,rp);
         View fade=new View(a);fade.setBackgroundResource(R.drawable.bottom_fade);
         root.addView(fade,new FrameLayout.LayoutParams(-1,Ui.dp(a,56),Gravity.BOTTOM));
         empty=Ui.text(a,"",18);empty.setTextColor(Ui.TEXT_3);empty.setVisibility(View.GONE);
-        FrameLayout.LayoutParams ep=new FrameLayout.LayoutParams(-1,-2);ep.leftMargin=edge;ep.topMargin=top+Ui.dp(a,8);root.addView(empty,ep);
+        FrameLayout.LayoutParams ep=new FrameLayout.LayoutParams(-1,-2);ep.leftMargin=edge;ep.topMargin=top+Ui.dp(a,42);root.addView(empty,ep);
         changed();
     }
 
@@ -157,7 +167,7 @@ final class SearchPage implements HomeCards.Listener {
 
     /* ---------------- Results ---------------- */
 
-    /** New catalog: keep the query and tab, rebuild the rows without moving focus off the keyboard. */
+    /** New catalog: keep the query and tab, rebuild the grid without moving focus off the keyboard. */
     void setCatalog(List<Catalog.Item> m,List<Catalog.Item> s){movies.clear();movies.addAll(m);series.clear();series.addAll(s);changed();}
 
     private void changed(){
@@ -170,22 +180,22 @@ final class SearchPage implements HomeCards.Listener {
 
         List<Catalog.Item> m=kind==2?new ArrayList<>():match(movies,needle),s=kind==1?new ArrayList<>():match(series,needle);
         List<Catalog.Item> all=new ArrayList<>();
-        if(needle.isEmpty()){all.addAll(m);all.addAll(s);all=Catalog.recent(all,TOP);}
+        if(needle.isEmpty()){all.addAll(m);all.addAll(s);all=Catalog.recent(all,RECENT);}
         else all=ranked(m,s,needle);
         int total=m.size()+s.size();
         count.setText(needle.isEmpty()?"":total==1?"1 result":total+" results");
+        heading.setText(needle.isEmpty()?"Recently Added":"Results");
 
-        View focus=a.getCurrentFocus();boolean inRows=focus!=null&&isIn(rows,focus);
-        sections.clear();
-        if(!all.isEmpty())sections.add(new HomeFeed.Section(HomeFeed.WIDE,"top",needle.isEmpty()?"Recently Added":"Top Results",null,limit(all,TOP)));
-        if(kind!=2&&!m.isEmpty())sections.add(new HomeFeed.Section(HomeFeed.POSTERS,"movies",kind==1&&!needle.isEmpty()?"More Movies":"Movies",null,limit(m,ROW)));
-        if(kind!=1&&!s.isEmpty())sections.add(new HomeFeed.Section(HomeFeed.POSTERS,"series",kind==2&&!needle.isEmpty()?"More TV Shows":"TV Shows",null,limit(s,ROW)));
-        for(HomeFeed.Section x:sections)x.adapter=HomeCards.adapter(a,x,this);
-        adapter.notifyDataSetChanged();if(!sections.isEmpty())rows.setSelectedPosition(0);
-        empty.setVisibility(sections.isEmpty()?View.VISIBLE:View.GONE);
+        View focus=a.getCurrentFocus();boolean inGrid=focus!=null&&isIn(grid,focus);
+        results.clear();results.addAll(limit(all,MAX_RESULTS));
+        if(posters==null){posters=new PosterAdapter(a,results,artWidth,artHeight,true,item->{View f=a.getCurrentFocus();if(f!=null)host.searchFocused(f);});grid.setAdapter(posters);}
+        else posters.notifyDataSetChanged();
+        if(!results.isEmpty())grid.setSelectedPosition(0);
+        heading.setVisibility(results.isEmpty()?View.INVISIBLE:View.VISIBLE);
+        empty.setVisibility(results.isEmpty()?View.VISIBLE:View.GONE);
         empty.setText(needle.isEmpty()?"Your titles will appear here once they load.":"No matches for “"+needle+"”. Try fewer letters, or another tab.");
-        // Typing from a row (remote letters) must not strand focus on a card that was just replaced.
-        if(inRows)tabs.getChildAt(kind).requestFocus();
+        // Typing from the grid (remote letters) must not strand focus on a card that was just replaced.
+        if(inGrid)tabs.getChildAt(kind).requestFocus();
     }
     /** Titles that contain the letters, newest first when nothing is typed; best matches first otherwise. */
     private List<Catalog.Item> match(List<Catalog.Item> source,String needle){
@@ -207,50 +217,15 @@ final class SearchPage implements HomeCards.Listener {
     }
     private static List<Catalog.Item> limit(List<Catalog.Item> list,int n){return list.size()>n?new ArrayList<>(list.subList(0,n)):new ArrayList<>(list);}
 
-    /* ---------------- HomeCards.Listener ---------------- */
-
-    @Override public void onFocus(Catalog.Item item){View f=a.getCurrentFocus();if(f!=null)host.searchFocused(f);}
-    @Override public void onOpen(Catalog.Item item,HomeFeed.Section section){host.openTitle(item);}
-    @Override public void onMenu(Catalog.Item item,HomeFeed.Section section){}
-
-    /* ---------------- Rows ---------------- */
-
-    private static final class RowHolder extends RecyclerView.ViewHolder{final TextView title;final HorizontalGridView list;HomeFeed.Section section;
-        RowHolder(View v,TextView title,HorizontalGridView list){super(v);this.title=title;this.list=list;}}
-    private final class RowsAdapter extends RecyclerView.Adapter<RowHolder>{
-        @Override public int getItemCount(){return sections.size();}
-        @Override public int getItemViewType(int p){return sections.get(p).type;}
-        @Override public RowHolder onCreateViewHolder(ViewGroup parent,int type){
-            LinearLayout row=Ui.column(a);row.setClipChildren(false);row.setClipToPadding(false);row.setLayoutParams(new RecyclerView.LayoutParams(-1,-2));
-            TextView title=Ui.heading(a,"",22);title.setSingleLine(true);title.setGravity(Gravity.CENTER_VERTICAL);title.setPadding(Ui.dp(a,16),0,0,0);
-            row.addView(title,new LinearLayout.LayoutParams(-1,Ui.dp(a,34)));
-            HorizontalGridView list=new HorizontalGridView(a);list.setClipChildren(false);list.setClipToPadding(false);list.setItemAnimator(null);
-            list.setHorizontalSpacing(Ui.dp(a,2));int pad=Ui.dp(a,16-HomeCards.GLOW);
-            list.setPadding(pad,Ui.dp(a,5),Ui.dp(a,40),Ui.dp(a,5));
-            list.setWindowAlignment(BaseGridView.WINDOW_ALIGN_BOTH_EDGE);
-            list.setWindowAlignmentOffsetPercent(BaseGridView.WINDOW_ALIGN_OFFSET_PERCENT_DISABLED);
-            list.setWindowAlignmentOffset(pad);list.setItemAlignmentOffsetPercent(0f);list.setItemAlignmentOffset(0);
-            row.addView(list,new LinearLayout.LayoutParams(-1,HomeCards.listHeight(a,type)+Ui.dp(a,10)));
-            RowHolder h=new RowHolder(row,title,list);
-            list.setOnChildViewHolderSelectedListener(new OnChildViewHolderSelectedListener(){
-                @Override public void onChildViewHolderSelected(RecyclerView parent,RecyclerView.ViewHolder child,int position,int sub){
-                    if(h.section!=null&&position>=0)h.section.selected=position;}});
-            return h;
-        }
-        @Override public void onBindViewHolder(RowHolder h,int position){
-            HomeFeed.Section s=sections.get(position);h.section=null;h.title.setText(s.title);
-            if(h.list.getAdapter()!=s.adapter)h.list.setAdapter(s.adapter);
-            int keep=Math.min(s.selected,Math.max(0,s.items.size()-1));h.list.setSelectedPosition(keep);h.section=s;
-        }
-        @Override public void onViewRecycled(RowHolder h){h.section=null;h.list.setAdapter(null);}
-    }
-
     /* ---------------- Host calls ---------------- */
 
-    void show(boolean visible){root.setVisibility(visible?View.VISIBLE:View.GONE);}
+    /** Leaving Search starts it fresh next time (opening a title and coming back keeps it: that is another screen). */
+    void show(boolean visible){
+        if(!visible&&visible()&&(query.length()>0||kind!=0)){query.setLength(0);kind=0;buildTabs(-1);changed();}
+        root.setVisibility(visible?View.VISIBLE:View.GONE);}
     boolean visible(){return root.getVisibility()==View.VISIBLE;}
     void focusDefault(){if(letters.getChildCount()>0)letters.getChildAt(0).requestFocus();}
-    void refreshText(){for(HomeFeed.Section s:sections)if(s.adapter!=null)s.adapter.notifyItemRangeChanged(0,s.adapter.getItemCount(),HomeCards.TEXT);}
+    void refreshText(){if(posters!=null)posters.refreshText();}
     /** Letters and digits typed on a remote or keyboard go straight into the search. */
     boolean typeKey(int keyCode,KeyEvent e){
         if(keyCode==KeyEvent.KEYCODE_DEL){delete();return true;}

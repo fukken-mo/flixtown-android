@@ -120,8 +120,10 @@ public class DetailsActivity extends Activity {
         FrameLayout shell=new FrameLayout(this);shell.setBackgroundColor(Ui.BG);setContentView(shell);
         backdrop=new ImageView(this);backdrop.setScaleType(ImageView.ScaleType.CENTER_CROP);
         shell.addView(backdrop,new FrameLayout.LayoutParams(-1,Math.round(screenH*.70f)));
-        seriesArt=getIntent().getStringExtra("backdrop");
-        Images.load(backdrop,seriesArt,1280);
+        // The catalog's "backdrop" falls back to the poster; only real landscape art goes behind the title.
+        String extra=getIntent().getStringExtra("backdrop"),poster=getIntent().getStringExtra("poster");
+        seriesArt=extra!=null&&!extra.equals(poster)?extra:"";
+        showSeriesArt(seriesArt);
         if(!movie){
             // A second image keeps the previous art visible until the next cached/decoded still is ready.
             episodeBackdrop=new ImageView(this);episodeBackdrop.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -283,7 +285,7 @@ public class DetailsActivity extends Activity {
         seriesPlot=plot;
         if(previewEpisode==null){summary.setText(plot);metaLine.setText(metaText(info));}
         String art=firstBackdrop(info);
-        if(art!=null){seriesArt=art;Images.load(backdrop,art,1280);}
+        if(art!=null){seriesArt=art;showSeriesArt(art);}
         if(!enrichedCast && castPeople.isEmpty()){
             String actorNames=info.optString("cast",info.optString("actors",""));
             if(!actorNames.isEmpty()){
@@ -315,6 +317,24 @@ public class DetailsActivity extends Activity {
         // TMDB's rating for this exact title (Ratings), never the provider's own "rating" field.
         String rating=Ratings.label(self);if(!rating.isEmpty())parts.add(rating);
         return TextUtils.join("   ·   ",parts);
+    }
+    /**
+     * Series / movie backdrop. Art that is not real landscape artwork (a poster, a small thumbnail, or the
+     * panel's logo placeholder when a title has no artwork) is not shown: the page keeps its plain dark background.
+     */
+    private void showSeriesArt(String url){
+        if(url==null||url.isEmpty()||placeholder(url)){backdrop.setImageDrawable(null);return;}
+        int screen=Math.min(1280,getResources().getDisplayMetrics().widthPixels);
+        Images.load(backdrop,url,1280,()->{
+            android.graphics.drawable.Drawable d=backdrop.getDrawable();
+            if(d==null||!FocusArt.suitable(d.getIntrinsicWidth(),d.getIntrinsicHeight(),screen))backdrop.setImageDrawable(null);
+        });
+    }
+    /** The panel's own logo / default images stand in for missing artwork; they are never a title's backdrop. */
+    static boolean placeholder(String url){
+        String u=url.toLowerCase(Locale.ROOT);int q=u.indexOf('?');if(q>=0)u=u.substring(0,q);
+        String file=u.substring(u.lastIndexOf('/')+1);
+        return file.contains("logo")||file.contains("placeholder")||file.startsWith("default")||file.startsWith("no_image")||file.startsWith("noimage")||file.startsWith("no-image");
     }
     private static String firstBackdrop(JSONObject info){
         JSONArray list=info.optJSONArray("backdrop_path");

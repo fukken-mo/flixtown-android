@@ -36,6 +36,7 @@ final class BackdropView extends FrameLayout {
     void show(String key,String url){
         label=key==null?"":key;
         if(url==null || url.isEmpty()){none("no landscape art");return;}
+        if(DetailsActivity.placeholder(url)){none("panel placeholder");return;}
         int screen=screenWidth();
         String sized=FocusArt.sized(url,screen),id="s:"+sized;
         if(id.equals(current))return;
