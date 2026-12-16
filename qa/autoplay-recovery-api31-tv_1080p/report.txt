@@ -21,12 +21,12 @@ PASS  S1 a normal end autoplays the next episode
 INFO  S2 outcome: next
 INFO  player error: Playback failed: ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ExoPlaybackException: Source error <- HttpDataSourceException: java.net.ProtocolException: unexpected end of stream <- ProtocolException: unexpected end of stream
 INFO  recovery: action=advance attempt=0 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=109 duration=120 episode=9102
-INFO  server: drop /ep.mkv range=bytes=23653178- at byte 27653532 (cut 27653532, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=27653532- at byte 27653532 (cut 27653532, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=27653532- at byte 27653532 (cut 27653532, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=27653532- at byte 27653532 (cut 27653532, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=27653532- at byte 27653532 (cut 27653532, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=27653532- at byte 27653532 (cut 27653532, size 30174241)
+INFO  server: drop /ep.mkv range=bytes=23653619- at byte 27655122 (cut 27655122, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=27655122- at byte 27655122 (cut 27655122, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=27655122- at byte 27655122 (cut 27655122, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=27655122- at byte 27655122 (cut 27655122, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=27655122- at byte 27655122 (cut 27655122, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=27655122- at byte 27655122 (cut 27655122, size 30173264)
 PASS  S2 a stream failure in the closing seconds still autoplays the next episode (no error card)
 
 == S3 the next episode is refused for 20 s ==
@@ -38,12 +38,12 @@ INFO  player error: Playback failed: ERROR_CODE_IO_BAD_HTTP_STATUS ExoPlaybackEx
 INFO  recovery: action=retry attempt=0 error=ERROR_CODE_IO_BAD_HTTP_STATUS HTTP 403 position=0 duration=-9223372036854775 episode=9104
 INFO  recovery: action=retry attempt=1 error=ERROR_CODE_IO_BAD_HTTP_STATUS HTTP 403 position=0 duration=-9223372036854775 episode=9104
 INFO  recovery: action=retry attempt=2 error=ERROR_CODE_IO_BAD_HTTP_STATUS HTTP 403 position=0 duration=-9223372036854775 episode=9104
-INFO  server: refuse /ep.mkv range= (10.6 s left)
-INFO  server: refuse /ep.mkv range= (8.6 s left)
-INFO  server: refuse /ep.mkv range= (4.6 s left)
-INFO  server: refuse /ep.mkv range= (4.6 s left)
-INFO  server: refuse /ep.mkv range= (3.6 s left)
-INFO  server: refuse /ep.mkv range= (1.6 s left)
+INFO  server: refuse /ep.mkv range= (10.5 s left)
+INFO  server: refuse /ep.mkv range= (8.5 s left)
+INFO  server: refuse /ep.mkv range= (4.5 s left)
+INFO  server: refuse /ep.mkv range= (4.5 s left)
+INFO  server: refuse /ep.mkv range= (3.5 s left)
+INFO  server: refuse /ep.mkv range= (1.5 s left)
 PASS  S3 the next episode starts once the server accepts it again (no error card)
 
 == S4 the stream breaks mid-way ==
@@ -58,12 +58,12 @@ INFO  recovery: action=retry attempt=1 error=ERROR_CODE_IO_NETWORK_CONNECTION_FA
 INFO  recovery: action=retry attempt=2 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=59 duration=120 episode=9101
 INFO  recovery: action=retry attempt=3 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=59 duration=120 episode=9101
 INFO  recovery: action=error attempt=4 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=59 duration=120 episode=9101
-INFO  server: drop /ep.mkv range=bytes=15127304- at byte 15127304 (cut 15127304, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=15127304- at byte 15127304 (cut 15127304, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=14623025- at byte 15127304 (cut 15127304, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=15127304- at byte 15127304 (cut 15127304, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=15127304- at byte 15127304 (cut 15127304, size 30174241)
-INFO  server: drop /ep.mkv range=bytes=15127304- at byte 15127304 (cut 15127304, size 30174241)
+INFO  server: drop /ep.mkv range=bytes=15127148- at byte 15127148 (cut 15127148, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=15127148- at byte 15127148 (cut 15127148, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=14622290- at byte 15127148 (cut 15127148, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=15127148- at byte 15127148 (cut 15127148, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=15127148- at byte 15127148 (cut 15127148, size 30173264)
+INFO  server: drop /ep.mkv range=bytes=15127148- at byte 15127148 (cut 15127148, size 30173264)
 PASS  S4 a lasting failure mid-way still shows the error card and does not skip the episode
 PASS  S4 the error card explains the connection problem
 PASS  no Flix Town crash
