@@ -1,105 +1,114 @@
 == home
-                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{a5a545e VFE...C.. .F...... 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.LinearLayout{4e0aad6 VFE...C.. .F...... 0,0-218,104 aid=1073741825}
 == row-1
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F...... 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.FrameLayout{6b9e674 VFE...C.. .F...... 16,10-428,530 aid=1073741826}
 == row-2
-                          hh{60ff5b4 VFED..C.. .F...... 0,54-360,140 #7f0b0086 app:id/button aid=1073741827}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.FrameLayout{179721c VFE...C.. .F...... 16,10-296,506 aid=1073741827}
 == row-3
-                          hh{60ff5b4 VFED..C.. .F...... 0,54-360,140 #7f0b0086 app:id/button aid=1073741827}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.FrameLayout{fdf561a VFE...C.. .F...... 16,10-296,506 aid=1073741828}
 == row-last-down
-                          hh{60ff5b4 VFED..C.. .F...... 0,54-360,140 #7f0b0086 app:id/button aid=1073741827}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      android.widget.FrameLayout{fdf561a VFE...C.. .F...... 16,10-296,506 aid=1073741828}
 == hero-again
-                                    com.google.android.tvlauncher.view.SearchOrb{65e0c95 VFE...C.. .F...... 0,0-160,180 #7f0b0201 app:id/mic_orb aid=1073741828}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.LinearLayout{4e0aad6 VFE...C.. .F...... 0,0-218,104 aid=1073741825}
 == search-open
-                                    com.google.android.tvlauncher.view.SearchOrb{65e0c95 VFE...C.. .F...... 0,0-160,180 #7f0b0201 app:id/mic_orb aid=1073741828}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.TextView{7752734 VFED..C.. .F...... 0,0-40,92 aid=1073741831}
 == search-typed
-                                    com.google.android.tvlauncher.view.SearchOrb{65e0c95 VFE...C.. .F...... 0,0-160,180 #7f0b0201 app:id/mic_orb aid=1073741828}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.TextView{7752734 VFED..C.. .F...... 0,0-40,92 aid=1073741831}
 == search-results
-                                    com.google.android.tvlauncher.view.SearchOrb{65e0c95 VFE...C.. .F...... 0,0-160,180 #7f0b0201 app:id/mic_orb aid=1073741828}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.FrameLayout{641a69c VFE...C.. .F...... 16,10-560,422 aid=1073741833}
 == search-movies-tab
-                                    com.google.android.tvlauncher.view.SearchOrb{65e0c95 VFE...C.. .F.....D 0,0-160,180 #7f0b0201 app:id/mic_orb aid=1073741828}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.Button{ef12ec8 VFED..CL. .F...... 0,0-212,100 aid=1073741824}
 == search-keys
-                                    com.google.android.tvlauncher.view.SearchOrb{65e0c95 VFE...C.. .F.....D 0,0-160,180 #7f0b0201 app:id/mic_orb aid=1073741828}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.Button{ef12ec8 VFED..CL. .F...... 0,0-212,100 aid=1073741824}
 == back-home
-                                    com.google.android.tvlauncher.view.SearchOrb{65e0c95 VFE...C.. .F...... 0,0-160,180 #7f0b0201 app:id/mic_orb aid=1073741828}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.FrameLayout{239e8d2 VFE...C.. .F...... 16,10-560,422 aid=1073741834}
 == movies-enter
-                            android.widget.LinearLayout{6f13bd3 VFE...C.. .F...... 0,0-720,124 #0 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.Button{ab26576 VFED..CL. .F...... 0,0-212,100 aid=1073741824}
 == grid-right
-                            android.widget.LinearLayout{6f13bd3 VFE...C.. .F...... 0,0-720,124 #0 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.Button{8235777 VFED..C.. .F...... 228,0-422,100 aid=1073741825}
 == grid-down
-                            android.widget.LinearLayout{a09c22f VFE...C.. .F...... 0,124-720,248 #0 aid=1073741826}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{7ebf413 VFE...C.. .F...... 0,0-168,184 aid=1073741826}
 == grid-left
-                            android.widget.LinearLayout{a09c22f VFE...C.. .F...... 0,124-720,248 #0 aid=1073741826}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{7ebf413 VFE...C.. .F...... 0,0-168,184 aid=1073741826}
 == grid-up
-                            android.widget.LinearLayout{6f13bd3 VFE...C.. .F...... 0,0-720,124 #0 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.Button{ab26576 VFED..CL. .F...... 0,0-212,100 aid=1073741824}
 == up-to-sort
-                            android.widget.LinearLayout{6f13bd3 VFE...C.. .F...... 0,0-720,124 #0 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                  android.widget.Button{ab26576 VFED..CL. .F...... 0,0-212,100 aid=1073741824}
 == after-sort
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{7fe40a8 VFE...C.. .F...... 0,0-120,120 aid=1073741825}
 == sort-to-grid
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      com.flixtown.tv.ProgressLine{88f5b9f VFED..... .F...... 0,0-1368,68 aid=1073741826}
 == category-chip
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{859ab66 VFE...C.. .F...... 136,0-528,120 aid=1073741827}
 == after-category
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{859ab66 VFE...C.. .F...... 136,0-528,120 aid=1073741827}
 == category-to-grid
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      com.flixtown.tv.ProgressLine{88f5b9f VFED..... .F...... 0,0-1368,68 aid=1073741826}
 == grid-moved
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      com.flixtown.tv.ProgressLine{88f5b9f VFED..... .F...... 0,0-1368,68 aid=1073741826}
 == back-from-details
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+            android.widget.FrameLayout{13426f5 VFE...... .F...... 0,0-1920,1080 #7f0800a0 app:id/player_root aid=1073741824}
 == tv-enter
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      com.flixtown.tv.ProgressLine{88f5b9f VFED..... .F...... 0,0-1368,68 aid=1073741826}
 == tv-moved
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      com.flixtown.tv.ProgressLine{88f5b9f VFED..... .F...... 0,0-1368,68 aid=1073741826}
 == tv-up
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{7fe40a8 VFE...C.. .F...... 0,0-120,120 aid=1073741825}
 == before-background
-                                    com.google.android.tvlauncher.home.view.ProgramView{cbfae6e VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741826}
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                android.widget.Button{c6450b5 VFED..C.. .F...... 1610,60-1824,152 aid=1073741831}
 == returned
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
-                                    com.google.android.tvlauncher.home.view.ProgramView{563e8e9 VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741830}
-                        android.widget.LinearLayout{85d50dd VFE...C.. .F...... 0,0-218,104 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                android.widget.Button{c6450b5 VFED..C.. .F...... 1610,60-1824,152 aid=1073741831}
 == after-refresh
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
-                                    com.google.android.tvlauncher.home.view.ProgramView{563e8e9 VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741830}
-                        android.widget.LinearLayout{85d50dd VFE...C.. .F...... 0,0-218,104 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                android.widget.Button{c6450b5 VFED..C.. .F...... 1610,60-1824,152 aid=1073741831}
 == new-title-first
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
-                                    com.google.android.tvlauncher.home.view.ProgramView{563e8e9 VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741830}
-                  android.widget.LinearLayout{7438c64 VFE...C.. .F...... 20,310-508,402 aid=1073741826}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                android.widget.Button{c6450b5 VFED..C.. .F...... 1610,60-1824,152 aid=1073741831}
 == settings-enter
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
-                                    com.google.android.tvlauncher.home.view.ProgramView{563e8e9 VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741830}
-                  android.widget.EditText{2f8b46f VFED..CL. .F...... 300,0-1196,92 #5 aid=1073741824}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      com.flixtown.tv.ProgressLine{88f5b9f VFED..... .F...... 0,0-1368,68 aid=1073741826}
 == settings-autoplay
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
-                                    com.google.android.tvlauncher.home.view.ProgramView{563e8e9 VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741830}
-                  androidx.leanback.widget.VerticalGridView{f903e5a VFE...... .F...... 0,0-1728,926 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      com.flixtown.tv.ProgressLine{88f5b9f VFED..... .F...... 0,0-1368,68 aid=1073741826}
 == settings-lower
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
-                                    com.google.android.tvlauncher.home.view.ProgramView{563e8e9 VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741830}
-                  androidx.leanback.widget.VerticalGridView{f903e5a VFE...... .F...... 0,0-1728,926 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      com.flixtown.tv.ProgressLine{88f5b9f VFED..... .F...... 0,0-1368,68 aid=1073741826}
 == sign-out-cancelled
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
-                                    com.google.android.tvlauncher.home.view.ProgramView{563e8e9 VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741830}
-                  androidx.leanback.widget.VerticalGridView{f903e5a VFE...... .F...... 0,0-1728,926 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                      com.flixtown.tv.ProgressLine{88f5b9f VFED..... .F...... 0,0-1368,68 aid=1073741826}
 == launch-home
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
-                                    com.google.android.tvlauncher.home.view.ProgramView{563e8e9 VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741830}
-                        android.widget.LinearLayout{3042b37 VFE...C.. .F...... 0,0-288,104 aid=1073741825}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                        android.widget.LinearLayout{29994fd VFE...C.. .F...... 0,0-218,104 aid=1073741825}
 == sign-out-row
-            dev.cobalt.media.VideoSurfaceView{1ef4385 VFE...... .F....ID 0,0-1920,1080 aid=1073741824}
-                                    com.google.android.tvlauncher.home.view.ProgramView{563e8e9 VFE...CL. .F.....D 150,48-694,354 #7f0b0260 app:id/program_root aid=1073741830}
-                    android.widget.LinearLayout{e8996ba VFE...C.. .F...... 16,85-1536,216 aid=1073741840}
+                                    com.google.android.tvlauncher.home.view.AddFavoriteAppCardView{514a03a VFE...C.. .F.....D 150,45-336,183 #7f0b0147 app:id/favorite_add_app_banner aid=1073741825}
+                    android.widget.LinearLayout{9805056 VFE...C.. .F...... 16,85-1536,216 aid=1073741832}
