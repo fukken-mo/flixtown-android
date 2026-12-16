@@ -45,6 +45,13 @@ key DPAD_DOWN;                              shot 03c-row-latest-tv 0.8;      foc
 key DPAD_DOWN;                              shot 03d-down-at-last-row 0.8;   focus row-last-down
 key DPAD_UP DPAD_UP DPAD_UP;                shot 03e-back-at-hero 1.2;       focus hero-again
 
+# --- Search: the on-screen keyboard and live results (All / Movies / TV Shows), Back returns Home ---
+key DPAD_LEFT;                              sleep 0.4
+key DPAD_UP DPAD_CENTER;                    shot 03f-search 1.5;             focus search-open
+adb shell input text "th";                  shot 03g-search-typed 1.2;       focus search-typed
+key DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT DPAD_RIGHT; shot 03h-search-results 0.8; focus search-results
+key BACK;                                   shot 03i-back-home 1.5;          focus back-home
+
 # --- Movies from the menu (the reported D-pad bug) ---
 key DPAD_LEFT;                              shot 04-menu-open 0.5
 key DPAD_DOWN;                              shot 05-menu-movies-focus 0.3
