@@ -42,7 +42,7 @@ final class HomeCards {
     /** Height of a section's card list, including room for the focus scale. */
     static int listHeight(Context c,int type){
         switch(type){
-            case HomeFeed.CONTINUE:return Ui.dp(c,WIDE_H+2*GLOW+TEXT_H+10);
+            case HomeFeed.CONTINUE:case HomeFeed.WIDE:return Ui.dp(c,WIDE_H+2*GLOW+TEXT_H+10);
             case HomeFeed.TRENDING:return Ui.dp(c,TREND_H+2*GLOW+TEXT_H+10);
             default:return Ui.dp(c,POSTER_H+2*GLOW+TEXT_H+10);
         }
@@ -70,7 +70,7 @@ final class HomeCards {
         CardAdapter(Activity a,HomeFeed.Section section,Listener listener){
             this.a=a;this.section=section;this.listener=listener;glow=Ui.dp(a,GLOW);
             switch(section.type){
-                case HomeFeed.CONTINUE:artW=Ui.dp(a,WIDE_W);artH=Ui.dp(a,WIDE_H);rankW=0;focusScale=1.06f;break;
+                case HomeFeed.CONTINUE:case HomeFeed.WIDE:artW=Ui.dp(a,WIDE_W);artH=Ui.dp(a,WIDE_H);rankW=0;focusScale=1.06f;break;
                 case HomeFeed.TRENDING:artW=Ui.dp(a,TREND_W);artH=Ui.dp(a,TREND_H);rankW=Ui.dp(a,TREND_RANK);focusScale=1.08f;break;
                 default:artW=Ui.dp(a,POSTER_W);artH=Ui.dp(a,POSTER_H);rankW=0;focusScale=1.08f;
             }
@@ -150,6 +150,10 @@ final class HomeCards {
                 if(p.upNext){badge="UP NEXT";meta=p.label.isEmpty()?"Next episode":p.label;}
                 else{String left=timeLeft(p.remainingMinutes());
                     meta="series".equals(item.kind)?join(p.label,left):join(item.year>1900?String.valueOf(item.year):"",left);}
+            }else if(section.type==HomeFeed.WIDE){
+                Images.load(h.image,item.hasBackdrop()?item.backdrop:item.poster,artW);
+                badge=badge(item);meta=wideMeta(item);
+                Ratings.want(item);
             }else{
                 Images.load(h.image,item.poster,artW);
                 badge=badge(item);meta=meta(item);
@@ -163,7 +167,7 @@ final class HomeCards {
         @Override public void onBindViewHolder(Holder h,int position,List<Object> payloads){
             if(!payloads.contains(TEXT) || section.type==HomeFeed.CONTINUE){onBindViewHolder(h,position);return;}
             Catalog.Item item=section.items.get(position);
-            String badge=badge(item);h.meta.setText(meta(item));
+            String badge=badge(item);h.meta.setText(section.type==HomeFeed.WIDE?wideMeta(item):meta(item));
             h.badge.setVisibility(badge==null?View.GONE:View.VISIBLE);if(badge!=null)h.badge.setText(badge);
         }
         @Override public void onViewRecycled(Holder h){applyFocus(h,false,false,focusScale);}
@@ -182,6 +186,11 @@ final class HomeCards {
     /** "2019  ·  ★ 8.2  ·  Series": the star is TMDB's rating, left out when there is none. */
     static String meta(Catalog.Item item){
         return join(item.year>1900?String.valueOf(item.year):"",Ratings.label(item),"series".equals(item.kind)?"Series":"");
+    }
+    /** Landscape cards: "TV Show  ·  ★ 7.6" or "Movie  ·  2016". */
+    static String wideMeta(Catalog.Item item){
+        String r=Ratings.label(item);
+        return join("series".equals(item.kind)?"TV Show":"Movie",r!=null&&!r.isEmpty()?r:item.year>1900?String.valueOf(item.year):"");
     }
     static String join(String... parts){StringBuilder out=new StringBuilder();
         for(String p:parts)if(p!=null && !p.isEmpty()){if(out.length()>0)out.append("  ·  ");out.append(p);}return out.toString();}

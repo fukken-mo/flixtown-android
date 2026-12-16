@@ -113,7 +113,9 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         startupOverlay=findViewById(R.id.startup_overlay);startupStatus=findViewById(R.id.startup_status);
         startupActions=findViewById(R.id.startup_actions);startupSweep=findViewById(R.id.startup_sweep);
         nav=new NavRail(this,findViewById(R.id.nav),dim,TABS,TAB_NAMES,ICONS,this);
-        searchPage=new SearchPage(this,v->lastContentFocus=v);content.addView(searchPage.root,1,new FrameLayout.LayoutParams(-1,-1));
+        searchPage=new SearchPage(this,new SearchPage.Host(){
+            public void searchFocused(View v){lastContentFocus=v;}
+            public void openTitle(Catalog.Item item){openDetails(item,false);}});content.addView(searchPage.root,1,new FrameLayout.LayoutParams(-1,-1));
         if(state!=null){
             tab=state.getString("tab","Home");category=state.getString("category","");
             sortMode=state.getInt("sort",0);restoreGridPosition=state.getInt("grid_position",-1);

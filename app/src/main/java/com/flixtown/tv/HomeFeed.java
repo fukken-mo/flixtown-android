@@ -12,7 +12,7 @@ import java.util.Set;
  * out, and nothing is presented as personal unless it comes from the viewer's own history.
  */
 final class HomeFeed {
-    static final int CONTINUE=1,TRENDING=2,POSTERS=3;
+    static final int CONTINUE=1,TRENDING=2,POSTERS=3,WIDE=4;   // WIDE: landscape title cards (Search's Top Results)
     static final int HERO_COUNT=5;
 
     static final class Section {
