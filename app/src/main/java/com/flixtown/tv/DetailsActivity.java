@@ -366,7 +366,7 @@ public class DetailsActivity extends Activity {
         openEpisodeId=open<0?"":ordered.get(open).optString("id");openEpisodeCard=null;
         if(open>=0){int at=seasons.indexOf(seasonOf.get(open));if(at>=0)seasonIndex=at;}
         String[] names=new String[seasons.size()];for(int i=0;i<seasons.size();i++)names[i]="Season "+seasons.get(i);
-        // One "Season N ▾" button; OK opens the season panel on the right (SeasonPanel), with progress per season.
+        // One "Season N ▾" button; OK opens a dropdown of seasons under it (SeasonDropdown), with progress per season.
         LinearLayout seasonBar=Ui.row(this);seasonBar.setGravity(Gravity.CENTER_VERTICAL);seasonBar.setClipChildren(false);seasonBar.setClipToPadding(false);
         LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,Ui.dp(this,50));sp.bottomMargin=Ui.dp(this,4);sp.leftMargin=-Ui.dp(this,Ui.HALO);
         episodeArea.addView(seasonBar,0,sp);
@@ -386,7 +386,7 @@ public class DetailsActivity extends Activity {
             for(int i=0;i<names.length;i++){JSONArray list=episodes.optJSONArray(seasons.get(i));if(list==null)continue;counts[i]=list.length();
                 for(int e=0;e<list.length();e++){JSONObject ep=list.optJSONObject(e);
                     if(ep!=null&&prefs.getBoolean(ViewerOptions.watchedKey("series",id,ep.optString("id")),false))watched[i]++;}}
-            SeasonPanel.show(this,title,names,counts,watched,seasonIndex,index->{
+            SeasonDropdown.show(this,pick,names,counts,watched,seasonIndex,index->{
                 if(index==seasonIndex){pick.requestFocus();return;}
                 seasonIndex=index;label.run();showSeason(episodes,seasons.get(index),ordered);pick.requestFocus();
             });
