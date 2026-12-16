@@ -334,6 +334,7 @@ public class DetailsActivity extends Activity {
     static boolean placeholder(String url){
         String u=url.toLowerCase(Locale.ROOT);int q=u.indexOf('?');if(q>=0)u=u.substring(0,q);
         String file=u.substring(u.lastIndexOf('/')+1);
+        if(Catalog.Store.placeholder(url))return true;
         return file.contains("logo")||file.contains("placeholder")||file.startsWith("default")||file.startsWith("no_image")||file.startsWith("noimage")||file.startsWith("no-image");
     }
     private static String firstBackdrop(JSONObject info){

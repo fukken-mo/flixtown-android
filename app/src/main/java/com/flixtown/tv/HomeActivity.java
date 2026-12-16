@@ -886,8 +886,8 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     }
     private String heroBackdrop(Catalog.Item item){
         JSONObject info=HERO_INFO.get(item.key());
-        if(info!=null){String url=backdropOf(info);if(url!=null)return url;}
-        String series=SERIES_ART.get(item.key());if(series!=null)return series;
+        if(info!=null){String url=backdropOf(info);if(url!=null&&!DetailsActivity.placeholder(url))return url;}
+        String series=SERIES_ART.get(item.key());if(series!=null&&!DetailsActivity.placeholder(series))return series;
         return item.hasBackdrop()?item.backdrop:null;
     }
     private void showHeroArt(){Catalog.Item item=current();if(item==null)return;ambient.show(item.key(),heroBackdrop(item));}

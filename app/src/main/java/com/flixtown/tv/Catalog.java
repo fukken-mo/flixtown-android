@@ -18,7 +18,23 @@ final class Catalog {
     /** In-memory copy of the catalog for this process, shared by Home, Details and Actor pages. */
     static final class Store {
         static volatile List<Item> movies=java.util.Collections.emptyList(),series=java.util.Collections.emptyList();
-        static void set(List<Item> m,List<Item> s){movies=new ArrayList<>(m);series=new ArrayList<>(s);}
+        static void set(List<Item> m,List<Item> s){movies=new ArrayList<>(m);series=new ArrayList<>(s);findPlaceholders();}
+        /**
+         * Images that stand in for missing artwork: the panel puts its own logo (or a default picture) on every
+         * title that has none, so one address used by two or more different titles is never real artwork.
+         */
+        private static volatile java.util.Set<String> placeholders=java.util.Collections.emptySet();
+        static boolean placeholder(String url){return url!=null && !url.isEmpty() && placeholders.contains(url.trim());}
+        private static void findPlaceholders(){
+            java.util.Map<String,Integer> uses=new java.util.HashMap<>();
+            for(List<Item> list:java.util.Arrays.asList(movies,series))for(Item i:list){
+                java.util.Set<String> mine=new java.util.HashSet<>();
+                if(!i.poster.isEmpty())mine.add(i.poster.trim());if(!i.backdrop.isEmpty())mine.add(i.backdrop.trim());
+                for(String u:mine)uses.merge(u,1,Integer::sum);}
+            java.util.Set<String> found=new java.util.HashSet<>();
+            for(java.util.Map.Entry<String,Integer> e:uses.entrySet())if(e.getValue()>=2)found.add(e.getKey());
+            placeholders=found;
+        }
         static boolean loaded(){return !movies.isEmpty()||!series.isEmpty();}
     }
 
@@ -45,7 +61,7 @@ final class Catalog {
          *  so on its own it never proves anything is new (see SeriesNews). */
         final int lastModified;
         /** True when the server sent real landscape artwork (the backdrop field falls back to the poster). */
-        boolean hasBackdrop(){return !backdrop.isEmpty() && !backdrop.equals(poster);}
+        boolean hasBackdrop(){return !backdrop.isEmpty() && !backdrop.equals(poster) && !Store.placeholder(backdrop);}
         /** Full release/premiere dates only. Upload times and year-only metadata never earn NEW. */
         long releaseDate(){long tmdb=Ratings.releaseDate(this);return tmdb>0?tmdb:releaseAt;}
         boolean isNew(){return ReleaseDates.recent(releaseDate(),System.currentTimeMillis()/1000);}
