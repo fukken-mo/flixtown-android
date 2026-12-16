@@ -37,7 +37,7 @@ final class HomeCards {
     }
     static final int GLOW=8;
     // Artwork sizes in dp (the card adds the glow margin around the art).
-    static final int POSTER_W=124,POSTER_H=186,TREND_W=132,TREND_H=198,TREND_RANK=58,WIDE_W=240,WIDE_H=135,TEXT_H=46;
+    static final int POSTER_W=124,POSTER_H=186,TREND_W=132,TREND_H=198,TREND_RANK=58,WIDE_W=256,WIDE_H=144,TEXT_H=46;
 
     /** Height of a section's card list, including room for the focus scale. */
     static int listHeight(Context c,int type){
@@ -88,11 +88,11 @@ final class HomeCards {
             if(rankW>0){rank=new RankView(c);card.addView(rank,new FrameLayout.LayoutParams(rankW+glow*2,boxH));}
 
             FrameLayout box=new FrameLayout(c);box.setPadding(glow,glow,glow,glow);box.setClipToPadding(true);
-            GlowDrawable glowDrawable=new GlowDrawable(glow,Ui.dp(c,7),Ui.GLOW);box.setBackground(glowDrawable);
+            GlowDrawable glowDrawable=new GlowDrawable(glow,Ui.dp(c,Ui.CARD_RADIUS),Ui.GLOW);box.setBackground(glowDrawable);
             FrameLayout.LayoutParams bp=new FrameLayout.LayoutParams(boxW,boxH);bp.leftMargin=rankW;card.addView(box,bp);
 
             FrameLayout art=new FrameLayout(c);art.setBackgroundColor(0xFF16161B);
-            int radius=Ui.dp(c,7);
+            int radius=Ui.dp(c,Ui.CARD_RADIUS);
             art.setOutlineProvider(new ViewOutlineProvider(){@Override public void getOutline(View v,Outline o){o.setRoundRect(0,0,v.getWidth(),v.getHeight(),radius);}});
             art.setClipToOutline(true);box.addView(art,new FrameLayout.LayoutParams(-1,-1));
             TextView fallback=new TextView(c);fallback.setTextColor(Ui.TEXT_2);fallback.setTextSize(14);fallback.setGravity(Gravity.CENTER);
@@ -103,11 +103,11 @@ final class HomeCards {
             View progressTrack=null,progressFill=null;
             if(section.type==HomeFeed.CONTINUE){
                 View shade=new View(c);shade.setBackgroundResource(R.drawable.card_shade);art.addView(shade,new FrameLayout.LayoutParams(-1,-1));
-                progressTrack=new View(c);progressTrack.setBackground(Ui.rounded(0x4DFFFFFF,2,c));
-                FrameLayout.LayoutParams tp=new FrameLayout.LayoutParams(-1,Ui.dp(c,4),Gravity.BOTTOM);tp.setMargins(Ui.dp(c,12),0,Ui.dp(c,12),Ui.dp(c,10));
+                progressTrack=new View(c);progressTrack.setBackgroundColor(0x40FFFFFF);
+                FrameLayout.LayoutParams tp=new FrameLayout.LayoutParams(-1,Ui.dp(c,4),Gravity.BOTTOM);   // flush along the card's bottom edge
                 art.addView(progressTrack,tp);
-                progressFill=new View(c);progressFill.setBackground(Ui.rounded(Ui.GLOW,2,c));
-                FrameLayout.LayoutParams pp=new FrameLayout.LayoutParams(0,Ui.dp(c,4),Gravity.BOTTOM|Gravity.START);pp.setMargins(Ui.dp(c,12),0,0,Ui.dp(c,10));
+                progressFill=new View(c);progressFill.setBackgroundColor(Ui.GLOW);
+                FrameLayout.LayoutParams pp=new FrameLayout.LayoutParams(0,Ui.dp(c,4),Gravity.BOTTOM|Gravity.START);
                 art.addView(progressFill,pp);
             }
             View dim=new View(c);dim.setBackgroundColor(0x38000000);art.addView(dim,new FrameLayout.LayoutParams(-1,-1));
@@ -115,7 +115,7 @@ final class HomeCards {
             badge.setLetterSpacing(0.12f);badge.setSingleLine(true);badge.setBackground(Ui.rounded(0xE6AB3A39,3,c));badge.setPadding(Ui.dp(c,6),Ui.dp(c,2),Ui.dp(c,6),Ui.dp(c,2));
             FrameLayout.LayoutParams gp=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.START);gp.setMargins(Ui.dp(c,8),Ui.dp(c,8),0,0);
             art.addView(badge,gp);
-            GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(c,2),0xFFE8736F);ring.setColor(0);
+            GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(c,3),Ui.CARD_RING);ring.setColor(0);
 
             LinearLayout text=new LinearLayout(c);text.setOrientation(LinearLayout.VERTICAL);
             FrameLayout.LayoutParams xp=new FrameLayout.LayoutParams(boxW-2*glow,Ui.dp(c,TEXT_H));xp.leftMargin=rankW+glow;xp.topMargin=boxH;
@@ -144,11 +144,11 @@ final class HomeCards {
                 Catalog.Progress p=Catalog.progress(a,item);
                 String art=!p.art.isEmpty()?p.art:item.hasBackdrop()?item.backdrop:item.poster;
                 Images.load(h.image,art,artW);
-                int fillWidth=Math.round((artW-Ui.dp(a,24))*p.percent()/100f);
+                int fillWidth=Math.round(artW*p.percent()/100f);
                 ViewGroup.LayoutParams lp=h.progressFill.getLayoutParams();lp.width=fillWidth;h.progressFill.setLayoutParams(lp);
                 h.progressFill.setVisibility(p.upNext?View.GONE:View.VISIBLE);
                 if(p.upNext){badge="UP NEXT";meta=p.label.isEmpty()?"Next episode":p.label;}
-                else{String left=p.remainingMinutes()>0?p.remainingMinutes()+" min left":"";
+                else{String left=timeLeft(p.remainingMinutes());
                     meta="series".equals(item.kind)?join(p.label,left):join(item.year>1900?String.valueOf(item.year):"",left);}
             }else{
                 Images.load(h.image,item.poster,artW);
@@ -168,6 +168,9 @@ final class HomeCards {
         }
         @Override public void onViewRecycled(Holder h){applyFocus(h,false,false,focusScale);}
     }
+    /** "18m left", "1h 02m left"; empty when unknown. */
+    static String timeLeft(long minutes){if(minutes<=0)return "";
+        return minutes<60?minutes+"m left":(minutes/60)+"h "+String.format(java.util.Locale.US,"%02d",minutes%60)+"m left";}
     /** Payload for {@code notifyItemRangeChanged}: only ratings/badges changed. */
     static final Object TEXT="text";
     /** NEW / NEW SERIES only for releases in the last 30 days; uploads never qualify. */

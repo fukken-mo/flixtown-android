@@ -59,7 +59,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     static final String EXTRA_FRESH="fresh_launch";
     private static final int BROWSE_COLUMNS=6;
     private static final long SLOW_SERVER_MS=15000,FOCUS_ART_DELAY_MS=280,HERO_ROTATE_MS=10000,HERO_IDLE_MS=8000;
-    private static final Object HERO="hero",UTILITY="utility";
+    private static final Object HERO="hero";
     /** Movie details fetched for the hero (runtime, genre, plot, backdrop), kept for this process. */
     private static final Map<String,JSONObject> HERO_INFO=new HashMap<>();
 
@@ -79,7 +79,8 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     private ViewGroup content;private View lastContentFocus;
     private HeroHolder hero;
     private NavRail nav;
-    private String tab="Home",category="",searchText="";private int sortMode;
+    private String tab="Home",category="";private int sortMode;
+    private SearchPage searchPage;
     /** My List shows: 0 everything, 1 movies, 2 TV shows. Remembered per profile. */
     private static final String[] LIST_KINDS={"All","Movies","TV Shows"};
     private int listKind(){int k=Api.prefs(this).getInt("my_list_kind",0);return k<0||k>2?0:k;}
@@ -112,6 +113,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         startupOverlay=findViewById(R.id.startup_overlay);startupStatus=findViewById(R.id.startup_status);
         startupActions=findViewById(R.id.startup_actions);startupSweep=findViewById(R.id.startup_sweep);
         nav=new NavRail(this,findViewById(R.id.nav),dim,TABS,TAB_NAMES,ICONS,this);
+        searchPage=new SearchPage(this,v->lastContentFocus=v);content.addView(searchPage.root,1,new FrameLayout.LayoutParams(-1,-1));
         if(state!=null){
             tab=state.getString("tab","Home");category=state.getString("category","");
             sortMode=state.getInt("sort",0);restoreGridPosition=state.getInt("grid_position",-1);
@@ -147,7 +149,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         DisplayMetrics m=getResources().getDisplayMetrics();
         int safeY=Ui.safeY(this);
         keyline=safeY+Ui.dp(this,170);                 // focused section's top edge in browse mode
-        heroHeight=m.heightPixels-Ui.dp(this,84);       // the first section peeks in below the hero
+        heroHeight=m.heightPixels-Ui.dp(this,150);      // the first section's title and most of its cards show below the hero
         homeRows.setPadding(0,0,0,safeY);
         homeRows.setWindowAlignment(BaseGridView.WINDOW_ALIGN_LOW_EDGE);
         homeRows.setWindowAlignmentOffsetPercent(BaseGridView.WINDOW_ALIGN_OFFSET_PERCENT_DISABLED);
@@ -313,6 +315,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         boolean changed=before!=signature(movies)*7+signature(series);
         if(changed||!rendered)Trending.refresh(this,movies,series,this::homeFactsChanged);
         if(!changed && rendered && !pendingRender)return;
+        if(tab.equals("Search") && rendered && searchPage!=null){searchPage.setCatalog(movies,series);return;}   // results refresh in place, focus untouched
         if(canRenderNow())renderKeepingFocus();
         else if(isBrowse() && !nav.isOpen())updateBrowseInPlace();
         else pendingRender=true;   // Home sections and Search apply it when the viewer is back at the top
@@ -372,6 +375,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         for(Object e:entries)if(e instanceof HomeFeed.Section){HomeFeed.Section s=(HomeFeed.Section)e;
             if(s.adapter!=null && s.type!=HomeFeed.CONTINUE)s.adapter.notifyItemRangeChanged(0,s.adapter.getItemCount(),HomeCards.TEXT);}
         if(browseGrid.getAdapter() instanceof PosterAdapter)((PosterAdapter)browseGrid.getAdapter()).refreshText();
+        if(searchPage!=null)searchPage.refreshText();
         Catalog.Item item=current();
         if(hero!=null && item!=null && tab.equals("Home"))hero.meta.setText(metaLine(item,null));
         if(!heroMode && pendingFocusItem!=null && previewTitle.getText().toString().equals(pendingFocusItem.title))previewMeta.setText(metaLine(pendingFocusItem,null));
@@ -414,15 +418,17 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     private boolean isBrowse(){return tab.equals("Movies")||tab.equals("Series")||tab.equals("Favorites")||tab.equals("Settings");}
     private boolean hasFocusableContent(){
         if(isBrowse())return (browseGrid.getAdapter()!=null && browseGrid.getAdapter().getItemCount()>0)||filters.getChildCount()>0;
+        if(tab.equals("Search"))return true;
         return !entries.isEmpty();
     }
     private void focusDefault(){
         if(overlayUp)return;
         if(isBrowse()){focusGrid();return;}
+        if(tab.equals("Search")){searchPage.focusDefault();return;}
         homeRows.setSelectedPosition(0);focusHomeItem(12);
     }
     private void focusHomeItem(int attempts){
-        if(nav.isOpen()||overlayUp||isBrowse())return;
+        if(nav.isOpen()||overlayUp||isBrowse()||tab.equals("Search"))return;
         RecyclerView.ViewHolder h=homeRows.findViewHolderForAdapterPosition(Math.max(0,homeRows.getSelectedPosition()));
         if(h!=null && !homeRows.isLayoutRequested() && h.itemView.requestFocus())return;
         if(attempts>0)homeRows.postOnAnimation(()->focusHomeItem(attempts-1));
@@ -444,13 +450,13 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
 
     /* ---------------- Rendering ---------------- */
 
-    private void render(){boolean browse=isBrowse(),home=tab.equals("Home");
+    private void render(){boolean browse=isBrowse(),home=tab.equals("Home"),search=tab.equals("Search"),plain=browse||search;
         rendered=true;pendingRender=false;
-        homeRows.setVisibility(browse?View.GONE:View.VISIBLE);
-        ambientSlot.setVisibility(browse?View.GONE:View.VISIBLE);ambientDim.setVisibility(browse?View.GONE:View.VISIBLE);homeScrim.setVisibility(browse?View.GONE:View.VISIBLE);
+        homeRows.setVisibility(plain?View.GONE:View.VISIBLE);searchPage.show(search);
+        ambientSlot.setVisibility(plain?View.GONE:View.VISIBLE);ambientDim.setVisibility(plain?View.GONE:View.VISIBLE);homeScrim.setVisibility(plain?View.GONE:View.VISIBLE);
         browseHeader.setVisibility(browse?View.VISIBLE:View.GONE);browseGrid.setVisibility(browse?View.VISIBLE:View.GONE);
         emptyMessage.setVisibility(View.GONE);
-        if(browse){handler.removeCallbacks(focusArt);preview.animate().cancel();preview.setAlpha(0f);}   // Home's preview never shows over a grid
+        if(plain){handler.removeCallbacks(focusArt);preview.animate().cancel();preview.setAlpha(0f);}   // Home's preview never shows over a grid
         entries.clear();
         if(home){
             HomeFeed.Result feed=HomeFeed.build(this,movies,series);
@@ -463,10 +469,9 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
             renderBrowse();
             homeAdapter.notifyDataSetChanged();
         }else{
-            entries.add(UTILITY);
-            if(tab.equals("Search") && searchText.trim().length()>1)entries.add(searchSection(searchText));
-            homeAdapter.notifyDataSetChanged();homeRows.setSelectedPosition(0);
-            setMode(true,true);ambientDim.animate().alpha(.55f).setDuration(200).start();
+            // Search is its own page (keyboard and results) over the plain background.
+            searchPage.setCatalog(movies,series);
+            homeAdapter.notifyDataSetChanged();setMode(true,true);
         }
         updateAccountPill();
         nav.setSelected(tab);
@@ -536,12 +541,6 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
                 SignOut.run(this);HERO_INFO.clear();SERIES_ART.clear();ART_CHECKED.clear();
                 Intent login=new Intent(this,LoginActivity.class);login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(login);finish();},null);
-    }
-    private HomeFeed.Section searchSection(String query){
-        ArrayList<Catalog.Item> results=new ArrayList<>();String needle=query.trim().toLowerCase(Locale.US);
-        for(Catalog.Item item:movies)if(results.size()<40 && item.title.toLowerCase(Locale.US).contains(needle))results.add(item);
-        for(Catalog.Item item:series)if(results.size()<60 && item.title.toLowerCase(Locale.US).contains(needle))results.add(item);
-        return new HomeFeed.Section(HomeFeed.POSTERS,"results",results.isEmpty()?"No matches":"Results",null,results);
     }
     private String sortLabel(){return "Sort: "+SORTS[sortMode];}
     private String categoryLabel(){if(category.isEmpty())return "Category: All";
@@ -790,13 +789,15 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     /* ---------------- Hero ---------------- */
 
     private final class HeroHolder extends RecyclerView.ViewHolder{
-        final TextView eyebrow,title,meta,desc,primaryLabel;final LinearLayout dots,block;final View primary,info;
+        final TextView eyebrow,rank,title,meta,desc,primaryLabel,listLabel;final LinearLayout dots,block;final View primary,list,info;
         HeroHolder(View v){super(v);
-            eyebrow=v.findViewById(R.id.hero_eyebrow);title=v.findViewById(R.id.hero_title);meta=v.findViewById(R.id.hero_meta);
+            eyebrow=v.findViewById(R.id.hero_eyebrow);rank=v.findViewById(R.id.hero_rank);title=v.findViewById(R.id.hero_title);meta=v.findViewById(R.id.hero_meta);
             desc=v.findViewById(R.id.hero_desc);dots=v.findViewById(R.id.hero_dots);block=v.findViewById(R.id.hero_block);
             LinearLayout actions=v.findViewById(R.id.hero_actions);
-            primary=heroButton(actions,"Watch Now",true);primaryLabel=(TextView)((LinearLayout)primary).getChildAt(1);
+            primary=heroButton(actions,"Play",true);primaryLabel=(TextView)((LinearLayout)primary).getChildAt(1);
+            list=heroButton(actions,"+  My List",false);listLabel=(TextView)((LinearLayout)list).getChildAt(0);
             info=heroButton(actions,"More Info",false);
+            list.setOnClickListener(x->{Catalog.Item item=current();if(item==null)return;toggleListed(item);listLabel.setText(listedLabel(item));});
             primary.setOnClickListener(x->{Catalog.Item item=current();if(item!=null)watch(item);});
             info.setOnClickListener(x->{Catalog.Item item=current();if(item!=null)openDetails(item,false);});
             // The hero is entered from below with FOCUS_UP; always land on the primary action.
@@ -830,26 +831,29 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
             hero.eyebrow.setText("FLIX TOWN");hero.title.setText(cacheLoaded||!overlayUp?"Your titles are on the way":"");
             hero.meta.setText(cacheLoaded?"They'll appear here as soon as the server is reachable.":"");
             hero.desc.setText(cacheLoaded?"Try Settings › Check for new titles, or reopen Flix Town once the TV is online.":"");
-            hero.primary.setVisibility(View.GONE);hero.info.setVisibility(View.GONE);hero.dots.removeAllViews();return;
+            hero.rank.setVisibility(View.GONE);hero.primary.setVisibility(View.GONE);hero.list.setVisibility(View.GONE);hero.info.setVisibility(View.GONE);hero.dots.removeAllViews();return;
         }
-        hero.primary.setVisibility(View.VISIBLE);hero.info.setVisibility(View.VISIBLE);
+        hero.primary.setVisibility(View.VISIBLE);hero.list.setVisibility(View.VISIBLE);hero.info.setVisibility(View.VISIBLE);
         Runnable fill=()->{
             int rank=-1;for(Object e:entries)if(e instanceof HomeFeed.Section && ((HomeFeed.Section)e).type==HomeFeed.TRENDING)rank=((HomeFeed.Section)e).items.indexOf(item);
             String kind="series".equals(item.kind)?"SERIES":"MOVIE";
             // "#n TRENDING" only for real TMDB trending titles; NEW only with proof (see HomeCards.badge).
             String news="series".equals(item.kind)?SeriesNews.badge(item).label():item.isNew()?"NEW RELEASE":null;
-            hero.eyebrow.setText(rank>=0?"#"+(rank+1)+" TRENDING  ·  "+kind:news!=null?news+"  ·  "+kind:"FEATURED  ·  "+kind);
+            // A trending title wears its rank in the logo-red box; others keep a plain gold eyebrow.
+            hero.rank.setVisibility(rank>=0?View.VISIBLE:View.GONE);if(rank>=0)hero.rank.setText(String.valueOf(rank+1));
+            hero.eyebrow.setText(rank>=0?"TRENDING TODAY  ·  "+kind:news!=null?news+"  ·  "+kind:"FEATURED  ·  "+kind);
+            hero.listLabel.setText(listedLabel(item));
             hero.title.setText(item.title);
             hero.meta.setText(metaLine(item,null));
             JSONObject info=HERO_INFO.get(item.key());
             String desc=item.overview.isEmpty()&&info!=null?info.optString("plot",""):item.overview;
             hero.desc.setText(desc);hero.desc.setVisibility(desc.isEmpty()?View.GONE:View.VISIBLE);
-            hero.primaryLabel.setText(hasProgress(item)?"Continue":"Watch Now");
+            hero.primaryLabel.setText(hasProgress(item)?"Continue":"Play");
             buildDots();
         };
         // Only the words change; buttons and pager stay put, so the hero is never empty mid-rotation
         // and focus on Watch Now / More Info is untouched.
-        View[] words={hero.eyebrow,hero.title,hero.meta,hero.desc};
+        View[] words={hero.rank,hero.eyebrow,hero.title,hero.meta,hero.desc};
         if(animate){for(View w:words)w.animate().cancel();
             for(int i=0;i<words.length;i++){View w=words[i];boolean last=i==words.length-1;
                 w.animate().alpha(0.15f).translationX(-Ui.dp(this,8)).setStartDelay(0).setDuration(150).withEndAction(last?()->{fill.run();
@@ -861,6 +865,12 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         if(featured.size()>1){Catalog.Item next=featured.get((heroIndex+1)%featured.size());String art=heroBackdrop(next);
             if(art!=null){int w=getResources().getDisplayMetrics().widthPixels;Images.prefetch(FocusArt.sized(art,w),FocusArt.decodeWidth(w));}}
     }
+    /** My List membership, stored exactly as Details stores it ("|kind:id|" in the profile's favorites). */
+    private String listKey(Catalog.Item item){return "|"+item.kind+":"+item.id+"|";}
+    private boolean listed(Catalog.Item item){return Api.prefs(this).getString("favorites","").contains(listKey(item));}
+    private String listedLabel(Catalog.Item item){return listed(item)?"✓  My List":"+  My List";}
+    private void toggleListed(Catalog.Item item){String key=listKey(item),all=Api.prefs(this).getString("favorites","");
+        Api.prefs(this).edit().putString("favorites",listed(item)?all.replace(key,""):all+key).apply();}
     private boolean hasProgress(Catalog.Item item){
         if("series".equals(item.kind))return !Api.prefs(this).getString("resume_episode_"+item.key(),"").isEmpty();
         return Api.prefs(this).getLong("resume_position_"+item.key(),0)>=15000;
@@ -918,23 +928,22 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
 
     /* ---------------- Home adapter ---------------- */
 
-    private static final int TYPE_HERO=100,TYPE_UTILITY=101;
+    private static final int TYPE_HERO=100;
     private final class SectionHolder extends RecyclerView.ViewHolder{final TextView title,tag;final HorizontalGridView list;HomeFeed.Section section;
         SectionHolder(LinearLayout v,TextView title,TextView tag,HorizontalGridView list){super(v);this.title=title;this.tag=tag;this.list=list;}}
     private final class HomeAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder>{
         HomeAdapter(){setHasStableIds(true);}
         @Override public int getItemCount(){return entries.size();}
-        @Override public long getItemId(int p){Object e=entries.get(p);return e==HERO?1:e==UTILITY?2:((HomeFeed.Section)e).id.hashCode();}
-        @Override public int getItemViewType(int p){Object e=entries.get(p);return e==HERO?TYPE_HERO:e==UTILITY?TYPE_UTILITY:((HomeFeed.Section)e).type;}
+        @Override public long getItemId(int p){Object e=entries.get(p);return e==HERO?1:((HomeFeed.Section)e).id.hashCode();}
+        @Override public int getItemViewType(int p){Object e=entries.get(p);return e==HERO?TYPE_HERO:((HomeFeed.Section)e).type;}
         @Override public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent,int type){
             if(type==TYPE_HERO){View v=LayoutInflater.from(HomeActivity.this).inflate(R.layout.item_home_hero,parent,false);
                 v.getLayoutParams().height=heroHeight;hero=new HeroHolder(v);return hero;}
-            if(type==TYPE_UTILITY)return new RecyclerView.ViewHolder(utilityHeader()){};
             LinearLayout row=new LinearLayout(HomeActivity.this);row.setOrientation(LinearLayout.VERTICAL);row.setClipChildren(false);row.setClipToPadding(false);
             row.setLayoutParams(new RecyclerView.LayoutParams(-1,-2));
             LinearLayout header=new LinearLayout(HomeActivity.this);header.setOrientation(LinearLayout.HORIZONTAL);header.setGravity(Gravity.CENTER_VERTICAL);
             header.setPadding(Ui.dp(HomeActivity.this,16),0,0,0);row.addView(header,new LinearLayout.LayoutParams(-1,Ui.dp(HomeActivity.this,34)));
-            TextView title=Ui.heading(HomeActivity.this,"",20);title.setSingleLine(true);title.setEllipsize(TextUtils.TruncateAt.END);header.addView(title);
+            TextView title=Ui.heading(HomeActivity.this,"",22);title.setSingleLine(true);title.setEllipsize(TextUtils.TruncateAt.END);header.addView(title);
             TextView tag=new TextView(HomeActivity.this);tag.setTextSize(10);tag.setTextColor(0xFFE8736F);tag.setLetterSpacing(0.16f);
             tag.setTypeface(Typeface.create("sans-serif-medium",Typeface.BOLD));tag.setBackground(outline());Ui.pad(tag,HomeActivity.this,7,2,7,2);
             LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(-2,-2);tp.leftMargin=Ui.dp(HomeActivity.this,12);header.addView(tag,tp);
@@ -960,7 +969,6 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
             int selected=homeRows.getSelectedPosition();
             holder.itemView.setAlpha(!heroMode && position<selected?0f:1f);
             if(holder instanceof HeroHolder){bindHero(false);return;}
-            if(!(holder instanceof SectionHolder)){bindUtility(holder.itemView);return;}
             SectionHolder h=(SectionHolder)holder;HomeFeed.Section s=(HomeFeed.Section)entries.get(position);
             h.title.setText(s.title);h.tag.setVisibility(s.tag==null?View.GONE:View.VISIBLE);if(s.tag!=null)h.tag.setText(s.tag);
             int keep=Math.min(s.selected,Math.max(0,s.items.size()-1));
@@ -974,33 +982,6 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         }
     }
     private GradientDrawable outline(){GradientDrawable d=new GradientDrawable();d.setCornerRadius(Ui.dp(this,3));d.setStroke(Ui.dp(this,1),0x99CE4B4A);return d;}
-
-    /* ---------------- Search header ---------------- */
-
-    private View utilityHeader(){
-        LinearLayout v=new LinearLayout(this);v.setOrientation(LinearLayout.VERTICAL);v.setGravity(Gravity.BOTTOM);
-        v.setPadding(Ui.dp(this,16),Ui.safeY(this),Ui.dp(this,48),Ui.dp(this,18));
-        v.setLayoutParams(new RecyclerView.LayoutParams(-1,keyline));return v;
-    }
-    private void bindUtility(View view){
-        LinearLayout v=(LinearLayout)view;v.removeAllViews();
-        TextView title=Ui.heading(this,"Search",34);v.addView(title);
-        TextView hint=Ui.text(this,"Find any movie or TV show in Flix Town. Select the field and press OK to type.",15);hint.setTextColor(Ui.TEXT_2);
-        LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(-2,-2);hp.topMargin=Ui.dp(this,4);v.addView(hint,hp);
-        EditText query=new EditText(this);query.setHint("Movie or show title");query.setTextColor(Ui.TEXT);query.setText(searchText);
-        query.setHintTextColor(Ui.TEXT_3);query.setSingleLine(true);query.setInputType(InputType.TYPE_CLASS_TEXT);
-        query.setBackgroundResource(R.drawable.edit_field);query.setPadding(Ui.dp(this,18),0,Ui.dp(this,18),0);query.setTextSize(18);
-        query.setOnFocusChangeListener((x,f)->{if(f)lastContentFocus=x;});
-        LinearLayout.LayoutParams qp=new LinearLayout.LayoutParams(Ui.dp(this,460),Ui.dp(this,52));qp.topMargin=Ui.dp(this,16);v.addView(query,qp);
-        query.addTextChangedListener(new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int start,int count,int after){}
-            public void onTextChanged(CharSequence s,int start,int before,int count){searchText=s.toString();
-                // Only the results row changes; the header (and the field being typed in) is never rebound.
-                boolean had=entries.size()>1,has=searchText.trim().length()>1;
-                while(entries.size()>1)entries.remove(entries.size()-1);
-                if(has)entries.add(searchSection(searchText));
-                if(had && has)homeAdapter.notifyItemChanged(1);else if(has)homeAdapter.notifyItemInserted(1);else if(had)homeAdapter.notifyItemRemoved(1);}
-            public void afterTextChanged(android.text.Editable e){} });
-    }
 
     /* ---------------- Keys ---------------- */
 
@@ -1019,6 +1000,8 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
                 if(startupActions.getVisibility()!=View.VISIBLE)return true;
                 return super.dispatchKeyEvent(event);
             }
+            // Search: letters and digits from a remote or keyboard type straight into the query.
+            if(key!=KeyEvent.KEYCODE_BACK && searchPage!=null && !nav.isOpen() && searchPage.visible() && searchPage.typeKey(key,event))return true;
             if(key==KeyEvent.KEYCODE_BACK){
                 if(event.getRepeatCount()>0)return true;
                 if(nav.isOpen()){closeMenu();return true;}

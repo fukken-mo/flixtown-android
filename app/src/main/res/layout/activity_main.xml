@@ -23,7 +23,7 @@
         <LinearLayout android:id="@+id/preview" android:layout_width="600dp" android:layout_height="wrap_content"
             android:layout_marginTop="27dp" android:paddingStart="16dp" android:orientation="vertical" android:alpha="0">
             <TextView android:id="@+id/preview_title" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textColor="@color/flix_text" android:textSize="28sp" android:fontFamily="sans-serif-medium"
+                android:textColor="@color/flix_text" android:textSize="32sp" android:fontFamily="sans-serif-black" android:letterSpacing="-0.01"
                 android:singleLine="true" android:ellipsize="end" android:shadowColor="#AA000000" android:shadowRadius="10" />
             <TextView android:id="@+id/preview_meta" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="6dp" android:textColor="@color/flix_text_2" android:textSize="14sp"
@@ -50,8 +50,8 @@
             android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone"
             android:clipChildren="false" android:clipToPadding="false">
             <TextView android:id="@+id/browse_title" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="wrap_content" android:textColor="@color/flix_text" android:textSize="26sp"
-                android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" />
+                android:layout_height="wrap_content" android:textColor="@color/flix_text" android:textSize="28sp"
+                android:fontFamily="sans-serif" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" />
             <LinearLayout android:id="@+id/filters" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false" />
         </LinearLayout>

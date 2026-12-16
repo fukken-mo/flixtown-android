@@ -39,13 +39,15 @@ import java.util.Locale;
 public class DetailsActivity extends Activity {
     private static final int SIDE_DP=56,CAST_ROW_DP=92,SECTION_LABEL_DP=38;
     // Fixed heights for the movie layout, so the poster row can be sized once and never overflows.
-    private static final int TITLE_DP=46,META_DP=24,SUMMARY_DP=62,ACTIONS_DP=46,CAST_GAP_DP=14,INFO_GAPS_DP=4+8+14;
+    private static final int TITLE_DP=54,META_DP=24,SUMMARY_DP=62,ACTIONS_DP=46,CAST_GAP_DP=14,INFO_GAPS_DP=4+8+14;
     private int moreArtWidth,moreArtHeight;
     private String id,kind,title,extension,categoryId;
     private LinearLayout content,episodeArea,seasonContent,castSection,moreSection;
     private HorizontalGridView castRow,moreRow;
     private TextView summary,metaLine,episodePreviewTitle;private ImageView backdrop,episodeBackdrop,nextEpisodeBackdrop;
     private Button episodeMoreInfo,seasonSelector;
+    /** One chip per season; {@link #seasonSelector} is the chip of the season shown (episode cards go Up to it). */
+    private final List<View> seasonChips=new ArrayList<>();
     private long previewArtGeneration;
     private final android.os.Handler previewHandler=new android.os.Handler(android.os.Looper.getMainLooper());
     private Runnable pendingPreview;
@@ -103,7 +105,10 @@ public class DetailsActivity extends Activity {
         if(watch!=null)watch.setText(watchLabel());}
     private String resumeKey(){return kind+":"+id;}
     private String watchLabel(){
-        if(!movie)return Api.prefs(this).getString("resume_episode_"+resumeKey(),"").isEmpty()?"▶  Watch Now":"▶  Continue";
+        if(!movie){if(Api.prefs(this).getString("resume_episode_"+resumeKey(),"").isEmpty())return "▶  Play";
+            // "S2 · E4   Title" → "Resume S2:E4": the button says exactly where it will start.
+            java.util.regex.Matcher m=java.util.regex.Pattern.compile("^S(\\d+) · E(\\d+)").matcher(Api.prefs(this).getString("resume_label_"+resumeKey(),""));
+            return m.find()?"▶  Resume S"+m.group(1)+":E"+m.group(2):"▶  Continue";}
         return Api.prefs(this).getLong("resume_position_"+resumeKey(),0)>=15000?"▶  Resume":"▶  Play";
     }
 
@@ -141,7 +146,7 @@ public class DetailsActivity extends Activity {
             page.addView(content,new FrameLayout.LayoutParams(-1,-2));
         }
 
-        TextView titleView=Ui.heading(this,title,32);titleView.setMaxLines(1);titleView.setEllipsize(TextUtils.TruncateAt.END);
+        TextView titleView=Ui.display(this,title,40);titleView.setMaxLines(1);titleView.setEllipsize(TextUtils.TruncateAt.END);
         titleView.setShadowLayer(12,0,2,0xAA000000);
         int titleHeight=Ui.dp(this,TITLE_DP);
         if(!movie){
@@ -198,7 +203,7 @@ public class DetailsActivity extends Activity {
             previewFocusListener=(oldFocus,newFocus)->{
                 if(newFocus==null)return;
                 // Keep episode context along the explicit card -> season -> More info D-pad route.
-                if(newFocus==episodeMoreInfo || newFocus==seasonSelector)return;
+                if(newFocus==episodeMoreInfo || seasonChips.contains(newFocus))return;
                 if(isEpisodeCard(newFocus))return;
                 restoreSeriesPreview();
             };
@@ -222,7 +227,10 @@ public class DetailsActivity extends Activity {
             moreArtHeight=listHeight-2*Ui.dp(this,PosterAdapter.GLOW_DP)-Ui.dp(this,6);moreArtWidth=moreArtHeight*2/3;
             moreSection.addView(moreRow,new LinearLayout.LayoutParams(-1,listHeight));
         }else{
-            TextView heading=Ui.heading(this,"Episodes",21);heading.setPadding(0,Ui.dp(this,20),0,Ui.dp(this,6));content.addView(heading);
+            // "Episodes" reads as the page's active tab: bold label over a short red underline.
+            TextView heading=Ui.heading(this,"Episodes",22);LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(-2,-2);hp.topMargin=Ui.dp(this,22);content.addView(heading,hp);
+            View underline=new View(this);underline.setBackground(Ui.rounded(Ui.GLOW,2,this));
+            LinearLayout.LayoutParams up=new LinearLayout.LayoutParams(Ui.dp(this,34),Ui.dp(this,3));up.topMargin=Ui.dp(this,6);up.bottomMargin=Ui.dp(this,10);content.addView(underline,up);
             episodeArea=Ui.column(this);episodeArea.setClipChildren(false);episodeArea.setClipToPadding(false);
             content.addView(episodeArea);
             TextView loading=Ui.text(this,"Loading episodes…",15);loading.setTextColor(Ui.TEXT_3);episodeArea.addView(loading);
@@ -358,14 +366,27 @@ public class DetailsActivity extends Activity {
         openEpisodeId=open<0?"":ordered.get(open).optString("id");openEpisodeCard=null;
         if(open>=0){int at=seasons.indexOf(seasonOf.get(open));if(at>=0)seasonIndex=at;}
         String[] names=new String[seasons.size()];for(int i=0;i<seasons.size();i++)names[i]="Season "+seasons.get(i);
-        Button select=Ui.button(this,names[seasonIndex]+"  ›");select.setTextSize(16);
-        seasonSelector=select;select.setId(View.generateViewId());
-        select.setNextFocusUpId(episodeMoreInfo.getId());episodeMoreInfo.setNextFocusDownId(select.getId());
-        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,Ui.dp(this,46));sp.bottomMargin=Ui.dp(this,4);
-        episodeArea.addView(select,0,sp);
-        select.setOnClickListener(v->Ui.picker(this,"Select season",names,seasonIndex,index->{
-            seasonIndex=index;select.setText(names[index]+"  ›");showSeason(episodes,seasons.get(index),ordered);
-        }));
+        // Seasons as a row of chips (the shown one highlighted); a long run of seasons scrolls sideways.
+        HorizontalScrollView chipScroll=new HorizontalScrollView(this);chipScroll.setHorizontalScrollBarEnabled(false);
+        chipScroll.setClipChildren(false);chipScroll.setClipToPadding(false);
+        LinearLayout chips=Ui.row(this);chips.setClipChildren(false);chips.setClipToPadding(false);chipScroll.addView(chips);
+        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,Ui.dp(this,46));sp.bottomMargin=Ui.dp(this,4);sp.leftMargin=-Ui.dp(this,Ui.HALO);
+        episodeArea.addView(chipScroll,0,sp);
+        seasonChips.clear();
+        for(int i=0;i<names.length;i++){final int index=i;
+            Button chip=Ui.button(this,names[i]);chip.setTextSize(16);chip.setId(View.generateViewId());chip.setPadding(Ui.dp(this,20),0,Ui.dp(this,20),0);
+            if(i==seasonIndex){Ui.styleButton(chip,Ui.SELECTED);seasonSelector=chip;}
+            chip.setNextFocusUpId(episodeMoreInfo.getId());
+            LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,-1);if(i>0)cp.leftMargin=Ui.dp(this,4);
+            chips.addView(chip,cp);seasonChips.add(chip);
+            chip.setOnClickListener(v->{
+                if(index==seasonIndex){focusFirstEpisode();return;}
+                Ui.styleButton(seasonSelector,Ui.SECONDARY);Ui.styleButton(chip,Ui.SELECTED);
+                seasonIndex=index;seasonSelector=chip;episodeMoreInfo.setNextFocusDownId(chip.getId());
+                showSeason(episodes,seasons.get(index),ordered);
+            });
+        }
+        episodeMoreInfo.setNextFocusDownId(seasonSelector.getId());
         showSeason(episodes,seasons.get(seasonIndex),ordered);
         playOnOpen();
     }
@@ -414,7 +435,7 @@ public class DetailsActivity extends Activity {
         JSONArray list=seasons.optJSONArray(season);seasonContent.removeAllViews();if(list==null)return;
         HorizontalScrollView scroller=new HorizontalScrollView(this);scroller.setHorizontalScrollBarEnabled(false);
         scroller.setClipChildren(false);scroller.setClipToPadding(false);scroller.setPadding(0,Ui.dp(this,8),Ui.dp(this,10),Ui.dp(this,9));
-        seasonContent.addView(scroller,new LinearLayout.LayoutParams(-1,Ui.dp(this,143)));
+        seasonContent.addView(scroller,new LinearLayout.LayoutParams(-1,Ui.dp(this,162)));
         LinearLayout row=Ui.row(this);row.setClipChildren(false);row.setClipToPadding(false);scroller.addView(row);
         String saved=openEpisodeId;View resume=null;
         for(int i=0;i<list.length();i++){
@@ -423,7 +444,7 @@ public class DetailsActivity extends Activity {
             int index=ordered.indexOf(ep);JSONObject next=index>=0&&index+1<ordered.size()?ordered.get(index+1):null;
             String nextId=next==null?"":next.optString("id");String nextExt=next==null?"mp4":extensionOf(next,"mp4");
             FrameLayout card=episodeCard(ep,ep.optInt("episode_num",i+1),episodeId.equals(saved));
-            LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(Ui.dp(this,206),Ui.dp(this,116));bp.setMargins(i==0?0:Ui.dp(this,8),0,Ui.dp(this,12),0);row.addView(card,bp);
+            LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(Ui.dp(this,240),Ui.dp(this,135));bp.setMargins(i==0?0:Ui.dp(this,8),0,Ui.dp(this,12),0);row.addView(card,bp);
             String label=episodeLabel(ep),nextLabel=next==null?"":episodeLabel(next);
             card.setNextFocusUpId(seasonSelector.getId());
             card.setOnLongClickListener(v->{showWatchedMenu(episodeId);return true;});
@@ -531,10 +552,10 @@ public class DetailsActivity extends Activity {
         watched.setVisibility(Api.prefs(this).getBoolean(ViewerOptions.watchedKey("series",id,ep.optString("id")),false)?View.VISIBLE:View.GONE);
         FrameLayout.LayoutParams wp=new FrameLayout.LayoutParams(-2,-2,Gravity.END|Gravity.TOP);
         wp.setMargins(0,Ui.dp(this,current?34:10),Ui.dp(this,10),0);frame.addView(watched,wp);
-        TextView label=Ui.text(this,ep.optString("title","Episode "+number),13);label.setMaxLines(2);label.setEllipsize(TextUtils.TruncateAt.END);
+        TextView label=Ui.text(this,ep.optString("title","Episode "+number),15);label.setMaxLines(2);label.setEllipsize(TextUtils.TruncateAt.END);
         Ui.pad(label,this,12,0,12,8);
         frame.addView(label,new FrameLayout.LayoutParams(-1,-2,Gravity.BOTTOM));
-        GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(this,3),0xFFE06A66);ring.setColor(0);
+        GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(this,3),Ui.CARD_RING);ring.setColor(0);
         frame.setTag(ep);
         frame.setOnFocusChangeListener((v,focused)->{
             if(focused)scheduleEpisodePreview(ep,frame);else cancelEpisodePreview();
@@ -610,7 +631,7 @@ public class DetailsActivity extends Activity {
     private GradientDrawable castRing(boolean focused){
         GradientDrawable ring=new GradientDrawable();
         ring.setShape(GradientDrawable.OVAL);ring.setColor(focused?0x33CE4B4A:0x00000000);
-        ring.setStroke(Ui.dp(this,focused?3:1),focused?0xFFE06A66:0x40FFFFFF);
+        ring.setStroke(Ui.dp(this,focused?3:1),focused?Ui.CARD_RING:0x40FFFFFF);
         return ring;
     }
 

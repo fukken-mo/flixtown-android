@@ -44,6 +44,8 @@ final class Ui {
        action is charcoal too, told apart by its red label, so a red fill only ever means "the remote is here". */
     static final int SURFACE=0xFF1D1C21,SURFACE_EDGE=0x33FFFFFF,FOCUS_FILL=0xFF3B1C1E,PRIMARY_FOCUS=0xFFC4423F;
     static final int BUTTON_RADIUS=10,HALO=3;
+    /** Every poster and card: 10dp corners; focus is a white ring over the red glow (the same in every row and grid). */
+    static final int CARD_RADIUS=10,CARD_RING=0xF2FFFFFF;
     static final int SECONDARY=0,PRIMARY=1,SELECTED=2;
     /** Kept for older call sites. */
     static final int RED=ACCENT,CARD=0xFF15161C;
@@ -54,7 +56,11 @@ final class Ui {
     static LinearLayout column(Context c) { LinearLayout v = new LinearLayout(c); v.setOrientation(LinearLayout.VERTICAL); return v; }
     static LinearLayout row(Context c) { LinearLayout v = new LinearLayout(c); v.setOrientation(LinearLayout.HORIZONTAL); return v; }
     static TextView text(Context c, String text, int sp) { TextView v = new TextView(c); v.setText(text); v.setTextSize(sp); v.setTextColor(TEXT); return v; }
-    static TextView heading(Context c, String text, int size) { TextView v = text(c,text,size); v.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL)); return v; }
+    /** Headings: bold from 22sp up (page, row and dialog titles), medium below. Page titles read as one heavy family. */
+    static TextView heading(Context c, String text, int size) { TextView v = text(c,text,size);
+        v.setTypeface(size>=22?Typeface.create("sans-serif",Typeface.BOLD):Typeface.create("sans-serif-medium",Typeface.NORMAL)); return v; }
+    /** The largest titles (hero, details): the heaviest weight, slightly tightened. */
+    static TextView display(Context c,String text,int size){TextView v=text(c,text,size);v.setTypeface(Typeface.create("sans-serif-black",Typeface.NORMAL));v.setLetterSpacing(-0.02f);return v;}
     static void pad(View v, Context c, int l,int t,int r,int b) { v.setPadding(dp(c,l),dp(c,t),dp(c,r),dp(c,b)); }
     static void center(View v) { if (v instanceof TextView) ((TextView)v).setGravity(Gravity.CENTER); }
     static GradientDrawable rounded(int color, int radius, Context c) { GradientDrawable d = new GradientDrawable(); d.setColor(color); d.setCornerRadius(dp(c,radius)); return d; }

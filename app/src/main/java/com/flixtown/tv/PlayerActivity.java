@@ -45,7 +45,7 @@ import java.util.Locale;
 public class PlayerActivity extends Activity {
     private static final long HIDE_MS=3000,SEEK_STEP_MS=10000,SEEK_COMMIT_MS=450,REPEAT_GAP_MS=150;
     private ExoPlayer player;
-    private Button skipIntro; private IntroMarker introMarker; private int introGeneration; private java.util.concurrent.Future<?> introRequest;
+    private SkipIntroButton skipIntro; private IntroMarker introMarker; private int introGeneration; private java.util.concurrent.Future<?> introRequest;
     private PlayerView video;
     private FrameLayout root;
     private View controls,card;
@@ -130,8 +130,8 @@ public class PlayerActivity extends Activity {
         buildControls();
         root.requestFocus();
         if(!BuildConfig.DEMO){
-            skipIntro=Ui.button(this,"Skip intro");skipIntro.setVisibility(View.GONE);
-            FrameLayout.LayoutParams sp=new FrameLayout.LayoutParams(-2,Ui.dp(this,48),Gravity.BOTTOM|Gravity.END);
+            skipIntro=new SkipIntroButton(this);skipIntro.setVisibility(View.GONE);
+            FrameLayout.LayoutParams sp=new FrameLayout.LayoutParams(-2,Ui.dp(this,60),Gravity.BOTTOM|Gravity.END);
             sp.rightMargin=Ui.safeX(this);sp.bottomMargin=Ui.dp(this,165);root.addView(skipIntro,sp);
             skipIntro.setOnClickListener(v->{if(player!=null&&introMarker!=null&&introMarker.available(player.getCurrentPosition(),player.getDuration(),player.isCurrentMediaItemSeekable())){
                 clearPendingSeek();if(watchCoverage!=null)watchCoverage.discontinuity();player.seekTo(introMarker.endMs);updateIntroButton();
@@ -193,6 +193,10 @@ public class PlayerActivity extends Activity {
             &&card.getVisibility()!=View.VISIBLE&&player.getPlayerError()==null
             &&introMarker.available(player.getCurrentPosition(),player.getDuration(),player.isCurrentMediaItemSeekable());
         boolean focused=skipIntro.hasFocus(),appearing=visible&&skipIntro.getVisibility()!=View.VISIBLE;
+        if(visible)skipIntro.setRemaining(introMarker.endMs-player.getCurrentPosition(),introMarker.endMs-introMarker.startMs);
+        // The intro also shows on the progress line (gold), when the marker belongs to this exact file.
+        if(progressLine!=null){boolean fits=player!=null&&introMarker!=null&&player.getDuration()>0&&Math.abs(player.getDuration()-introMarker.durationMs)<=2000;
+            progressLine.setIntro(fits?introMarker.startMs:-1,fits?introMarker.endMs:-1);}
         skipIntro.setVisibility(visible?View.VISIBLE:View.GONE);
         // Select once on appearance. Later progress updates must respect remote navigation away.
         if(appearing)skipIntro.requestFocus();

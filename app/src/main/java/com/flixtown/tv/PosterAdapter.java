@@ -67,11 +67,11 @@ final class PosterAdapter extends RecyclerView.Adapter<PosterAdapter.Holder> {
         card.setLayoutParams(new RecyclerView.LayoutParams(artWidth+2*glow,artHeight+2*glow+(names?Ui.dp(activity,NAME_DP):0)));
 
         FrameLayout poster=new FrameLayout(activity);poster.setPadding(glow,glow,glow,glow);poster.setClipToPadding(true);
-        GlowDrawable glowDrawable=new GlowDrawable(glow,Ui.dp(activity,6),Ui.GLOW);poster.setBackground(glowDrawable);
+        GlowDrawable glowDrawable=new GlowDrawable(glow,Ui.dp(activity,Ui.CARD_RADIUS),Ui.GLOW);poster.setBackground(glowDrawable);
         card.addView(poster,new LinearLayout.LayoutParams(artWidth+2*glow,artHeight+2*glow));
 
         FrameLayout art=new FrameLayout(activity);art.setBackgroundColor(0xFF17171C);
-        int radius=Ui.dp(activity,6);
+        int radius=Ui.dp(activity,Ui.CARD_RADIUS);
         art.setOutlineProvider(new ViewOutlineProvider(){@Override public void getOutline(View v,Outline o){o.setRoundRect(0,0,v.getWidth(),v.getHeight(),radius);}});
         art.setClipToOutline(true);
         poster.addView(art,new FrameLayout.LayoutParams(-1,-1));
@@ -82,7 +82,7 @@ final class PosterAdapter extends RecyclerView.Adapter<PosterAdapter.Holder> {
         art.addView(fallback,new FrameLayout.LayoutParams(-1,-1));
         ImageView image=new ImageView(activity);image.setScaleType(ImageView.ScaleType.CENTER_CROP);
         art.addView(image,new FrameLayout.LayoutParams(-1,-1));
-        GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(activity,2),0xFFE06A66);ring.setColor(0);
+        GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(activity,3),Ui.CARD_RING);ring.setColor(0);
 
         TextView name=null,meta=null;
         if(names){

@@ -346,15 +346,15 @@ public class RequestsActivity extends Activity {
             card.setFocusable(true);card.setFocusableInTouchMode(true);card.setClickable(true);
             card.setLayoutParams(new RecyclerView.LayoutParams(cardWidth,h+2*glow+Ui.dp(a,TEXT_DP)));
             FrameLayout poster=new FrameLayout(a);poster.setPadding(glow,glow,glow,glow);
-            GlowDrawable glowDrawable=new GlowDrawable(glow,Ui.dp(a,6),Ui.GLOW);poster.setBackground(glowDrawable);
+            GlowDrawable glowDrawable=new GlowDrawable(glow,Ui.dp(a,Ui.CARD_RADIUS),Ui.GLOW);poster.setBackground(glowDrawable);
             card.addView(poster,new LinearLayout.LayoutParams(w+2*glow,h+2*glow));
-            FrameLayout art=new FrameLayout(a);art.setBackgroundColor(0xFF17171C);int radius=Ui.dp(a,6);
+            FrameLayout art=new FrameLayout(a);art.setBackgroundColor(0xFF17171C);int radius=Ui.dp(a,Ui.CARD_RADIUS);
             art.setOutlineProvider(new ViewOutlineProvider(){@Override public void getOutline(View v,Outline o){o.setRoundRect(0,0,v.getWidth(),v.getHeight(),radius);}});
             art.setClipToOutline(true);poster.addView(art,new FrameLayout.LayoutParams(-1,-1));
             TextView fallback=Ui.text(a,"",15);fallback.setTextColor(Ui.TEXT_2);fallback.setGravity(Gravity.CENTER);fallback.setMaxLines(4);
             fallback.setEllipsize(TextUtils.TruncateAt.END);Ui.pad(fallback,a,8,8,8,8);art.addView(fallback,new FrameLayout.LayoutParams(-1,-1));
             ImageView image=new ImageView(a);image.setScaleType(ImageView.ScaleType.CENTER_CROP);art.addView(image,new FrameLayout.LayoutParams(-1,-1));
-            GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(a,2),0xFFE06A66);ring.setColor(0);
+            GradientDrawable ring=new GradientDrawable();ring.setCornerRadius(radius);ring.setStroke(Ui.dp(a,3),Ui.CARD_RING);ring.setColor(0);
             LinearLayout text=Ui.column(a);text.setPadding(glow,Ui.dp(a,4),glow,0);card.addView(text,new LinearLayout.LayoutParams(-1,Ui.dp(a,TEXT_DP)));
             TextView name=Ui.text(a,"",16);name.setTextColor(Ui.TEXT_2);Ui.scrollingLabel(name);name.setGravity(Gravity.CENTER_HORIZONTAL);
             TextView meta=Ui.text(a,"",14);meta.setTextColor(Ui.TEXT_2);meta.setSingleLine(true);meta.setEllipsize(TextUtils.TruncateAt.END);meta.setGravity(Gravity.CENTER_HORIZONTAL);
