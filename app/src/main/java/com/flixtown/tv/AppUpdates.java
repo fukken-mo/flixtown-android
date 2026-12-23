@@ -155,6 +155,10 @@ final class AppUpdates {
     /* ---------------- Checking ---------------- */
 
     private void check(boolean manual){
+        if ("com.myflixtown.mobile".equals(activity.getPackageName())) {
+            if (manual) toast("Mobile preview updates are not published yet.");
+            return;
+        }
         manualCheck=manual;
         setState(State.CHECKING);
         if(manual)toast("Checking for updates…");

@@ -4,8 +4,8 @@ plugins { id("com.android.application") }
 // so it can be installed next to the working app without replacing it.
 val flixPreview = (project.findProperty("flixPreview") as String?) == "true"
 // -PflixVersionCode / -PflixVersionName build the same source as another release (update tests).
-val flixVersionCode = (project.findProperty("flixVersionCode") as String?)?.toInt() ?: 10041
-val flixVersionName = (project.findProperty("flixVersionName") as String?) ?: "3.8.21"
+val flixVersionCode = (project.findProperty("flixVersionCode") as String?)?.toInt() ?: 1
+val flixVersionName = (project.findProperty("flixVersionName") as String?) ?: "0.1.0-mobile-preview"
 val panelUrl = "https://panelsandapps.com/panels/flixtown2027/api/"
 // The permanent release key is never stored in the repository: CI decodes it from repository
 // secrets into a file and passes its location and passwords through these environment variables.
@@ -33,7 +33,7 @@ android {
         }
     }
     defaultConfig {
-        applicationId = "com.myflixtown.tv.native"
+        applicationId = "com.myflixtown.mobile"
         minSdk = 23
         testInstrumentationRunner = "android.test.InstrumentationTestRunner"
         targetSdk = 35
@@ -43,7 +43,7 @@ android {
         buildConfigField("String", "UPDATE_URL", "\"${panelUrl}app-update.php\"")
         buildConfigField("boolean", "PREVIEW", flixPreview.toString())
         buildConfigField("boolean", "DEMO", "false")
-        resValue("string", "app_name", "Flix Town")
+        resValue("string", "app_name", "Flix Town Mobile")
     }
     buildTypes {
         getByName("debug") {

@@ -124,6 +124,7 @@ public class PlayerActivity extends Activity {
         root=findViewById(R.id.player_root);
         video=findViewById(R.id.player_view);
         video.setUseController(false);
+        video.setOnClickListener(v -> showControls(playButton));
         video.setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING);
         video.setShutterBackgroundColor(0xFF000000);
         subtitles=new SubtitlePlacement(this,root,video,findViewById(R.id.player_overlay),findViewById(R.id.player_bottom));applySubtitleAppearance();

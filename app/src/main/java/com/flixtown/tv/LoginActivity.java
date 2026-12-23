@@ -44,7 +44,7 @@ public class LoginActivity extends Activity {
         String[] saved=AccountStore.read(this);
         SeasonalSplash.refreshAsync(this);   // background only; used from the next launch
         if(saved!=null){SignOut.rememberOwner(this,saved[0]);continueSignedIn();return;}
-        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN|WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING);
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN|WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         setContentView(R.layout.activity_login);
         qrPanel=findViewById(R.id.qr_panel);remotePanel=findViewById(R.id.remote_panel);
         message=findViewById(R.id.login_message);code=findViewById(R.id.activation_code);image=findViewById(R.id.qr_image);
@@ -62,7 +62,7 @@ public class LoginActivity extends Activity {
         findViewById(R.id.back_to_qr).setOnClickListener(v->showQr());
         findViewById(R.id.sign_in).setOnClickListener(v->submit());
         ((EditText)findViewById(R.id.password)).setOnEditorActionListener((v,action,event)->{submit();return true;});
-        remote.requestFocus();Images.init(this);startPair();
+        Images.init(this);startPair();remote.performClick();
     }
     /** QA build only: lets the emulator test script start from a clean or expired account. */
     private void applyDemoExtras(){
