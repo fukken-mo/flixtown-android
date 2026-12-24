@@ -69,7 +69,7 @@ public class ProfilesActivity extends Activity implements StartupRefresh.Listene
         logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         FrameLayout.LayoutParams lp=new FrameLayout.LayoutParams(Ui.dp(this,96),Ui.dp(this,40),Gravity.TOP|Gravity.START);lp.leftMargin=Ui.safeX(this);lp.topMargin=Ui.safeY(this);root.addView(logo,lp);
         LinearLayout page=Ui.column(this);page.setGravity(Gravity.CENTER);page.setClipChildren(false);page.setClipToPadding(false);
-        page.setPadding(Ui.safeX(this),Ui.safeY(this),Ui.safeX(this),Ui.safeY(this));root.addView(page,new FrameLayout.LayoutParams(-1,-1));
+        page.setPadding(Ui.safeX(this),Ui.safeY(this),Ui.safeX(this),Ui.safeY(this));android.widget.ScrollView pageScroll=new android.widget.ScrollView(this);pageScroll.setFillViewport(true);root.addView(pageScroll,new FrameLayout.LayoutParams(-1,-1));pageScroll.addView(page,new FrameLayout.LayoutParams(-1,-2));
         body=Ui.column(this);body.setGravity(Gravity.CENTER_HORIZONTAL);body.setClipChildren(false);body.setClipToPadding(false);page.addView(body,new LinearLayout.LayoutParams(-1,-2));
         statusRow=Ui.row(this);statusRow.setGravity(Gravity.CENTER);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,Ui.dp(this,30));sp.topMargin=Ui.dp(this,14);page.addView(statusRow,sp);
         spinner=new ProgressBar(this,null,android.R.attr.progressBarStyleSmall);spinner.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(Ui.GLOW));
@@ -109,9 +109,9 @@ public class ProfilesActivity extends Activity implements StartupRefresh.Listene
         heading(manage?"Manage profiles":"Who’s watching?",manage?"Select a profile to change its name or picture.":null);
         ProfileCatalog data=Profiles.catalog(this);View selected=null;
         int count=data.profiles.size();boolean roomy=count<=4;
-        int size=roomy?136:100,frame=size+2*RING_PAD,tile=roomy?frame+16:frame+4,gap=roomy?12:6;
+        int size=roomy?92:80,frame=size+2*RING_PAD,tile=roomy?frame+16:frame+4,gap=roomy?12:6;
         LinearLayout row=Ui.row(this);row.setGravity(Gravity.TOP|Gravity.CENTER_HORIZONTAL);row.setClipChildren(false);row.setClipToPadding(false);
-        LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-2,-2);rp.topMargin=Ui.dp(this,manage?30:38);body.addView(row,rp);
+        LinearLayout.LayoutParams rp=new LinearLayout.LayoutParams(-2,-2);rp.topMargin=Ui.dp(this,manage?30:38);android.widget.HorizontalScrollView profilesScroll=new android.widget.HorizontalScrollView(this);profilesScroll.setHorizontalScrollBarEnabled(false);body.addView(profilesScroll,new LinearLayout.LayoutParams(-1,-2));profilesScroll.addView(row,new FrameLayout.LayoutParams(-2,-2));
         for(ProfileCatalog.Profile p:data.profiles){
             LinearLayout card=Ui.column(this);card.setGravity(Gravity.CENTER_HORIZONTAL);card.setFocusable(true);card.setClickable(true);card.setClipChildren(false);card.setClipToPadding(false);
             card.setContentDescription(p.name+(p.id.equals(data.selected)?", current profile":"")+(manage?", edit":""));
@@ -133,7 +133,7 @@ public class ProfilesActivity extends Activity implements StartupRefresh.Listene
             card.setAlpha(busy?0.55f:1f);
             if(p.id.equals(data.selected))selected=card;
         }
-        LinearLayout actions=Ui.row(this);actions.setGravity(Gravity.CENTER);LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(-1,-2);ap.topMargin=Ui.dp(this,30);body.addView(actions,ap);
+        LinearLayout actions=Ui.column(this);actions.setGravity(Gravity.CENTER);LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(-1,-2);ap.topMargin=Ui.dp(this,30);body.addView(actions,ap);
         if(online&&count<ProfileCatalog.MAX_PROFILES)addAction(actions,button("+  Add profile",()->editor(null)));
         if(online)addAction(actions,button(manage?"Done":"Manage profiles",()->{manage=!manage;picker();}));
         else if(!busy)addAction(actions,button("Retry",this::refresh));
@@ -174,7 +174,7 @@ public class ProfilesActivity extends Activity implements StartupRefresh.Listene
     private void editor(ProfileCatalog.Profile profile){
         editingId=profile==null?"new":profile.id;avatar=profile==null?"avatar_01":profile.avatar;body.removeAllViews();avatarViews.clear();avatarRings.clear();
         heading(profile==null?"Add profile":"Edit profile","Choose a picture and a name.");
-        LinearLayout content=Ui.row(this);content.setGravity(Gravity.CENTER);content.setClipChildren(false);content.setClipToPadding(false);
+        LinearLayout content=Ui.column(this);content.setGravity(Gravity.CENTER);content.setClipChildren(false);content.setClipToPadding(false);
         LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-2,-2);cp.topMargin=Ui.dp(this,24);body.addView(content,cp);
         // Left: the chosen picture, large, with the name under it.
         LinearLayout left=Ui.column(this);left.setGravity(Gravity.CENTER_HORIZONTAL);left.setClipChildren(false);content.addView(left,new LinearLayout.LayoutParams(Ui.dp(this,300),-2));
@@ -196,8 +196,8 @@ public class ProfilesActivity extends Activity implements StartupRefresh.Listene
         LinearLayout.LayoutParams np=new LinearLayout.LayoutParams(-1,Ui.dp(this,50));np.topMargin=Ui.dp(this,14);left.addView(name,np);
         TextView hint=Ui.text(this,"Up to 24 characters",13);hint.setTextColor(Ui.TEXT_3);hint.setGravity(Gravity.CENTER);LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(-1,-2);hp.topMargin=Ui.dp(this,6);left.addView(hint,hp);
         // Right: every picture, selected one ringed in red.
-        GridLayout grid=new GridLayout(this);grid.setColumnCount(7);grid.setClipChildren(false);grid.setClipToPadding(false);
-        LinearLayout.LayoutParams gp=new LinearLayout.LayoutParams(-2,-2);gp.leftMargin=Ui.dp(this,44);content.addView(grid,gp);
+        GridLayout grid=new GridLayout(this);grid.setColumnCount(4);grid.setClipChildren(false);grid.setClipToPadding(false);
+        LinearLayout.LayoutParams gp=new LinearLayout.LayoutParams(-2,-2);gp.topMargin=Ui.dp(this,12);content.addView(grid,gp);
         for(int i=1;i<=28;i++){
             String id=String.format(java.util.Locale.ROOT,"avatar_%02d",i);ImageView image=new ImageView(this);image.setImageDrawable(drawable(id));image.setScaleType(ImageView.ScaleType.FIT_CENTER);
             int pad=Ui.dp(this,6);image.setPadding(pad,pad,pad,pad);AvatarRing ring=new AvatarRing(pad,true);image.setBackground(ring);

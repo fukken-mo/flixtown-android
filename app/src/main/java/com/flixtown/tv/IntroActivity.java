@@ -56,6 +56,11 @@ public class IntroActivity extends Activity implements StartupRefresh.Listener {
         super.onCreate(state);Logs.quietMedia();
         root=new FrameLayout(this);root.setBackgroundColor(Ui.BG);setContentView(root);
         shownAt=android.os.SystemClock.uptimeMillis();
+        if (getPackageName().startsWith("com.myflixtown.mobile")) {
+            ImageView logo=new ImageView(this); logo.setImageResource(R.drawable.flix_logo); logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            root.addView(logo,new FrameLayout.LayoutParams(Ui.dp(this,240),Ui.dp(this,165),Gravity.CENTER));
+            root.setOnClickListener(v->openHome()); handler.postDelayed(this::openHome,1000); return;
+        }
         showSplash();
         StartupRefresh.listen(this);
         handler.postDelayed(()->decide(null),CONFIG_WAIT_MS);

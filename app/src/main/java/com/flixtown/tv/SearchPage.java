@@ -50,7 +50,7 @@ final class SearchPage {
 
     SearchPage(Activity a,Host host){
         this.a=a;this.host=host;
-        int safeY=Ui.safeY(a),edge=Ui.dp(a,16),right=Ui.dp(a,48);
+        int safeY=Ui.safeY(a),edge=Ui.dp(a,12),right=Ui.dp(a,12);
         root=new FrameLayout(a);root.setClipChildren(false);root.setClipToPadding(false);root.setVisibility(View.GONE);
 
         LinearLayout header=Ui.column(a);header.setClipChildren(false);header.setClipToPadding(false);
@@ -81,6 +81,12 @@ final class SearchPage {
         for(TextView t:new TextView[]{space,back,clear}){t.setBackground(keyBackground(true));Ui.pad(t,a,16,0,16,0);
             LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,-1);p.leftMargin=Ui.dp(a,6);strip.addView(t,p);}
         buildLetters();
+        strip.setVisibility(View.GONE);
+        bar.setOnClickListener(v->{
+            android.widget.EditText edit=new android.widget.EditText(a); edit.setSingleLine(true);edit.setText(query.toString());edit.setHint("Search movies and TV shows");edit.setSelectAllOnFocus(true);
+            android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(a).setTitle("Search").setView(edit).setPositiveButton("Search",(d,w)->{query.setLength(0);query.append(edit.getText().toString());changed();}).setNegativeButton("Cancel",null).create();
+            dialog.setOnShowListener(d->{edit.requestFocus();dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);});dialog.show();
+        });
 
         /* ---- All / Movies / TV Shows ---- */
         tabs=Ui.row(a);tabs.setClipChildren(false);tabs.setClipToPadding(false);
@@ -88,7 +94,7 @@ final class SearchPage {
         buildTabs(-1);
 
         /* ---- Results: one poster grid that fills in as you type ---- */
-        int top=safeY+Ui.dp(a,56+10+46+8+48+8);
+        int top=safeY+Ui.dp(a,56+8+48+8);
         heading=Ui.heading(a,"",22);heading.setSingleLine(true);
         FrameLayout.LayoutParams hl=new FrameLayout.LayoutParams(-1,Ui.dp(a,34));hl.leftMargin=edge;hl.topMargin=top;root.addView(heading,hl);
         grid=new VerticalGridView(a);grid.setItemAnimator(null);
@@ -97,7 +103,7 @@ final class SearchPage {
         int glow=Ui.dp(a,PosterAdapter.GLOW_DP),side=edge-glow;
         android.util.DisplayMetrics m=a.getResources().getDisplayMetrics();
         int gridSpace=m.widthPixels-Ui.dp(a,NavRail.COLLAPSED_DP)-side-right;
-        columns=7;int cardWidth=gridSpace/columns;artWidth=cardWidth-2*glow;artHeight=artWidth*3/2;
+        columns=3;int cardWidth=gridSpace/columns;artWidth=cardWidth-2*glow;artHeight=artWidth*3/2;
         grid.setNumColumns(columns);grid.setHorizontalSpacing(0);grid.setVerticalSpacing(Ui.dp(a,4));
         grid.setPadding(0,Ui.dp(a,6),0,safeY);
         grid.setWindowAlignment(BaseGridView.WINDOW_ALIGN_LOW_EDGE);
@@ -176,7 +182,7 @@ final class SearchPage {
         if(q.isEmpty())text.setSpan(new ForegroundColorSpan(Ui.TEXT_3),0,text.length(),Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         int caret=q.isEmpty()?0:text.length();text.insert(caret,"|");
         text.setSpan(new ForegroundColorSpan(Ui.GLOW),caret,caret+1,Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        field.setText(text);
+        field.setText(q.isEmpty()?"Search movies and TV shows":q);
 
         List<Catalog.Item> m=kind==2?new ArrayList<>():match(movies,needle),s=kind==1?new ArrayList<>():match(series,needle);
         List<Catalog.Item> all=new ArrayList<>();

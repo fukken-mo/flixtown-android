@@ -2,20 +2,21 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-feature android:name="android.software.leanback" android:required="false"/>
     <uses-feature android:name="android.hardware.touchscreen" android:required="true"/>
-    <application android:theme="@style/FlixTheme" android:label="@string/app_name" android:icon="@drawable/app_icon" android:usesCleartextTraffic="true" android:allowBackup="false" android:banner="@drawable/tv_banner">
+    <supports-screens android:smallScreens="true" android:normalScreens="true" android:largeScreens="true" android:xlargeScreens="true" android:anyDensity="true"/>
+    <application android:theme="@style/FlixTheme" android:label="@string/app_name" android:icon="@drawable/app_icon" android:usesCleartextTraffic="true" android:allowBackup="false">
         <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fileprovider" android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_paths"/>
         </provider>
         <activity android:name=".PlayerActivity" android:exported="false" android:screenOrientation="landscape"/>
         <activity android:name=".RenewalActivity" android:exported="false" android:screenOrientation="landscape"/>
-        <activity android:name=".IntroActivity" android:exported="false" android:screenOrientation="landscape"/>
-        <activity android:name=".DetailsActivity" android:exported="false" android:screenOrientation="landscape"/>
+        <activity android:name=".IntroActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name=".DetailsActivity" android:exported="false" android:screenOrientation="portrait"/>
         <activity android:name=".RemoteGuideActivity" android:exported="false" android:screenOrientation="landscape"/>
         <activity android:name=".ActorActivity" android:exported="false" android:screenOrientation="landscape"/>
         <activity android:name=".RequestsActivity" android:exported="false" android:screenOrientation="landscape" android:windowSoftInputMode="adjustNothing|stateHidden"/>
-        <activity android:name=".ProfilesActivity" android:exported="false" android:screenOrientation="landscape" android:windowSoftInputMode="adjustNothing|stateHidden"/>
-        <activity android:name=".HomeActivity" android:exported="false" android:screenOrientation="landscape"/>
-        <activity android:name=".LoginActivity" android:exported="true" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize" android:banner="@drawable/tv_banner">
+        <activity android:name=".ProfilesActivity" android:exported="false" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize|stateHidden"/>
+        <activity android:name=".HomeActivity" android:exported="false" android:screenOrientation="portrait"/>
+        <activity android:name=".LoginActivity" android:exported="true" android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>

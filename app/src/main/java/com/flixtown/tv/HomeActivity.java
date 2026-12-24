@@ -57,7 +57,7 @@ import java.util.Map;
  */
 public class HomeActivity extends Activity implements StartupRefresh.Listener, HomeCards.Listener, NavRail.Host, SettingsPage.Host {
     static final String EXTRA_FRESH="fresh_launch";
-    private static final int BROWSE_COLUMNS=6;
+    private static final int BROWSE_COLUMNS=3;
     private static final long SLOW_SERVER_MS=15000,FOCUS_ART_DELAY_MS=280,HERO_ROTATE_MS=10000,HERO_IDLE_MS=8000;
     private static final Object HERO="hero";
     /** Movie details fetched for the hero (runtime, genre, plot, backdrop), kept for this process. */
@@ -94,9 +94,9 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     private Catalog.Item pendingFocusItem;
     private SettingsPage settingsPage;
     private boolean homeDeferred;
-    private static final String[] TABS={"Search","Home","Movies","Series","Favorites","Requests","Settings"};
-    private static final String[] TAB_NAMES={"Search","Home","Movies","TV Shows","My List","Requests","Settings"};
-    private static final int[] ICONS={1,0,2,3,4,6,5};
+    private static final String[] TABS={"Home","Movies","Series","Favorites","Search","Requests","Settings"};
+    private static final String[] TAB_NAMES={"Home","Movies","Series","My List","Search","Requests","Settings"};
+    private static final int[] ICONS={0,2,3,4,1,6,5};
     private static final String[] SORTS={"Recently Added","Title A–Z","Top Rated","Release Year"};
 
     @Override public void onCreate(Bundle state){super.onCreate(state);
@@ -150,8 +150,8 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     private void layoutForScreen(){
         DisplayMetrics m=getResources().getDisplayMetrics();
         int safeY=Ui.safeY(this);
-        keyline=safeY+Ui.dp(this,170);                 // focused section's top edge in browse mode
-        heroHeight=m.heightPixels-Ui.dp(this,150);      // the first section's title and most of its cards show below the hero
+        keyline=0;                 // focused section's top edge in browse mode
+        heroHeight=Ui.dp(this,390);      // the first section's title and most of its cards show below the hero
         homeRows.setPadding(0,0,0,safeY);
         homeRows.setWindowAlignment(BaseGridView.WINDOW_ALIGN_LOW_EDGE);
         homeRows.setWindowAlignmentOffsetPercent(BaseGridView.WINDOW_ALIGN_OFFSET_PERCENT_DISABLED);
@@ -160,7 +160,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         FrameLayout.LayoutParams pp=(FrameLayout.LayoutParams)preview.getLayoutParams();pp.topMargin=safeY;preview.setLayoutParams(pp);
         FrameLayout.LayoutParams ap=(FrameLayout.LayoutParams)accountPill.getLayoutParams();ap.topMargin=safeY;accountPill.setLayoutParams(ap);
 
-        int headerHeight=Ui.dp(this,52);
+        int headerHeight=Ui.dp(this,100);
         FrameLayout.LayoutParams bh=(FrameLayout.LayoutParams)browseHeader.getLayoutParams();bh.topMargin=0;bh.height=safeY+headerHeight;browseHeader.setLayoutParams(bh);
         browseHeader.setPadding(browseHeader.getPaddingLeft(),safeY,browseHeader.getPaddingRight(),0);
         FrameLayout.LayoutParams gp=(FrameLayout.LayoutParams)browseGrid.getLayoutParams();gp.topMargin=safeY+headerHeight;browseGrid.setLayoutParams(gp);
@@ -552,7 +552,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         b.setTextSize(16);b.setTextColor(Ui.TEXT);b.setFocusable(true);b.setFocusableInTouchMode(true);
         b.setSingleLine(true);b.setEllipsize(TextUtils.TruncateAt.END);b.setMinWidth(0);b.setMinimumWidth(0);
         b.setMinHeight(0);b.setMinimumHeight(0);b.setStateListAnimator(null);
-        b.setPadding(Ui.dp(this,22),0,Ui.dp(this,22),0);Ui.styleButton(b,Ui.SECONDARY);
+        b.setPadding(Ui.dp(this,10),0,Ui.dp(this,10),0);Ui.styleButton(b,Ui.SECONDARY);
         b.setOnFocusChangeListener((v,f)->{Ui.focusScale(v,f);
             if(f)lastContentFocus=v;});
         b.setOnClickListener(v->click.run());
@@ -611,13 +611,13 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     private void onRowSelected(int position){
         boolean hasHero=!entries.isEmpty() && entries.get(0)==HERO;
         setMode(position<=0,false);
-        fadeRowsAbove(position);
+        // Keep every row visible for scrolling with a finger.
         if(position<=0 && hasHero && pendingRender && tab.equals("Home"))handler.post(()->{if(heroMode && pendingRender){int keep=heroIndex;render();heroIndex=keep;if(hero!=null)bindHero(false);}});
     }
     private void setMode(boolean heroAtTop,boolean force){
         boolean isHome=tab.equals("Home");
         if(heroAtTop==heroMode && !force)return;heroMode=heroAtTop;
-        preview.animate().alpha(heroAtTop||!isHome?0f:1f).setDuration(200).start();
+        preview.animate().alpha(0f).setDuration(200).start();
         if(isHome)ambientDim.animate().alpha(heroAtTop?0f:.42f).setDuration(260).start();
         accountPill.animate().alpha(heroAtTop?1f:0f).setDuration(200).start();
         if(heroAtTop){handler.removeCallbacks(focusArt);if(hero!=null && isHome)showHeroArt();scheduleRotation();}
@@ -797,8 +797,8 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
             desc=v.findViewById(R.id.hero_desc);dots=v.findViewById(R.id.hero_dots);block=v.findViewById(R.id.hero_block);
             LinearLayout actions=v.findViewById(R.id.hero_actions);
             primary=heroButton(actions,"Play",true);primaryLabel=(TextView)((LinearLayout)primary).getChildAt(1);
-            list=heroButton(actions,"+  My List",false);listLabel=(TextView)((LinearLayout)list).getChildAt(0);
-            info=heroButton(actions,"More Info",false);
+            list=heroButton(actions,"+ List",false);listLabel=(TextView)((LinearLayout)list).getChildAt(0);
+            info=heroButton(actions,"Info",false);
             list.setOnClickListener(x->{Catalog.Item item=current();if(item==null)return;toggleListed(item);listLabel.setText(listedLabel(item));});
             primary.setOnClickListener(x->{Catalog.Item item=current();if(item!=null)watch(item);});
             info.setOnClickListener(x->{Catalog.Item item=current();if(item!=null)openDetails(item,false);});
@@ -811,10 +811,10 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     private View heroButton(LinearLayout parent,String label,boolean primary){
         LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.HORIZONTAL);b.setGravity(Gravity.CENTER_VERTICAL);
         b.setFocusable(true);b.setFocusableInTouchMode(true);b.setClickable(true);
-        b.setPadding(Ui.dp(this,primary?22:24),0,Ui.dp(this,26),0);
+        b.setPadding(Ui.dp(this,8),0,Ui.dp(this,8),0);
         Ui.styleButton(b,primary?Ui.PRIMARY:Ui.SECONDARY);
         if(primary){PlayerIcon icon=new PlayerIcon(this,PlayerIcon.PLAY);LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(Ui.dp(this,18),Ui.dp(this,18));ip.rightMargin=Ui.dp(this,10);b.addView(icon,ip);}
-        TextView t=Ui.heading(this,label,17);t.setSingleLine(true);b.addView(t);
+        TextView t=Ui.heading(this,label,14);t.setSingleLine(true);b.addView(t);
         // The main action's label is red at rest and white when focused (Ui's one focus rule).
         if(primary)t.setTextColor(Ui.PRIMARY_TEXT);
         LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,Ui.dp(this,52));

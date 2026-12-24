@@ -39,7 +39,7 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
     private static final int[] ALL_ROWS={ACCOUNT,PROFILES,RENEW,REFRESH,IMAGES,AUTOPLAY_ROW,AUDIO,SUBTITLES,SUBTITLE_LANG,REMOTE_GUIDE,UPDATES,VERSION,SIGN_OUT};
     /** "Renew subscription" is listed only when the panel offers in-app renewal. */
     private int[] ROWS=ALL_ROWS;
-    static final int ROW_WIDTH_DP=760;
+    static final int ROW_WIDTH_DP=300;
 
     private final Activity a;private final Host host;private final SharedPreferences prefs;
     private long imageBytes=-1;

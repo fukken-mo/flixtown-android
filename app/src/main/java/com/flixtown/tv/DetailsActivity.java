@@ -137,9 +137,9 @@ public class DetailsActivity extends Activity {
         shell.addView(scrim,new FrameLayout.LayoutParams(-1,Math.round(screenH*.72f)));
 
         content=Ui.column(this);content.setClipChildren(false);content.setClipToPadding(false);
-        content.setPadding(Ui.dp(this,SIDE_DP),safeY,Ui.dp(this,48),safeY);
-        if(movie){
-            // Movies fit on one screen: no scrolling, every row visible at once.
+        content.setPadding(Ui.dp(this,16),Ui.dp(this,190),Ui.dp(this,16),safeY);
+        if(false){
+            // Mobile uses the same scrolling layout for movies and series.
             shell.addView(content,new FrameLayout.LayoutParams(-1,-1));
         }else{
             ScrollView page=new ScrollView(this);page.setVerticalScrollBarEnabled(false);page.setFillViewport(true);
@@ -148,7 +148,7 @@ public class DetailsActivity extends Activity {
             page.addView(content,new FrameLayout.LayoutParams(-1,-2));
         }
 
-        TextView titleView=Ui.display(this,title,40);titleView.setMaxLines(1);titleView.setEllipsize(TextUtils.TruncateAt.END);
+        TextView titleView=Ui.display(this,title,28);titleView.setMaxLines(2);titleView.setEllipsize(TextUtils.TruncateAt.END);
         titleView.setShadowLayer(12,0,2,0xAA000000);
         int titleHeight=Ui.dp(this,TITLE_DP);
         if(!movie){
@@ -156,7 +156,7 @@ public class DetailsActivity extends Activity {
             int lines=titleView.getPaint().measureText(title)>Ui.dp(this,640)?2:1;
             titleHeight=Math.max(titleHeight,Math.round(titleView.getPaint().getFontSpacing()*lines)+titleView.getCompoundPaddingTop()+titleView.getCompoundPaddingBottom());
         }
-        content.addView(titleView,new LinearLayout.LayoutParams(Ui.dp(this,640),titleHeight));
+        content.addView(titleView,new LinearLayout.LayoutParams(-1,-2));
         if(!movie){
             episodePreviewTitle=Ui.heading(this,"Series overview",21);
             episodePreviewTitle.setSingleLine(true);episodePreviewTitle.setEllipsize(TextUtils.TruncateAt.END);
@@ -164,15 +164,15 @@ public class DetailsActivity extends Activity {
         }
         metaLine=Ui.text(this,join(yearText(),Ratings.label(self)),16);metaLine.setTextColor(Ui.TEXT_2);metaLine.setSingleLine(true);metaLine.setEllipsize(TextUtils.TruncateAt.END);
         int metaHeight=movie?Ui.dp(this,META_DP):Math.max(Ui.dp(this,META_DP),Math.round(metaLine.getPaint().getFontSpacing())+metaLine.getCompoundPaddingTop()+metaLine.getCompoundPaddingBottom());
-        LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(Ui.dp(this,640),metaHeight);mp.topMargin=Ui.dp(this,4);content.addView(metaLine,mp);
-        summary=Ui.text(this,"Loading details…",15);summary.setTextColor(0xFFD9D4CF);summary.setMaxLines(3);summary.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(-1,metaHeight);mp.topMargin=Ui.dp(this,4);content.addView(metaLine,mp);
+        summary=Ui.text(this,"Loading details…",15);summary.setTextColor(0xFFD9D4CF);summary.setMaxLines(5);summary.setEllipsize(TextUtils.TruncateAt.END);
         summary.setLineSpacing(0,1.12f);
         int summaryHeight=movie?Ui.dp(this,SUMMARY_DP):Math.max(Ui.dp(this,SUMMARY_DP),
             Math.round(summary.getPaint().getFontSpacing()*1.12f*3)+summary.getCompoundPaddingTop()+summary.getCompoundPaddingBottom());
-        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(Ui.dp(this,580),summaryHeight);sp.topMargin=Ui.dp(this,8);content.addView(summary,sp);
+        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2);sp.topMargin=Ui.dp(this,8);content.addView(summary,sp);
 
         LinearLayout actions=Ui.row(this);actions.setGravity(Gravity.CENTER_VERTICAL);actions.setClipChildren(false);actions.setClipToPadding(false);
-        LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(-2,-2);ap.topMargin=Ui.dp(this,12);ap.leftMargin=-Ui.dp(this,Ui.HALO);content.addView(actions,ap);
+        LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(-2,-2);ap.topMargin=Ui.dp(this,12);ap.leftMargin=-Ui.dp(this,Ui.HALO);HorizontalScrollView actionScroll=new HorizontalScrollView(this);actionScroll.setHorizontalScrollBarEnabled(false);content.addView(actionScroll,new LinearLayout.LayoutParams(-1,-2));actionScroll.addView(actions,new FrameLayout.LayoutParams(-2,-2));
         watch=Ui.primaryButton(this,watchLabel());actions.addView(watch,actionParams(false));
         watch.setOnClickListener(v->{
             if(movie)play(id,extension);
@@ -225,7 +225,7 @@ public class DetailsActivity extends Activity {
             moreRow=new HorizontalGridView(this);configureRow(moreRow,-PosterAdapter.GLOW_DP);
             // Whatever is left of the screen below the fixed blocks (the cast row is always reserved).
             int fixed=Ui.dp(this,TITLE_DP+META_DP+SUMMARY_DP+ACTIONS_DP+INFO_GAPS_DP+CAST_GAP_DP+CAST_ROW_DP+SECTION_LABEL_DP);
-            int listHeight=Math.max(Ui.dp(this,120),screenH-2*safeY-fixed);
+            int listHeight=Ui.dp(this,190);
             moreArtHeight=listHeight-2*Ui.dp(this,PosterAdapter.GLOW_DP)-Ui.dp(this,6);moreArtWidth=moreArtHeight*2/3;
             moreSection.addView(moreRow,new LinearLayout.LayoutParams(-1,listHeight));
         }else{

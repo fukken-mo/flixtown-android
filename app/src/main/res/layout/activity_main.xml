@@ -13,14 +13,14 @@
         android:background="@drawable/home_scrim" />
 
     <FrameLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="match_parent"
-        android:layout_marginStart="96dp" android:clipChildren="false" android:clipToPadding="false">
+        android:layout_marginBottom="72dp" android:clipChildren="false" android:clipToPadding="false">
         <!-- Home: item 0 is the hero, then the sections. runtime: window keyline. -->
         <androidx.leanback.widget.VerticalGridView android:id="@+id/home_rows"
             android:layout_width="match_parent" android:layout_height="match_parent"
             android:paddingBottom="27dp" android:clipToPadding="false" android:clipChildren="false"
             app:focusOutFront="true" app:focusOutEnd="false" />
         <!-- Rows mode: what the focused card is, above the focused row. runtime: top margin. -->
-        <LinearLayout android:id="@+id/preview" android:layout_width="600dp" android:layout_height="wrap_content"
+        <LinearLayout android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="27dp" android:paddingStart="16dp" android:orientation="vertical" android:alpha="0">
             <TextView android:id="@+id/preview_title" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:textColor="@color/flix_text" android:textSize="32sp" android:fontFamily="sans-serif-black" android:letterSpacing="-0.01"
@@ -28,29 +28,29 @@
             <TextView android:id="@+id/preview_meta" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="6dp" android:textColor="@color/flix_text_2" android:textSize="14sp"
                 android:singleLine="true" android:ellipsize="end" />
-            <TextView android:id="@+id/preview_desc" android:layout_width="540dp" android:layout_height="wrap_content"
+            <TextView android:id="@+id/preview_desc" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="8dp" android:textColor="#CCD9D4CF" android:textSize="14sp"
                 android:maxLines="2" android:ellipsize="end" android:lineSpacingMultiplier="1.12" />
         </LinearLayout>
         <TextView android:id="@+id/account_pill" android:layout_width="wrap_content" android:layout_height="32dp"
-            android:layout_gravity="top|end" android:layout_marginTop="27dp" android:layout_marginEnd="48dp"
+            android:layout_gravity="top|end" android:layout_marginTop="27dp" android:layout_marginEnd="12dp"
             android:background="@drawable/account_pill" android:gravity="center_vertical"
             android:paddingStart="14dp" android:paddingEnd="16dp" android:textColor="@color/flix_text_2"
             android:textSize="12sp" android:letterSpacing="0.06" android:visibility="gone" />
 
         <androidx.leanback.widget.VerticalGridView android:id="@+id/browse_grid"
             android:layout_width="match_parent" android:layout_height="match_parent"
-            android:layout_marginTop="85dp" android:paddingStart="8dp" android:paddingEnd="40dp"
+            android:layout_marginTop="85dp" android:paddingStart="8dp" android:paddingEnd="8dp"
             android:paddingTop="10dp" android:paddingBottom="27dp"
             android:clipToPadding="false" android:clipChildren="false" android:visibility="gone"
             app:focusOutFront="true" app:focusOutEnd="false" />
         <!-- Movies / TV Shows / My List: compact header over a full-page grid. -->
-        <LinearLayout android:id="@+id/browse_header" android:layout_width="match_parent" android:layout_height="52dp"
-            android:background="@color/flix_bg" android:paddingStart="16dp" android:paddingEnd="48dp"
-            android:orientation="horizontal" android:gravity="center_vertical" android:visibility="gone"
+        <LinearLayout android:id="@+id/browse_header" android:layout_width="match_parent" android:layout_height="100dp"
+            android:background="@color/flix_bg" android:paddingStart="16dp" android:paddingEnd="12dp"
+            android:orientation="vertical" android:gravity="center_vertical" android:visibility="gone"
             android:clipChildren="false" android:clipToPadding="false">
-            <TextView android:id="@+id/browse_title" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="wrap_content" android:textColor="@color/flix_text" android:textSize="28sp"
+            <TextView android:id="@+id/browse_title" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="@color/flix_text" android:textSize="23sp"
                 android:fontFamily="sans-serif" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" />
             <LinearLayout android:id="@+id/filters" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:clipChildren="false" android:clipToPadding="false" />
@@ -64,7 +64,7 @@
     <View android:id="@+id/dim" android:layout_width="match_parent" android:layout_height="match_parent"
         android:background="#C0000000" android:visibility="gone" android:focusable="false" />
     <!-- Navigation (NavRail builds it): collapsed to icons, expands over the dimmed page. -->
-    <FrameLayout android:id="@+id/nav" android:layout_width="280dp" android:layout_height="match_parent" />
+    <FrameLayout android:id="@+id/nav" android:layout_width="match_parent" android:layout_height="72dp" android:layout_gravity="bottom" />
 
     <!-- Fresh-launch loading screen. Cached titles show underneath as soon as they are read. -->
     <FrameLayout android:id="@+id/startup_overlay" android:layout_width="match_parent" android:layout_height="match_parent"
@@ -72,14 +72,14 @@
         <View android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/startup_glow" />
         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
             android:orientation="vertical" android:gravity="center_horizontal">
-            <ImageView android:layout_width="300dp" android:layout_height="207dp" android:src="@drawable/flix_logo"
+            <ImageView android:layout_width="220dp" android:layout_height="152dp" android:src="@drawable/flix_logo"
                 android:scaleType="fitCenter" android:contentDescription="Flix Town" />
             <FrameLayout android:id="@+id/startup_track" android:layout_width="220dp" android:layout_height="3dp"
                 android:layout_marginTop="26dp" android:background="#1FFFFFFF">
                 <View android:id="@+id/startup_sweep" android:layout_width="72dp" android:layout_height="match_parent"
                     android:background="@color/flix_glow" />
             </FrameLayout>
-            <TextView android:id="@+id/startup_status" android:layout_width="520dp" android:layout_height="wrap_content"
+            <TextView android:id="@+id/startup_status" android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="18dp" android:gravity="center" android:text="Checking for new movies and shows…"
                 android:textColor="@color/flix_text_2" android:textSize="17sp" android:maxLines="3" />
             <LinearLayout android:id="@+id/startup_actions" android:layout_width="wrap_content" android:layout_height="wrap_content"
