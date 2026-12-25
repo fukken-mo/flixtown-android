@@ -1,55 +1,55 @@
-[3536] [Thu Dec 10 22:43:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3535] [Thu Dec 10 22:43:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3538] [Thu Dec 10 22:43:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3533] [Thu Dec 10 22:43:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3537] [Thu Dec 10 22:43:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3536] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49814 Accepted
-[3536] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49814 [200]: GET /api/app-update-admin.php
-[3536] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49814 Closing
-[3533] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49828 Accepted
-[3533] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49828 [302]: POST /api/app-update-admin.php
-[3533] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49828 Closing
-[3538] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49832 Accepted
-[3538] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49832 [200]: GET /api/app-update-admin.php
-[3538] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49832 Closing
-[3537] [Thu Dec 10 22:43:40 2026] 10.1.0.218:49838 Accepted
-[3537] [Thu Dec 10 22:43:41 2026] 10.1.0.218:49838 [302]: POST /api/app-update-admin.php
-[3537] [Thu Dec 10 22:43:41 2026] 10.1.0.218:49838 Closing
-[3535] [Thu Dec 10 22:43:41 2026] 10.1.0.218:49848 Accepted
-[3535] [Thu Dec 10 22:43:41 2026] 10.1.0.218:49848 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&t=17954
-[3535] [Thu Dec 10 22:43:41 2026] 10.1.0.218:49848 Closing
-[3533] [Thu Dec 10 22:44:42 2026] 10.1.0.218:54390 Accepted
-[3533] [Thu Dec 10 22:44:42 2026] 10.1.0.218:54390 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&version_code=10010&_ft=1796942681814
-[3533] [Thu Dec 10 22:44:42 2026] 10.1.0.218:54390 Closing
-[3910] [Thu Dec 10 22:45:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3911] [Thu Dec 10 22:45:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3912] [Thu Dec 10 22:45:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3913] [Thu Dec 10 22:45:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3908] [Thu Dec 10 22:45:30 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
-[3912] [Thu Dec 10 22:45:49 2026] 10.1.0.218:49324 Accepted
-[3912] [Thu Dec 10 22:45:49 2026] 10.1.0.218:49324 [200]: GET /api/app-update-admin.php
-[3912] [Thu Dec 10 22:45:49 2026] 10.1.0.218:49324 Closing
-[3912] [Thu Dec 10 22:45:49 2026] 10.1.0.218:49336 Accepted
-[3912] [Thu Dec 10 22:45:49 2026] 10.1.0.218:49336 [302]: POST /api/app-update-admin.php
-[3912] [Thu Dec 10 22:45:49 2026] 10.1.0.218:49336 Closing
-[3912] [Thu Dec 10 22:45:49 2026] 10.1.0.218:49344 Accepted
-[3912] [Thu Dec 10 22:45:49 2026] 10.1.0.218:49344 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&t=4243
-[3912] [Thu Dec 10 22:45:49 2026] 10.1.0.218:49344 Closing
-[3913] [Thu Dec 10 22:46:11 2026] 10.1.0.218:58310 Accepted
-[3913] [Thu Dec 10 22:46:11 2026] 10.1.0.218:58310 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&version_code=10010&_ft=1796942771199
-[3913] [Thu Dec 10 22:46:11 2026] 10.1.0.218:58310 Closing
-[3910] [Thu Dec 10 22:47:27 2026] 10.1.0.218:49216 Accepted
-[3910] [Thu Dec 10 22:47:27 2026] 10.1.0.218:49216 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&version_code=10010&_ft=1796942847065
-[3910] [Thu Dec 10 22:47:27 2026] 10.1.0.218:49216 Closing
-[3908] [Thu Dec 10 22:47:42 2026] 10.1.0.218:47624 Accepted
-[3908] [Thu Dec 10 22:47:42 2026] 10.1.0.218:47624 [200]: GET /api/app-update-admin.php
-[3908] [Thu Dec 10 22:47:42 2026] 10.1.0.218:47624 Closing
-[3911] [Thu Dec 10 22:47:42 2026] 10.1.0.218:47636 Accepted
-[3911] [Thu Dec 10 22:47:42 2026] 10.1.0.218:47636 [302]: POST /api/app-update-admin.php
-[3911] [Thu Dec 10 22:47:42 2026] 10.1.0.218:47636 Closing
-[3911] [Thu Dec 10 22:47:42 2026] 10.1.0.218:47644 Accepted
-[3911] [Thu Dec 10 22:47:42 2026] 10.1.0.218:47644 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&t=5782
-[3911] [Thu Dec 10 22:47:42 2026] 10.1.0.218:47644 Closing
-[3910] [Thu Dec 10 22:49:17 2026] 10.1.0.218:37422 Accepted
-[3910] [Thu Dec 10 22:49:17 2026] 10.1.0.218:37422 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&version_code=10010&_ft=1796942957583
-[3910] [Thu Dec 10 22:49:17 2026] 10.1.0.218:37422 Closing
+[3263] [Fri Dec 25 22:45:49 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3264] [Fri Dec 25 22:45:49 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3265] [Fri Dec 25 22:45:49 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3266] [Fri Dec 25 22:45:49 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3258] [Fri Dec 25 22:45:49 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3258] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46498 Accepted
+[3258] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46498 [200]: GET /api/app-update-admin.php
+[3258] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46498 Closing
+[3258] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46500 Accepted
+[3258] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46500 [302]: POST /api/app-update-admin.php
+[3258] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46500 Closing
+[3263] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46512 Accepted
+[3263] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46512 [200]: GET /api/app-update-admin.php
+[3263] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46512 Closing
+[3266] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46526 Accepted
+[3266] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46526 [302]: POST /api/app-update-admin.php
+[3266] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46526 Closing
+[3265] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46530 Accepted
+[3265] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46530 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&t=27252
+[3265] [Fri Dec 25 22:46:00 2026] 10.1.0.178:46530 Closing
+[3265] [Fri Dec 25 22:47:00 2026] 10.1.0.178:56232 Accepted
+[3265] [Fri Dec 25 22:47:00 2026] 10.1.0.178:56232 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&version_code=10010&_ft=1798238819596
+[3265] [Fri Dec 25 22:47:00 2026] 10.1.0.178:56232 Closing
+[3617] [Fri Dec 25 22:47:48 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3618] [Fri Dec 25 22:47:48 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3619] [Fri Dec 25 22:47:48 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3615] [Fri Dec 25 22:47:48 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3620] [Fri Dec 25 22:47:48 2026] PHP 8.5.4 Development Server (http://0.0.0.0:8787) started
+[3617] [Fri Dec 25 22:48:06 2026] 10.1.0.178:51620 Accepted
+[3617] [Fri Dec 25 22:48:06 2026] 10.1.0.178:51620 [200]: GET /api/app-update-admin.php
+[3617] [Fri Dec 25 22:48:06 2026] 10.1.0.178:51620 Closing
+[3615] [Fri Dec 25 22:48:06 2026] 10.1.0.178:51632 Accepted
+[3615] [Fri Dec 25 22:48:06 2026] 10.1.0.178:51632 [302]: POST /api/app-update-admin.php
+[3615] [Fri Dec 25 22:48:06 2026] 10.1.0.178:51632 Closing
+[3615] [Fri Dec 25 22:48:06 2026] 10.1.0.178:51642 Accepted
+[3615] [Fri Dec 25 22:48:06 2026] 10.1.0.178:51642 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&t=19666
+[3615] [Fri Dec 25 22:48:06 2026] 10.1.0.178:51642 Closing
+[3618] [Fri Dec 25 22:48:28 2026] 10.1.0.178:39840 Accepted
+[3618] [Fri Dec 25 22:48:28 2026] 10.1.0.178:39840 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&version_code=10010&_ft=1798238907688
+[3618] [Fri Dec 25 22:48:28 2026] 10.1.0.178:39840 Closing
+[3619] [Fri Dec 25 22:49:42 2026] 10.1.0.178:46158 Accepted
+[3619] [Fri Dec 25 22:49:42 2026] 10.1.0.178:46158 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&version_code=10010&_ft=1798238982541
+[3619] [Fri Dec 25 22:49:42 2026] 10.1.0.178:46158 Closing
+[3615] [Fri Dec 25 22:49:58 2026] 10.1.0.178:38690 Accepted
+[3615] [Fri Dec 25 22:49:58 2026] 10.1.0.178:38690 [200]: GET /api/app-update-admin.php
+[3615] [Fri Dec 25 22:49:58 2026] 10.1.0.178:38690 Closing
+[3615] [Fri Dec 25 22:49:58 2026] 10.1.0.178:38706 Accepted
+[3615] [Fri Dec 25 22:49:58 2026] 10.1.0.178:38706 [302]: POST /api/app-update-admin.php
+[3615] [Fri Dec 25 22:49:58 2026] 10.1.0.178:38706 Closing
+[3615] [Fri Dec 25 22:49:58 2026] 10.1.0.178:38720 Accepted
+[3615] [Fri Dec 25 22:49:58 2026] 10.1.0.178:38720 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&t=13827
+[3615] [Fri Dec 25 22:49:58 2026] 10.1.0.178:38720 Closing
+[3618] [Fri Dec 25 22:51:32 2026] 10.1.0.178:35018 Accepted
+[3618] [Fri Dec 25 22:51:32 2026] 10.1.0.178:35018 [200]: GET /api/app-update.php?package=com.myflixtown.tv.native.qa&version_code=10010&_ft=1798239092109
+[3618] [Fri Dec 25 22:51:32 2026] 10.1.0.178:35018 Closing
