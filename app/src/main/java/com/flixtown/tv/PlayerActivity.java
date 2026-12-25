@@ -126,7 +126,17 @@ public class PlayerActivity extends Activity {
         root=findViewById(R.id.player_root);
         video=findViewById(R.id.player_view);
         video.setUseController(false);
-        video.setOnClickListener(v -> {if(controlsVisible())hideNow();else showControls(null);});
+        video.setOnClickListener(v -> toggleTouchControls());
+        // PlayerView's built-in controller is disabled; don't rely on its remote-oriented click handling.
+        video.setOnTouchListener((v,event)->{
+            int action=event.getActionMasked();
+            if(action==android.view.MotionEvent.ACTION_UP)toggleTouchControls();
+            return true;
+        });
+        root.setOnTouchListener((v,event)->{
+            if(event.getActionMasked()==android.view.MotionEvent.ACTION_UP)toggleTouchControls();
+            return true;
+        });
         video.setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING);
         video.setShutterBackgroundColor(0xFF000000);
         subtitles=new SubtitlePlacement(this,root,video,findViewById(R.id.player_overlay),findViewById(R.id.player_bottom));applySubtitleAppearance();
@@ -285,6 +295,7 @@ public class PlayerActivity extends Activity {
         b.setOnClickListener(v->{click.run();showControls(null);});
         return b;
     }
+    private void toggleTouchControls(){if(card==null||card.getVisibility()==View.VISIBLE)return;if(controlsVisible())hideNow();else showControls(null);}
     private boolean controlsVisible(){return controls.getVisibility()==View.VISIBLE;}
     /** Shows the overlay and focuses {@code target} (or keeps the current control focused). */
     private void showControls(View target){
@@ -1129,7 +1140,7 @@ public class PlayerActivity extends Activity {
         View f=getCurrentFocus();
         String focus=f==null?"none":f==optionsButton?"options":f==playButton?"play":f==audioButton?"audio":f==subsButton?"subs":f==reportButton?"report":f==previousButton?"previous":f==nextButton?"next":f==progressLine?"progress":"other";
         String s="state="+player.getPlaybackState()+" seekable="+player.isCurrentMediaItemSeekable()+" duration="+(player.getDuration()>0?player.getDuration()/1000:0)
-            +" touch="+(controlsVisible()?qaBounds(progressLine)+";"+qaBounds(rewindButton)+";"+qaBounds(playButton)+";"+qaBounds(forwardButton):"-")+" controls="+controlsVisible()+" pending="+(pendingSeek<0?-1:pendingSeek/1000)+" status=["+(status!=null&&status.getVisibility()==View.VISIBLE?status.getText():"")+"]"
+            +" root="+qaBounds(root)+" touch="+(controlsVisible()?qaBounds(progressLine)+";"+qaBounds(rewindButton)+";"+qaBounds(playButton)+";"+qaBounds(forwardButton):"-")+" controls="+controlsVisible()+" pending="+(pendingSeek<0?-1:pendingSeek/1000)+" status=["+(status!=null&&status.getVisibility()==View.VISIBLE?status.getText():"")+"]"
             +" dialog="+(dialog!=null)+" playing="+player.isPlaying()+" reporting="+reporting+" focus="+focus+" elapsed="+player.getCurrentPosition()/1000
             +" speed="+player.getPlaybackParameters().speed+" subtitle_size="+Api.prefs(this).getFloat(ViewerOptions.SIZE,1f)+" subtitle_style="+Api.prefs(this).getInt(ViewerOptions.STYLE,0)
             +" audio=["+(audioLabel==null?"":audioLabel.getText())+"] subs=["+(subtitleLabel==null?"":subtitleLabel.getText())+"]"

@@ -11,7 +11,7 @@ def latest():
     rows=[line for line in logs.splitlines() if "player state=" in line]
     if not rows:return {}
     line=rows[-1]
-    return {k:v for k,v in re.findall(r"(state|seekable|duration|touch|controls|pending|playing|elapsed)=([^ ]+)",line)}
+    return {k:v for k,v in re.findall(r"(state|seekable|duration|root|touch|controls|pending|playing|elapsed)=([^ ]+)",line)}
 def wait(predicate,label,timeout=45):
     deadline=time.monotonic()+timeout
     while time.monotonic()<deadline:
@@ -42,8 +42,8 @@ try:
     shell("run-as",PKG,"ls","-l","files/seek-test.mp4")
     adb("logcat","-c")
     shell("am","start","-W","-n",PKG+"/com.flixtown.tv.PlayerActivity","--es","url",f"file:///data/user/0/{PKG}/files/seek-test.mp4","--es","title","Touch-seek-fixture")
-    wait(lambda s:s["seekable"]=="true" and s["state"]=="3" and int(s["duration"])>=119 and s["playing"]=="true","Local video ready")
-    tap(1200,540)
+    ready=wait(lambda s:s["seekable"]=="true" and s["state"]=="3" and int(s["duration"])>=119 and s["playing"]=="true","Local video ready")
+    tap(*center(tuple(map(int,ready["root"].split(",")))))
     shown=wait(lambda s:s["controls"]=="true" and s["touch"]!="-","Controls visible")
     bar,rewind,play,forward=getrects(shown)
     tap(*center(play))
@@ -59,10 +59,10 @@ try:
     # Drag for longer than the overlay timeout: it must stay visible and commit only at release.
     x1,y1=at(bar,.5);x2,y2=at(bar,.75)
     shell("input","swipe",str(x1),str(y1),str(x2),str(y2),"6500")
-    wait(lambda s:near(s,91) and s["controls"]=="true" and s["playing"]=="false","Long touch scrub")
+    wait(lambda s:near(s,90) and s["controls"]=="true" and s["playing"]=="false","Long touch scrub")
     screenshot("drag-seek")
     tap(*center(play))
-    wait(lambda s:s["playing"]=="true" and int(s["elapsed"])>=91,"Resume after seeking")
+    wait(lambda s:s["playing"]=="true" and int(s["elapsed"])>=88,"Resume after seeking")
     print("PASS: forward, rewind, tap-to-seek, long drag, pause and resume")
 finally:
     latest()

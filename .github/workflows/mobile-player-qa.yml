@@ -46,6 +46,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: FlixTown-Mobile-v0.4.0-player-QA
+          name: FlixTown-Mobile-v0.4.1-player-QA
           path: qa/player/
           if-no-files-found: warn
