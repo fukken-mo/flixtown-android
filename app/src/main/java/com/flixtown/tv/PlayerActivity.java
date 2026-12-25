@@ -387,7 +387,7 @@ public class PlayerActivity extends Activity {
     private final Runnable commitSeek=()->{
         if(pendingSeek<0 || player==null)return;
         long target=pendingSeek;clearPendingSeek();
-        if(canSeek()){if(watchCoverage!=null)watchCoverage.discontinuity();player.seekTo(target);}
+        if(canSeek()){if(this.watchCoverage!=null)this.watchCoverage.discontinuity();player.seekTo(target);}
         updateProgressUi();scheduleHide();qaState();
     };
     /** Player options › Go to time. */
