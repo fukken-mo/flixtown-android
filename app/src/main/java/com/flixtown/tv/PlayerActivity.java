@@ -43,7 +43,7 @@ import java.util.Locale;
  * Partially watched titles open with a compact Continue / Start over choice.
  */
 public class PlayerActivity extends Activity {
-    private static final long HIDE_MS=3000,SEEK_STEP_MS=10000,SEEK_COMMIT_MS=450,REPEAT_GAP_MS=150;
+    private static final long HIDE_MS=5000,SEEK_STEP_MS=10000,SEEK_COMMIT_MS=450,REPEAT_GAP_MS=150;
     private ExoPlayer player;
     private SkipIntroButton skipIntro; private IntroMarker introMarker; private int introGeneration; private java.util.concurrent.Future<?> introRequest;
     private PlayerView video;
@@ -58,6 +58,8 @@ public class PlayerActivity extends Activity {
     private long position;
     private boolean nextCanceled,promptShown,ended,resumeAsked,cardForNext,cardForError;
     private long pendingSeek=-1,lastRepeatAt;
+    private boolean touchScrubbing;
+    private View rewindButton,forwardButton;
     private Dialog dialog;
     private SubtitlePlacement subtitles;
     private List<ExternalSubtitles.Track> externalTracks=new ArrayList<>();
@@ -124,7 +126,7 @@ public class PlayerActivity extends Activity {
         root=findViewById(R.id.player_root);
         video=findViewById(R.id.player_view);
         video.setUseController(false);
-        video.setOnClickListener(v -> showControls(playButton));
+        video.setOnClickListener(v -> {if(controlsVisible())hideNow();else showControls(null);});
         video.setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING);
         video.setShutterBackgroundColor(0xFF000000);
         subtitles=new SubtitlePlacement(this,root,video,findViewById(R.id.player_overlay),findViewById(R.id.player_bottom));applySubtitleAppearance();
@@ -200,7 +202,7 @@ public class PlayerActivity extends Activity {
             progressLine.setIntro(fits?introMarker.startMs:-1,fits?introMarker.endMs:-1);}
         skipIntro.setVisibility(visible?View.VISIBLE:View.GONE);
         // Select once on appearance. Later progress updates must respect remote navigation away.
-        if(appearing)skipIntro.requestFocus();
+        if(appearing&&!root.isInTouchMode())skipIntro.requestFocus();
         if(!visible&&focused){if(controlsVisible())playButton.requestFocus();else root.requestFocus();}
     }
     @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);
@@ -219,6 +221,12 @@ public class PlayerActivity extends Activity {
         ((TextView)findViewById(R.id.player_title)).setPadding(0,0,Ui.dp(this,160),0);
         elapsed=findViewById(R.id.player_elapsed);remaining=findViewById(R.id.player_remaining);status=findViewById(R.id.player_status);
         progressLine=new ProgressLine(this);
+        progressLine.setContentDescription("Playback progress");
+        progressLine.setScrubListener(new ProgressLine.ScrubListener(){
+            public boolean start(float fraction){return startTouchScrub(fraction);}
+            public void move(float fraction){previewTouchScrub(fraction);}
+            public void stop(float fraction,boolean canceled){finishTouchScrub(fraction,canceled);}
+        });
         ((FrameLayout)findViewById(R.id.player_progress_slot)).addView(progressLine,new FrameLayout.LayoutParams(-1,-1));
         progressLine.setOnKeyListener((v,key,event)->{
             if(event.getAction()==KeyEvent.ACTION_DOWN && (key==KeyEvent.KEYCODE_DPAD_LEFT || key==KeyEvent.KEYCODE_DPAD_RIGHT)){
@@ -231,7 +239,13 @@ public class PlayerActivity extends Activity {
         op.topMargin=Ui.dp(this,30);op.rightMargin=Ui.safeX(this);((FrameLayout)controls).addView(options,op);
         options.setOnClickListener(v->showOptions());
         LinearLayout actions=findViewById(R.id.player_actions);
-        playButton=controlButton(actions,PlayerIcon.PAUSE,null,this::togglePlay);
+        LinearLayout transport=findViewById(R.id.player_transport);
+        rewindButton=controlButton(transport,PlayerIcon.REWIND,"10s",()->touchSkip(-1));
+        rewindButton.setContentDescription("Rewind 10 seconds");
+        playButton=controlButton(transport,PlayerIcon.PAUSE,null,this::togglePlay);
+        playButton.setContentDescription("Play or pause");
+        forwardButton=controlButton(transport,PlayerIcon.FORWARD,"10s",()->touchSkip(1));
+        forwardButton.setContentDescription("Forward 10 seconds");
         playIcon=(PlayerIcon)playButton.getChildAt(0);
         // One button for both, as on the big streaming apps: the menu shows Audio and Subtitles side by side.
         LinearLayout tracks=controlButton(actions,PlayerIcon.SUBTITLES,"Audio & Subtitles",this::showTracks);audioButton=tracks;subsButton=tracks;
@@ -256,7 +270,7 @@ public class PlayerActivity extends Activity {
     /** Small refined control: a round icon button, or an icon + label pill. */
     private LinearLayout controlButton(LinearLayout parent,int icon,String label,Runnable click){
         LinearLayout b=new LinearLayout(this);b.setOrientation(LinearLayout.HORIZONTAL);b.setGravity(Gravity.CENTER);
-        b.setFocusable(true);b.setFocusableInTouchMode(true);b.setClickable(true);
+        b.setFocusable(true);b.setFocusableInTouchMode(false);b.setClickable(true);
         boolean round=label==null;
         boolean compact=episodeNavigation!=null;
         PlayerIcon glyph=new PlayerIcon(this,icon);
@@ -276,14 +290,17 @@ public class PlayerActivity extends Activity {
     private void showControls(View target){
         if(card.getVisibility()==View.VISIBLE)return;
         controls.setVisibility(View.VISIBLE);if(subtitles!=null)subtitles.controlsChanged();
-        if(target!=null)target.requestFocus();
-        else if(!controls.hasFocus())playButton.requestFocus();
+        if(!root.isInTouchMode()){
+            if(target!=null)target.requestFocus();
+            else if(!controls.hasFocus())playButton.requestFocus();
+        }
         updateProgressUi();scheduleHide();
     }
-    private void scheduleHide(){handler.removeCallbacks(hideControls);if(dialog==null)handler.postDelayed(hideControls,HIDE_MS);}
+    private void scheduleHide(){handler.removeCallbacks(hideControls);if(dialog==null&&!touchScrubbing)handler.postDelayed(hideControls,HIDE_MS);}
     private final Runnable hideControls=()->{
+        if(touchScrubbing)return;
         if(dialog!=null || pendingSeek>=0){scheduleHide();return;}
-        if(skipIntro!=null&&skipIntro.hasFocus())return;
+        if(!root.isInTouchMode()&&skipIntro!=null&&skipIntro.hasFocus())return;
         controls.setVisibility(View.GONE);status.setVisibility(View.GONE);if(subtitles!=null)subtitles.controlsChanged();root.requestFocus();
     };
     private void hideNow(){handler.removeCallbacks(hideControls);hideControls.run();}
@@ -308,6 +325,38 @@ public class PlayerActivity extends Activity {
      * Presses are combined into one pending target, shown as a time and a white marker on the progress
      * line, and applied once the remote goes quiet. Play/pause is kept; Back cancels a pending target.
      */
+    private boolean canSeek(){return player!=null&&player.isCurrentMediaItemSeekable();}
+    private boolean startTouchScrub(float fraction){
+        if(!canSeek()||player.getDuration()<=0||player.getDuration()==C.TIME_UNSET){
+            flash("Seeking is not available for this video.");scheduleHide();return false;
+        }
+        clearPendingSeek();touchScrubbing=true;handler.removeCallbacks(hideControls);
+        previewTouchScrub(fraction);return true;
+    }
+    private void previewTouchScrub(float fraction){
+        if(!touchScrubbing||player==null)return;
+        long duration=player.getDuration();
+        if(duration<=0||duration==C.TIME_UNSET)return;
+        pendingSeek=SeekStep.clamp(Math.round(duration*(double)Math.max(0,Math.min(1,fraction))),duration);
+        showSeekPreview();updateProgressUi();qaState();
+    }
+    private void finishTouchScrub(float fraction,boolean canceled){
+        if(!touchScrubbing)return;
+        if(!canceled)previewTouchScrub(fraction);
+        touchScrubbing=false;
+        if(canceled||!canSeek()){clearPendingSeek();updateProgressUi();scheduleHide();return;}
+        commitSeek.run();
+    }
+    /** Tap to skip, without a remote key event or a change to the play/pause state. */
+    private void touchSkip(int direction){
+        if(!canSeek()){flash("Seeking is not available for this video.");scheduleHide();return;}
+        long duration=player.getDuration();if(duration==C.TIME_UNSET)duration=0;
+        long base=pendingSeek>=0?pendingSeek:player.getCurrentPosition();
+        pendingSeek=SeekStep.clamp(base+direction*SEEK_STEP_MS,duration);
+        // Combine quick successive taps, then commit a single network seek.
+        handler.removeCallbacks(commitSeek);handler.postDelayed(commitSeek,180);
+        showSeekPreview();updateProgressUi();scheduleHide();qaState();
+    }
     private void seekBy(int direction,KeyEvent event){
         if(player==null)return;
         if(!player.isCurrentMediaItemSeekable()){
@@ -331,14 +380,15 @@ public class PlayerActivity extends Activity {
         progressLine.setPending(pendingSeek);
     }
     private void clearPendingSeek(){
-        handler.removeCallbacks(commitSeek);pendingSeek=-1;
+        handler.removeCallbacks(commitSeek);pendingSeek=-1;touchScrubbing=false;
         if(progressLine!=null)progressLine.setPending(-1);
         if(status!=null)status.setVisibility(View.GONE);
     }
     private final Runnable commitSeek=()->{
         if(pendingSeek<0 || player==null)return;
         long target=pendingSeek;clearPendingSeek();
-        player.seekTo(target);updateProgressUi();scheduleHide();qaState();
+        if(canSeek()){if(watchCoverage!=null)watchCoverage.discontinuity();player.seekTo(target);}
+        updateProgressUi();scheduleHide();qaState();
     };
     /** Player options › Go to time. */
     private void goToTime(){
@@ -365,6 +415,7 @@ public class PlayerActivity extends Activity {
         elapsed.setText(time(current));
         remaining.setText(known?"-"+time(Math.max(0,duration-current)):"");
         progressLine.set(known?duration:0,current,player.getBufferedPosition());
+        progressLine.setSeekable(known&&player.isCurrentMediaItemSeekable());
     }
 
     /* ---------------- Lifecycle ---------------- */
@@ -1061,7 +1112,7 @@ public class PlayerActivity extends Activity {
         if(duration>0 && duration!=C.TIME_UNSET){
             long left=duration-current;
             if(Api.prefs(PlayerActivity.this).getBoolean("autoplay_next",true) && nextUrl!=null && !nextUrl.isEmpty() && !nextCanceled && left>0){
-                if(left<=25000 && !promptShown && !reporting && dialog==null && player.isPlaying() && card.getVisibility()!=View.VISIBLE){promptShown=true;showNext();}
+                if(left<=25000 && !promptShown && !touchScrubbing && !reporting && dialog==null && player.isPlaying() && card.getVisibility()!=View.VISIBLE){promptShown=true;showNext();}
                 // The countdown belongs to the Up next card only; any other card (an error) stops it.
                 if(cardForNext && card.getVisibility()==View.VISIBLE){
                     long s=Math.max(1,(left+999)/1000);
@@ -1077,7 +1128,8 @@ public class PlayerActivity extends Activity {
         if(!BuildConfig.DEMO || player==null)return;
         View f=getCurrentFocus();
         String focus=f==null?"none":f==optionsButton?"options":f==playButton?"play":f==audioButton?"audio":f==subsButton?"subs":f==reportButton?"report":f==previousButton?"previous":f==nextButton?"next":f==progressLine?"progress":"other";
-        String s="controls="+controlsVisible()+" pending="+(pendingSeek<0?-1:pendingSeek/1000)+" status=["+(status!=null&&status.getVisibility()==View.VISIBLE?status.getText():"")+"]"
+        String s="state="+player.getPlaybackState()+" seekable="+player.isCurrentMediaItemSeekable()+" duration="+(player.getDuration()>0?player.getDuration()/1000:0)
+            +" touch="+(controlsVisible()?qaBounds(progressLine)+";"+qaBounds(rewindButton)+";"+qaBounds(playButton)+";"+qaBounds(forwardButton):"-")+" controls="+controlsVisible()+" pending="+(pendingSeek<0?-1:pendingSeek/1000)+" status=["+(status!=null&&status.getVisibility()==View.VISIBLE?status.getText():"")+"]"
             +" dialog="+(dialog!=null)+" playing="+player.isPlaying()+" reporting="+reporting+" focus="+focus+" elapsed="+player.getCurrentPosition()/1000
             +" speed="+player.getPlaybackParameters().speed+" subtitle_size="+Api.prefs(this).getFloat(ViewerOptions.SIZE,1f)+" subtitle_style="+Api.prefs(this).getInt(ViewerOptions.STYLE,0)
             +" audio=["+(audioLabel==null?"":audioLabel.getText())+"] subs=["+(subtitleLabel==null?"":subtitleLabel.getText())+"]"
@@ -1086,6 +1138,7 @@ public class PlayerActivity extends Activity {
             +" card=["+(card.getVisibility()==View.VISIBLE?cardTitle.getText():"")+"] cardmsg=["+(card.getVisibility()==View.VISIBLE && cardMessage.getVisibility()==View.VISIBLE?cardMessage.getText():"")+"] subtitle="+(subtitle==null?"":subtitle);
         if(!s.equals(qaLast)){qaLast=s;android.util.Log.i("FlixTownQA","player "+s);}
     }
+    private static String qaBounds(View v){if(v==null)return "0,0,0,0";int[] a=new int[2];v.getLocationOnScreen(a);return a[0]+","+a[1]+","+v.getWidth()+","+v.getHeight();}
     private void saveProgress(long current,long duration){
         if(!ended && kind!=null && contentId!=null && !contentId.isEmpty()){
             saveViewing(current);
@@ -1182,7 +1235,7 @@ public class PlayerActivity extends Activity {
         if(reporting)reportRestartReady=reportWasPlaying&&!reportFromError;
         externalGeneration++;if(externalRequest!=null){externalRequest.cancel(true);externalRequest=null;}externalLoading=false;
         stopping=true;if(introRequest!=null){introRequest.cancel(true);introRequest=null;}introGeneration++;introMarker=null;updateIntroButton();reporting=false;episodeLoadGeneration++;loadingEpisodes=false;
-        handler.removeCallbacksAndMessages(null);
+        clearPendingSeek();handler.removeCallbacksAndMessages(null);
         if(dialog!=null){dialog.dismiss();dialog=null;}
         if(player!=null){position=player.getCurrentPosition();if(!ended && resumeAsked)saveProgress(position,player.getDuration());
             video.setPlayer(null);player.release();player=null;}
