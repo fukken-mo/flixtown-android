@@ -95,6 +95,17 @@ function tvr_media(string $username,array $r): array {
   }
   tvr_fail(404,'media','This episode is no longer available.');return [];
 }
+/* Best effort: give the Flix Town panel the same report (no username, no IP) so the title's page shows
+   "latest playback error" and it lands in Needs Attention. Never fails or delays the customer's report. */
+function tvr_forward(array $r): void {
+  try {
+    flix_api_request('POST','/api/onepanel/playback-events',[
+      'type'=>$r['type'],'media_id'=>$r['media_id'],'episode_id'=>$r['episode_id'],'issue'=>$r['issue'],
+      'source'=>$r['source'],'error_code'=>$r['error_code'],'device'=>$r['device'],'version_name'=>$r['version_name'],
+      'android_api'=>$r['android_api'],'video_format'=>$r['video_format'],'audio_format'=>$r['audio_format'],
+      'position_ms'=>$r['position_ms'],'details'=>$r['details']]);
+  } catch(Throwable $e) {error_log('playback report forward failed: '.get_class($e));}
+}
 function tvr_submit(PDO $db,string $username,array $in): array {
   $r=tvr_validate($in);
   $key=hash('sha256',$username.'|'.$r['type'].'|'.$r['media_id'].'|'.$r['episode_id'].'|'.$r['issue']);
@@ -121,6 +132,7 @@ function tvr_submit(PDO $db,string $username,array $in): array {
     $m=tvr_media($username,$r);
     $q=$db->prepare('INSERT INTO tv_playback_reports(request_key,dedupe_key,username,media_type,media_id,episode_id,title,episode_title,season_number,episode_number,issue,source,position_ms,version_code,version_name,android_api,device,video_format,audio_format,error_code,details,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,UTC_TIMESTAMP())');
     $q->execute([$requestKey,$key,$username,$r['type'],$r['media_id'],$r['episode_id'],$m['title'],$m['episode_title'],$m['season'],$m['episode'],$r['issue'],$r['source'],$r['position_ms'],$r['version_code'],$r['version_name'],$r['android_api'],$r['device'],$r['video_format'],$r['audio_format'],$r['error_code'],$r['details']]);
+    tvr_forward($r);
     return ['ok'=>true,'duplicate'=>false,'message'=>'Report sent. Thank you for letting us know.'];
   } finally {try{$q=$db->prepare('SELECT RELEASE_LOCK(?)');$q->execute([$lock]);$q->closeCursor();}catch(Throwable $e){}}
 }
