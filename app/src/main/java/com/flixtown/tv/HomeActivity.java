@@ -79,7 +79,8 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     private ViewGroup content;private View lastContentFocus;
     private HeroHolder hero;
     private NavRail nav;
-    private String tab="Home",category="";private int sortMode;
+    private String tab="Movies",category="";
+    private MobileCatalogPage mobile;private int sortMode;
     private SearchPage searchPage;
     /** My List shows: 0 everything, 1 movies, 2 TV shows. Remembered per profile. */
     private static final String[] LIST_KINDS={"All","Movies","TV Shows"};
@@ -94,9 +95,9 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     private Catalog.Item pendingFocusItem;
     private SettingsPage settingsPage;
     private boolean homeDeferred;
-    private static final String[] TABS={"Home","Movies","Series","Favorites","Search","Requests","Settings"};
-    private static final String[] TAB_NAMES={"Home","Movies","Series","My List","Search","Requests","Settings"};
-    private static final int[] ICONS={0,2,3,4,1,6,5};
+    private static final String[] TABS={"Movies","Series","Settings"};
+    private static final String[] TAB_NAMES={"Movies","TV Shows","Settings"};
+    private static final int[] ICONS={2,3,5};
     private static final String[] SORTS={"Recently Added","Title A–Z","Top Rated","Release Year"};
 
     @Override public void onCreate(Bundle state){super.onCreate(state);
@@ -117,7 +118,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
             public void searchFocused(View v){lastContentFocus=v;}
             public void openTitle(Catalog.Item item){openDetails(item,false);}});content.addView(searchPage.root,1,new FrameLayout.LayoutParams(-1,-1));
         if(state!=null){
-            tab=state.getString("tab","Home");category=state.getString("category","");
+            tab=state.getString("tab","Movies");if(!tab.equals("Movies")&&!tab.equals("Series")&&!tab.equals("Settings"))tab="Movies";category=state.getString("category","");
             sortMode=state.getInt("sort",0);restoreGridPosition=state.getInt("grid_position",-1);
         }
         layoutForScreen();
@@ -126,8 +127,12 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
             @Override public void onChildViewHolderSelected(RecyclerView parent,RecyclerView.ViewHolder child,int position,int sub){onRowSelected(position);}
         });
         browseGrid.setItemAnimator(null);
+        for(int i=0;i<content.getChildCount();i++)content.getChildAt(i).setVisibility(View.GONE);
+        ambientSlot.setVisibility(View.GONE);ambientDim.setVisibility(View.GONE);homeScrim.setVisibility(View.GONE);
+        mobile=new MobileCatalogPage(this,item->openDetails(item,false),item->watch(item));
+        content.addView(mobile.root,new FrameLayout.LayoutParams(-1,-1));
         notices=new CustomerNotices(this,new CustomerNotices.Host(){
-            public boolean ready(){return readyForUpdatePrompt() && tab.equals("Home") && !nav.isOpen();}
+            public boolean ready(){return readyForUpdatePrompt() && !nav.isOpen();}
             public void watch(Catalog.Item item){openDetails(item,false);}
         });
         render();
@@ -143,7 +148,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     }
     @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);if(homeDeferred)return;
         out.putString("tab",tab);out.putString("category",category);out.putInt("sort",sortMode);
-        if(isBrowse())out.putInt("grid_position",browseGrid.getSelectedPosition());
+        if(mobile!=null)out.putInt("grid_position",mobile.firstPosition());else if(isBrowse())out.putInt("grid_position",browseGrid.getSelectedPosition());
     }
 
     /** Hero height, row keyline and grid sizes from the real screen, inside the 5% safe area. */
@@ -281,7 +286,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         boolean haveTitles=!movies.isEmpty()||!series.isEmpty();
         if(overlayUp && !haveTitles){
             if(!cacheLoaded)return; // loadCache() re-checks once the saved catalog has been read
-            overlayMessage("We couldn't reach Flix Town. Check the TV's internet connection, then try again.",
+            overlayMessage("We couldn't reach Flix Town. Check the phone's internet connection, then try again.",
                 new String[]{"Try again","Continue"},i->{
                     if(i==0){startupActions.setVisibility(View.GONE);startupStatus.setText("Checking for new movies and shows…");startSweep();StartupRefresh.start(this,false);}
                     else hideOverlay(true);});
@@ -323,7 +328,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         else pendingRender=true;   // Home sections and Search apply it when the viewer is back at the top
     }
     /** Re-renders, then puts focus back if the rebuild took it away (hero buttons keep it via stable ids). */
-    private void renderKeepingFocus(){
+    private void renderKeepingFocus(){if(mobile!=null){render();return;}
         boolean hadFocus=getCurrentFocus()!=null;render();
         if(hadFocus)content.post(()->{View f=getCurrentFocus();if(!overlayUp && !nav.isOpen() && (f==null||!isDescendant(content,f)))focusDefault();});
     }
@@ -332,7 +337,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
      * selected title (found by id, since new titles can shift positions), so neither focus nor the
      * scroll position jumps. Filters keep their focus too.
      */
-    private void updateBrowseInPlace(){
+    private void updateBrowseInPlace(){if(mobile!=null){render();return;}
         if(tab.equals("Settings")){if(settingsPage!=null)settingsPage.refreshStatus();return;}
         RecyclerView.Adapter<?> current=browseGrid.getAdapter();
         if(!(current instanceof PosterAdapter)){render();return;}
@@ -350,7 +355,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         if(inGrid)focusGrid();else if(chip>=0)restoreFilterFocus(chip);
     }
     /** Re-render only when it cannot move focus or scroll position out from under the viewer. */
-    private boolean canRenderNow(){
+    private boolean canRenderNow(){if(mobile!=null)return true;
         if(!rendered || overlayUp)return true;
         if(nav.isOpen())return false;
         View focus=getCurrentFocus();
@@ -364,7 +369,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
      * Home is rebuilt only where that cannot move the viewer (at the hero); otherwise the visible
      * cards just update their words and the rebuild waits until the viewer is back at the top.
      */
-    private void homeFactsChanged(){
+    private void homeFactsChanged(){if(mobile!=null)return;
         if(destroyed || !rendered)return;
         if(!tab.equals("Home")){pendingRender=true;return;}
         if(heroMode && canRenderNow() && !nav.isOpen()){int keep=heroIndex;renderKeepingFocus();heroIndex=keep;if(hero!=null)bindHero(false);}
@@ -372,7 +377,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     }
     private final Runnable ratingsChanged=this::refreshCardText;
     /** New ratings or badges: same cards, same focus, only their text lines change. */
-    private void refreshCardText(){
+    private void refreshCardText(){if(mobile!=null){mobile.refreshText();return;}
         if(destroyed)return;
         for(Object e:entries)if(e instanceof HomeFeed.Section){HomeFeed.Section s=(HomeFeed.Section)e;
             if(s.adapter!=null && s.type!=HomeFeed.CONTINUE)s.adapter.notifyItemRangeChanged(0,s.adapter.getItemCount(),HomeCards.TEXT);}
@@ -409,7 +414,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         if(!restored)focusDefault();
         scheduleRotation();
     }
-    private void selectTab(String target){
+    private void selectTab(String target){if(mobile!=null){if(target.equals(tab))return;tab=target;render();return;}
         if(target.equals(tab)){closeMenu();return;}
         tab=target;category="";sortMode=0;lastContentFocus=null;restoreGridPosition=-1;render();
         // An empty page (for example My List with no favorites) keeps the menu open so focus is never lost.
@@ -423,7 +428,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
         if(tab.equals("Search"))return true;
         return !entries.isEmpty();
     }
-    private void focusDefault(){
+    private void focusDefault(){if(mobile!=null)return;
         if(overlayUp)return;
         if(isBrowse()){focusGrid();return;}
         if(tab.equals("Search")){searchPage.focusDefault();return;}
@@ -452,7 +457,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
 
     /* ---------------- Rendering ---------------- */
 
-    private void render(){boolean browse=isBrowse(),home=tab.equals("Home"),search=tab.equals("Search"),plain=browse||search;
+    private void render(){if(mobile!=null){rendered=true;pendingRender=false;nav.setSelected(tab);if(tab.equals("Settings")){if(settingsPage==null)settingsPage=new SettingsPage(this,this);boolean entered=mobile.showSettings(settingsPage);if(entered)settingsPage.checkAccount(false);else settingsPage.refreshStatus();}else{mobile.showCatalog(tab,tab.equals("Series")?series:movies,tab.equals("Series")?seriesCategories:movieCategories);if(restoreGridPosition>=0){mobile.restore(restoreGridPosition);restoreGridPosition=-1;}}return;}boolean browse=isBrowse(),home=tab.equals("Home"),search=tab.equals("Search"),plain=browse||search;
         rendered=true;pendingRender=false;
         homeRows.setVisibility(plain?View.GONE:View.VISIBLE);searchPage.show(search);
         ambientSlot.setVisibility(plain?View.GONE:View.VISIBLE);ambientDim.setVisibility(plain?View.GONE:View.VISIBLE);homeScrim.setVisibility(plain?View.GONE:View.VISIBLE);
@@ -598,7 +603,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
     });}
 
     /** After Details or the player: refresh Continue Watching without moving the viewer. */
-    private void refreshAfterReturn(){
+    private void refreshAfterReturn(){if(mobile!=null){if(!destroyed&&rendered)render();return;}
         if(!tab.equals("Home") || !rendered || nav.isOpen())return;
         if(heroMode && canRenderNow()){int keep=heroIndex;render();heroIndex=keep;if(hero!=null)bindHero(false);return;}
         for(Object e:entries)if(e instanceof HomeFeed.Section && ((HomeFeed.Section)e).type==HomeFeed.CONTINUE && ((HomeFeed.Section)e).adapter!=null)
@@ -608,7 +613,7 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
 
     /* ---------------- Home modes: hero vs browsing sections ---------------- */
 
-    private void onRowSelected(int position){
+    private void onRowSelected(int position){if(mobile!=null)return;
         boolean hasHero=!entries.isEmpty() && entries.get(0)==HERO;
         setMode(position<=0,false);
         // Keep every row visible for scrolling with a finger.
@@ -987,12 +992,13 @@ public class HomeActivity extends Activity implements StartupRefresh.Listener, H
 
     /* ---------------- Keys ---------------- */
 
+    @Override public void onBackPressed(){if(mobile!=null && !tab.equals("Movies")){selectTab("Movies");return;}if(mobile!=null&&mobile.clearSearch())return;super.onBackPressed();}
     private void confirmExit(){
         if(exitDialog!=null && exitDialog.isShowing())return;
         // "Stay" is focused so an accidental second Back press never closes the app.
         exitDialog=Ui.dialog(this,"Exit Flix Town?",null,new String[]{"Stay","Exit"},0,i->{if(i==1)finish();},null);
     }
-    @Override public boolean dispatchKeyEvent(KeyEvent event){
+    @Override public boolean dispatchKeyEvent(KeyEvent event){if(mobile!=null)return super.dispatchKeyEvent(event);
         int key=event.getKeyCode();
         if(key==KeyEvent.KEYCODE_BACK && event.getAction()==KeyEvent.ACTION_UP)return true; // handled on key down
         if(event.getAction()==KeyEvent.ACTION_DOWN){

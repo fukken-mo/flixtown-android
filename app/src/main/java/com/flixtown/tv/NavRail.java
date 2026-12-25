@@ -24,11 +24,11 @@ final class NavRail {
         for(int i=0;i<tabs.length;i++){
             final String tab=tabs[i];
             LinearLayout entry=new LinearLayout(a);entry.setOrientation(LinearLayout.VERTICAL);entry.setGravity(Gravity.CENTER);
-            entry.setMinimumHeight(Ui.dp(a,48));entry.setClickable(true);entry.setFocusable(true);
+            entry.setMinimumHeight(Ui.dp(a,48));entry.setClickable(true);entry.setFocusable(false);
             entry.setContentDescription(names[i]);entry.setBackgroundResource(R.drawable.nav_item);
             bar.addView(entry,new LinearLayout.LayoutParams(0,-1,1f));
             NavIcon icon=new NavIcon(a,iconTypes[i]);entry.addView(icon,new LinearLayout.LayoutParams(Ui.dp(a,22),Ui.dp(a,22)));
-            TextView label=Ui.text(a,names[i],9);label.setGravity(Gravity.CENTER);label.setMaxLines(1);label.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            TextView label=Ui.text(a,names[i],12);label.setGravity(Gravity.CENTER);label.setMaxLines(1);label.setEllipsize(android.text.TextUtils.TruncateAt.END);
             entry.addView(label,new LinearLayout.LayoutParams(-1,-2));
             entry.setOnClickListener(v->host.onSelect(tab));
             entries.add(entry);icons.add(icon);labels.add(label);

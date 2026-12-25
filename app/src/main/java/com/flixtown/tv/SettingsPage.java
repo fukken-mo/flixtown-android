@@ -36,7 +36,7 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
     static final String[] LANGUAGE_CODES={"en","es","fr","de","it","pt","ar","hi","tr","ru","nl","pl","el","ja","ko","zh"};
 
     private static final int ACCOUNT=0,REFRESH=1,IMAGES=2,AUTOPLAY_ROW=3,AUDIO=4,SUBTITLES=5,SUBTITLE_LANG=6,UPDATES=7,VERSION=8,SIGN_OUT=9,RENEW=10,REMOTE_GUIDE=11,PROFILES=12;
-    private static final int[] ALL_ROWS={ACCOUNT,PROFILES,RENEW,REFRESH,IMAGES,AUTOPLAY_ROW,AUDIO,SUBTITLES,SUBTITLE_LANG,REMOTE_GUIDE,UPDATES,VERSION,SIGN_OUT};
+    private static final int[] ALL_ROWS={ACCOUNT,PROFILES,RENEW,REFRESH,IMAGES,AUTOPLAY_ROW,AUDIO,SUBTITLES,SUBTITLE_LANG,UPDATES,VERSION,SIGN_OUT};
     /** "Renew subscription" is listed only when the panel offers in-app renewal. */
     private int[] ROWS=ALL_ROWS;
     static final int ROW_WIDTH_DP=300;
@@ -61,20 +61,20 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
 
     @Override public Holder onCreateViewHolder(ViewGroup parent,int type){
         LinearLayout item=new LinearLayout(a);item.setOrientation(LinearLayout.VERTICAL);item.setClipChildren(false);item.setClipToPadding(false);
-        item.setLayoutParams(new RecyclerView.LayoutParams(Ui.dp(a,ROW_WIDTH_DP+16),ViewGroup.LayoutParams.WRAP_CONTENT));
+        item.setLayoutParams(new RecyclerView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT));
         item.setPadding(Ui.dp(a,8),0,Ui.dp(a,8),0);
         TextView group=Ui.text(a,"",12);group.setTextColor(Ui.TEXT_3);group.setLetterSpacing(0.16f);group.setAllCaps(true);
         group.setPadding(Ui.dp(a,6),Ui.dp(a,18),0,Ui.dp(a,8));item.addView(group);
 
         LinearLayout card=new LinearLayout(a);card.setOrientation(LinearLayout.HORIZONTAL);card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setMinimumHeight(Ui.dp(a,62));Ui.pad(card,a,22,10,22,10);
-        card.setFocusable(true);card.setFocusableInTouchMode(true);card.setClickable(true);
+        card.setMinimumHeight(Ui.dp(a,62));Ui.pad(card,a,12,10,12,10);
+        card.setFocusable(false);card.setFocusableInTouchMode(false);card.setClickable(true);
         item.addView(card,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout.LayoutParams ip=(LinearLayout.LayoutParams)card.getLayoutParams();ip.bottomMargin=Ui.dp(a,6);
 
         LinearLayout words=Ui.column(a);
         card.addView(words,new LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f));
-        TextView title=Ui.heading(a,"",18);title.setSingleLine(true);title.setEllipsize(TextUtils.TruncateAt.END);words.addView(title);
+        TextView title=Ui.heading(a,"",18);title.setMaxLines(2);title.setEllipsize(TextUtils.TruncateAt.END);words.addView(title);
         TextView detail=Ui.text(a,"",14);detail.setTextColor(Ui.TEXT_2);detail.setMaxLines(2);detail.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams dp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT);dp.topMargin=Ui.dp(a,2);
         words.addView(detail,dp);
@@ -82,8 +82,8 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
         LinearLayout stats=Ui.row(a);stats.setVisibility(View.GONE);
         LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT);
         sp.topMargin=Ui.dp(a,12);sp.bottomMargin=Ui.dp(a,4);words.addView(stats,sp);
-        TextView value=Ui.text(a,"",15);value.setSingleLine(true);value.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams vp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT);vp.leftMargin=Ui.dp(a,20);
+        TextView value=Ui.text(a,"",15);value.setMaxLines(2);value.setMaxWidth(Ui.dp(a,116));value.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams vp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT);vp.leftMargin=Ui.dp(a,8);
         card.addView(value,vp);
 
         Holder h=new Holder(item,group,card,title,detail,value,stats);
@@ -144,14 +144,14 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
         switch(row){
             case ACCOUNT:{String[] account=AccountStore.read(a);
                 return (account==null?"":"Signed in as "+account[0]+"  ·  ")+accountState();}
-            case RENEW:return "Add time with Cash App Pay, right here on the TV";
+            case RENEW:return "Add time with Cash App Pay, right here on the phone";
             case PROFILES:return "Switch profile, choose a picture or change a name";
             case REFRESH:{if(StartupRefresh.running())return "Checking now…";
                 long at=prefs.getLong(LAST_REFRESH,0);
                 if(at<=0)return "Updates your account and the full catalog";
                 long now=System.currentTimeMillis();
                 return now-at<DateUtils.MINUTE_IN_MILLIS?"Last updated just now":"Last updated "+DateUtils.getRelativeTimeSpanString(at,now,DateUtils.MINUTE_IN_MILLIS);}
-            case IMAGES:return imageBytes<0?"Posters and artwork saved on this TV":imageBytes==0?"No artwork is saved on this TV right now":
+            case IMAGES:return imageBytes<0?"Posters and artwork saved on this phone":imageBytes==0?"No artwork is saved on this phone right now":
                 "Posters and artwork use "+megabytes(imageBytes)+". They download again as you browse.";
             case AUTOPLAY_ROW:return "Starts the next episode when one ends, with a countdown you can cancel";
             case AUDIO:return "Used when a title has more than one audio track";
@@ -160,7 +160,7 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
             case REMOTE_GUIDE:return "Simple remote controls for browsing and watching";
             case UPDATES:return host.updateDetail();
             case VERSION:return "";
-            default:return "Removes this account from the TV";
+            default:return "Removes this account from the phone";
         }
     }
     private String value(int row){
@@ -201,16 +201,16 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
     private void addStat(LinearLayout stats,String label,String value,int color,boolean dot){
         LinearLayout tile=Ui.column(a);
         GradientDrawable bg=Ui.rounded(0x14FFFFFF,10,a);bg.setStroke(Ui.dp(a,1),0x1FFFFFFF);tile.setBackground(bg);
-        Ui.pad(tile,a,16,10,16,12);
+        Ui.pad(tile,a,6,8,6,8);
         TextView l=Ui.text(a,label,12);l.setTextColor(Ui.TEXT_3);l.setLetterSpacing(0.14f);l.setAllCaps(true);tile.addView(l);
-        TextView v=Ui.heading(a,dot?"●  "+value:value,24);v.setTextColor(Ui.TEXT);v.setSingleLine(true);
+        TextView v=Ui.heading(a,dot?"●  "+value:value,14);v.setTextColor(Ui.TEXT);v.setSingleLine(true);
         if(dot){android.text.SpannableString text=new android.text.SpannableString(v.getText());
             text.setSpan(new android.text.style.ForegroundColorSpan(color),0,text.length(),android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);v.setText(text);}
         else v.setTextColor(color);
         LinearLayout.LayoutParams vp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT);vp.topMargin=Ui.dp(a,2);
         tile.addView(v,vp);
         LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f);
-        if(stats.getChildCount()>0)tp.leftMargin=Ui.dp(a,10);
+        if(stats.getChildCount()>0)tp.leftMargin=Ui.dp(a,4);
         stats.addView(tile,tp);
     }
     /** Read aloud by TalkBack and used by the emulator check: "Subscription. Status Active. Expiration Never. Devices 3." */
@@ -265,8 +265,8 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
         String[] labels=new String[LANGUAGE_CODES.length+1];labels[0]=first;
         String current=prefs.getString(key,"");int selected=0;
         for(int i=0;i<LANGUAGE_CODES.length;i++){labels[i+1]=languageName(LANGUAGE_CODES[i]);if(LANGUAGE_CODES[i].equals(current))selected=i+1;}
-        Ui.picker(a,title,labels,selected,which->{
-            prefs.edit().putString(key,which==0?"":LANGUAGE_CODES[which-1]).apply();notifyItemChanged(indexOf(row));});
+        new android.app.AlertDialog.Builder(a).setTitle(title).setSingleChoiceItems(labels,selected,(dialog,which)->{dialog.dismiss();
+            prefs.edit().putString(key,which==0?"":LANGUAGE_CODES[which-1]).apply();notifyItemChanged(indexOf(row));}).setNegativeButton("Cancel",null).show();
     }
     private int indexOf(int row){for(int i=0;i<ROWS.length;i++)if(ROWS[i]==row)return i;return 0;}
 
