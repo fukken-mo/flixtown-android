@@ -1,76 +1,46 @@
 PASS  no Requests call during sign-in and Home loading
-FAIL  side menu: Requests after My List, then Refresh and Settings ()
-      at: ProfilesActivity focus='Retry'
-FAIL  Requests focused in the menu
-      at: ProfilesActivity focus='Retry'
-FAIL  Requests screen not opened (    mResumedActivity: ActivityRecord{8c24fa9 u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t5})
-FAIL  Search is the main focus: the on-screen alphabet is focused
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  tabs Search and My Requests
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  typing searches after a short pause (debounced, one search)
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  results: Movie, year and state on the cards
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  states: Available, Pending approval, Approved
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  no system keyboard: Flix Town's own alphabet is used
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  Down from the alphabet: the Search tab
-      at: ProfilesActivity focus='Retry'
-FAIL  Down from the tabs: first result
-      at: ProfilesActivity focus='Retry'
-FAIL  Up from the first result returns to the tabs
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  six posters across, like Search
-      at: ProfilesActivity focus='Retry'
-FAIL  first card and its text fully visible
-      at: ProfilesActivity focus='Retry'
-FAIL  states: Declined
-      at: ProfilesActivity focus='Retry'
-FAIL  series shown as Partly available (never fully available)
-      at: ProfilesActivity focus='Retry'
-FAIL  a movie already in this TV's catalog shows In Flix Town
-      at: ProfilesActivity focus='Retry'
-FAIL  Up returns to the first row
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  scrolling down (row 2): focused card and its text fully visible
-      at: ProfilesActivity focus='Retry'
+PASS  side menu: Requests after My List, then Refresh and Settings (Search|Home|Movies|TV Shows|My List|Requests|Refresh|Settings)
+PASS  Requests focused in the menu
+PASS  Requests opens its own screen
+PASS  Search is the main focus: the on-screen alphabet is focused
+PASS  tabs Search and My Requests
+PASS  typing searches after a short pause (debounced, one search)
+PASS  results: Movie, year and state on the cards
+PASS  states: Available, Pending approval, Approved
+PASS  no system keyboard: Flix Town's own alphabet is used
+PASS  Down from the alphabet: the Search tab
+PASS  Down from the tabs: first result
+PASS  Up from the first result returns to the tabs
+PASS  six posters across, like Search
+PASS  first card and its text fully visible
+PASS  states: Declined
+PASS  series shown as Partly available (never fully available)
+PASS  a movie already in this TV's catalog shows In Flix Town
+PASS  Up returns to the first row
+PASS  scrolling down (row 2): focused card and its text fully visible
 PASS  scrolling down (row 2): nothing drawn over the header
-FAIL  scrolling down (row 3): focused card and its text fully visible
-      at: ProfilesActivity focus='Retry'
+PASS  scrolling down (row 3): focused card and its text fully visible
 PASS  scrolling down (row 3): nothing drawn over the header
-FAIL  scrolling down (row 4): focused card and its text fully visible
-      at: ProfilesActivity focus='Retry'
+PASS  scrolling down (row 4): focused card and its text fully visible
 PASS  scrolling down (row 4): nothing drawn over the header
-FAIL  scrolling down (row 5): focused card and its text fully visible
-      at: ProfilesActivity focus='Retry'
+PASS  scrolling down (row 5): focused card and its text fully visible
 PASS  scrolling down (row 5): nothing drawn over the header
-FAIL  scrolling near the end loads page 2 (30 results)
-      at: ProfilesActivity focus='Retry'
-FAIL  Up from the first row returns to the tabs
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  details: title, synopsis, Requestable, Request button focused
-      at: ProfilesActivity focus='My profile, current profile'
-FAIL  Request: Pending approval, told where to find it
-      at: HomeActivity focus='Play'
-FAIL  Back closes details and returns to the same card
-      at: HomeActivity focus='Stay'
-FAIL  the card now says Pending approval
-      at: HomeActivity focus='Stay'
-FAIL  reopened: no Request button (already requested)
-      at: HomeActivity focus='Play'
-FAIL  declined: no Request button, explained
-      at: HomeActivity focus='Play'
+PASS  scrolling near the end loads page 2 (30 results)
+PASS  Up from the first row returns to the tabs
+PASS  details: title, synopsis, Requestable, Request button focused
+PASS  Request: Pending approval, told where to find it
+PASS  Back closes details and returns to the same card
+PASS  the card now says Pending approval
+PASS  reopened: no Request button (already requested)
+PASS  declined: no Request button, explained
 FAIL  available: no Request button
-      at: HomeActivity focus='Play'
+      at: RequestsActivity focus='Choose seasons'
 FAIL  card 7 is the title already in Flix Town
-      at: HomeActivity focus='Stay'
+      at: RequestsActivity focus='Alpha Title 11. Movie, 2001. Requestable'
 FAIL  in Flix Town: Watch in Flix Town, no Request
-      at: HomeActivity focus='Play'
+      at: RequestsActivity focus='Request'
 FAIL  Watch did not open details
-FAIL  Back from the title returns to Requests
-      at: DetailsActivity focus='▶  Play'
+PASS  Back from the title returns to Requests
 FAIL  server catalog check: In Flix Town shown, no Request button, explained
       at: DetailsActivity focus='▶  Play'
 FAIL  series details: Choose seasons
@@ -135,8 +105,7 @@ FAIL  movie available: details say Available too
       at: DetailsActivity focus='▶  Play'
 FAIL  movie available: back on the same card, still Available
       at: HomeActivity focus='The Golden Harbor'
-FAIL  Seerr availability alone does not send a ready notice
-      at: HomeActivity focus='The Golden Harbor'
+PASS  Seerr availability alone does not send a ready notice
       server now: {"request_states":{"movie:8100":"local"}}
 FAIL  movie local: card on entering My Requests says In Flix Town
       at: HomeActivity focus='+  My List'
@@ -146,13 +115,33 @@ FAIL  movie local: back on the same card, still In Flix Town
       at: HomeActivity focus='The Golden Harbor'
 FAIL  ready notice appears after Flix catalog confirms availability
       at: HomeActivity focus='The Golden Harbor'
-FAIL  ready notice is not repeated on the next visit
-      at: HomeActivity focus='+  My List'
+PASS  ready notice is not repeated on the next visit
       server now: {"request_states":{"movie:8100":"declined"}}
 FAIL  movie declined: card on entering My Requests says Declined
-      at: HomeActivity focus='Play'
+      at: PlayerActivity focus=''
 FAIL  movie declined: details say Declined too
-      at: DetailsActivity focus='▶  Play'
+      at: PlayerActivity focus=''
 FAIL  movie declined: back on the same card, still Declined
-      at: HomeActivity focus='The Golden Harbor'
+      at: DetailsActivity focus='▶  Resume S1:E3'
       server now: {"request_states":{"tv:8205":"pending"}}
+FAIL  TV S3 pending: card says Pending approval
+      at: PlayerActivity focus=''
+FAIL  TV S3 pending: details say Pending approval (Season 3 only, not the whole show)
+      at: PlayerActivity focus=''
+FAIL  TV S3 pending: back on the same card, still Pending approval
+      at: DetailsActivity focus='▶  Resume S1:E5'
+      server now: {"request_states":{"tv:8205":"approved"}}
+FAIL  TV S3 approved: card says Approved · processing
+      at: PlayerActivity focus=''
+FAIL  TV S3 approved: details say Approved · processing (Season 3 only, not the whole show)
+      at: PlayerActivity focus=''
+FAIL  TV S3 approved: back on the same card, still Approved · processing
+      at: DetailsActivity focus='▶  Resume S1:E8'
+      server now: {"request_states":{"tv:8205":"partial"}}
+FAIL  TV S3 partial: card says Partly available
+      at: PlayerActivity focus=''
+FAIL  TV S3 partial: details say Partly available (Season 3 only, not the whole show)
+      at: PlayerActivity focus=''
+FAIL  TV S3 partial: back on the same card, still Partly available
+      at: DetailsActivity focus='▶  Resume S2:E3'
+      server now: {"request_states":{"tv:8205":"available"}}
