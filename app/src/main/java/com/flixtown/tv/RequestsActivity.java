@@ -355,7 +355,8 @@ public class RequestsActivity extends Activity {
             if(mine){String when=e.requestedAt>0?DateFormat.getDateInstance(DateFormat.MEDIUM,Locale.getDefault()).format(new Date(e.requestedAt*1000)):"";
                 c.meta.setText(HomeCards.join(when,seasonsText(e.seasons)));}
             else c.meta.setText(HomeCards.join(e.year,kind));
-            c.badge.setText(label(e.state));c.badge.setTextColor(color(e.state));
+            // Cards are narrow: the long state reads "Processing" here; the details keep the full wording.
+            c.badge.setText("approved".equals(e.state)?"Processing":label(e.state));c.badge.setTextColor(color(e.state));
             c.itemView.setContentDescription(e.title+". "+kind+(e.year.isEmpty()?"":", "+e.year)+". "+label(e.state));
             Images.load(c.image,e.poster,artWidth);
         }
