@@ -21,12 +21,12 @@ PASS  S1 a normal end autoplays the next episode
 INFO  S2 outcome: next
 INFO  player error: Playback failed: ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ExoPlaybackException: Source error <- HttpDataSourceException: java.net.ProtocolException: unexpected end of stream <- ProtocolException: unexpected end of stream
 INFO  recovery: action=advance attempt=0 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=109 duration=120 episode=9102
-INFO  server: drop /ep.mkv range=bytes=23651702- at byte 27655667 (cut 27655667, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=27655667- at byte 27655667 (cut 27655667, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=27655667- at byte 27655667 (cut 27655667, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=27655667- at byte 27655667 (cut 27655667, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=27655667- at byte 27655667 (cut 27655667, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=27655667- at byte 27655667 (cut 27655667, size 30171899)
+INFO  server: drop /ep.mkv range=bytes=23652668- at byte 27655638 (cut 27655638, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=27655638- at byte 27655638 (cut 27655638, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=27655638- at byte 27655638 (cut 27655638, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=27655638- at byte 27655638 (cut 27655638, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=27655638- at byte 27655638 (cut 27655638, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=27655638- at byte 27655638 (cut 27655638, size 30171537)
 PASS  S2 a stream failure in the closing seconds still autoplays the next episode (no error card)
 
 == S3 the next episode is refused for 20 s ==
@@ -47,7 +47,7 @@ INFO  server: refuse /ep.mkv range= (1.4 s left)
 PASS  S3 the next episode starts once the server accepts it again (no error card)
 
 == S4 the stream breaks mid-way ==
-INFO  S4 playing episode 9101 from 0 s
+INFO  S4 playing episode 9101 from 1 s
 INFO  S4 outcome: error at 59 s
 INFO  player error: Playback failed: ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ExoPlaybackException: Source error <- HttpDataSourceException: java.net.ProtocolException: unexpected end of stream <- ProtocolException: unexpected end of stream
 INFO  player error: Playback failed: ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ExoPlaybackException: Source error <- HttpDataSourceException: java.net.ProtocolException: unexpected end of stream <- ProtocolException: unexpected end of stream
@@ -58,12 +58,12 @@ INFO  recovery: action=retry attempt=1 error=ERROR_CODE_IO_NETWORK_CONNECTION_FA
 INFO  recovery: action=retry attempt=2 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=59 duration=120 episode=9101
 INFO  recovery: action=retry attempt=3 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=59 duration=120 episode=9101
 INFO  recovery: action=error attempt=4 error=ERROR_CODE_IO_NETWORK_CONNECTION_FAILED position=59 duration=120 episode=9101
-INFO  server: drop /ep.mkv range=bytes=15126812- at byte 15126812 (cut 15126812, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=15126812- at byte 15126812 (cut 15126812, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=14623032- at byte 15126812 (cut 15126812, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=15126812- at byte 15126812 (cut 15126812, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=15126812- at byte 15126812 (cut 15126812, size 30171899)
-INFO  server: drop /ep.mkv range=bytes=15126812- at byte 15126812 (cut 15126812, size 30171899)
+INFO  server: drop /ep.mkv range=bytes=15128781- at byte 15128781 (cut 15128781, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=15128781- at byte 15128781 (cut 15128781, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=14623669- at byte 15128781 (cut 15128781, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=15128781- at byte 15128781 (cut 15128781, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=15128781- at byte 15128781 (cut 15128781, size 30171537)
+INFO  server: drop /ep.mkv range=bytes=15128781- at byte 15128781 (cut 15128781, size 30171537)
 PASS  S4 a lasting failure mid-way still shows the error card and does not skip the episode
 PASS  S4 the error card explains the connection problem
 PASS  no Flix Town crash
