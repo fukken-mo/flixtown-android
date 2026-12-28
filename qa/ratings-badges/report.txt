@@ -1,36 +1,37 @@
-PASS  hero shows a real trending title (#n TRENDING; it rotates)
+FAIL  hero shows a real trending title (#n TRENDING; it rotates)
 PASS  no provider '★ 10.0' anywhere on Home
-PASS  Trending shows TMDB trending matched by TMDB ID (Northern Letters)
-PASS  Trending: title + year within one (The Paper Empire)
+FAIL  Trending shows TMDB trending matched by TMDB ID (Northern Letters)
+FAIL  Trending: title + year within one (The Paper Empire)
 PASS  trending rank #1 is not shown as a rating
-PASS  Trending cards show TMDB ratings ★ x.x
+FAIL  Trending cards show TMDB ratings ★ x.x
 PASS  no provider '★ 10.0' in Trending
-PASS  trending title with too few TMDB votes shows no rating (The Hidden Voyage)
-PASS  Latest Movies: NEW for a movie released this week
-PASS  Latest Movies: some titles without a TMDB rating show none
+FAIL  trending title with too few TMDB votes shows no rating (The Hidden Voyage)
+FAIL  Latest Movies: NEW for a movie released this week
+FAIL  Latest Movies: some titles without a TMDB rating show none
   The Golden Harbor: 
-  Iron Protocol: Iron Protocol|NEW SERIES|Iron Protocol|2026  ·  ★ 6.5  ·  Series
-  Broken Station: Broken Station|Broken Station|2007  ·  ★ 8.6  ·  Series
+  Iron Protocol: 
+  Broken Station: 
   Paper Garden: 
 PASS  old premiere with newly uploaded episodes: no NEW badge (The Golden Harbor)
-PASS  recently premiered series: NEW SERIES (Iron Protocol)
+FAIL  recently premiered series: NEW SERIES (Iron Protocol)
 PASS  unchanged series with touched last_modified: no badge (Broken Station)
 PASS  series without episode times, first check: no badge (Paper Garden)
 PASS  first import: not every poster is NEW
-PASS  recently premiered series leads Latest TV Shows
+FAIL  recently premiered series leads Latest TV Shows
 PASS  no provider '★ 10.0' on TV cards
 PASS  details page shows the TMDB rating ★ x.x
 PASS  details page never shows the provider 10
-PASS  browse cards show year · ★ rating
-PASS  browse cards without a rating show only the year
-  The Night Shift Files: The Night Shift Files|NEW SERIES|The Night Shift Files|2026  ·  ★ 8.6  ·  Series
-  Paper Garden: Paper Garden|Paper Garden|2008  ·  Series
-PASS  recent premiere added after the first import: NEW SERIES
+FAIL  browse cards show year · ★ rating
+FAIL  browse cards without a rating show only the year
+  (refresh row not found by text)
+  The Night Shift Files: 
+  Paper Garden: 
+FAIL  recent premiere added after the first import: NEW SERIES
 PASS  importing an old episode does not earn NEW (Paper Garden)
 PASS  old show stays unbadged after refresh (The Golden Harbor)
 PASS  unchanged series still without badge (Broken Station)
 PASS  after restart: imported old show stays unbadged (The Golden Harbor)
 PASS  after restart: unchanged series still without badge (Broken Station)
-PASS  after restart: ratings shown from the saved cache
+FAIL  after restart: ratings shown from the saved cache
 PASS  no crash
-ratings & badges: 29 passed, 0 failed
+ratings & badges: 16 passed, 13 failed

@@ -1,64 +1,73 @@
-10-15 11:30:14.935 10165 10165 I FlixTown: Refresh started
-10-15 11:30:15.369 10165 10165 I FlixTownQA: screen_awake HomeActivity=true
-10-15 11:30:15.796 10165 10165 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
-10-15 11:30:17.029 10165 10165 I FlixTown: Refresh finished: updated
-10-15 11:30:28.850 10239 10239 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:30:28.852 10239 10239 I AndroidRuntime: Using default boot image
-10-15 11:30:28.852 10239 10239 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:30:28.916 10239 10239 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:30:29.977 10239 10239 D AndroidRuntime: Shutting down VM
-10-15 11:31:01.140 10602 10602 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:31:01.142 10602 10602 I AndroidRuntime: Using default boot image
-10-15 11:31:01.142 10602 10602 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:31:01.212 10602 10602 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:31:02.270 10602 10602 D AndroidRuntime: Shutting down VM
-10-15 11:31:09.636 10654 10654 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:31:09.638 10654 10654 I AndroidRuntime: Using default boot image
-10-15 11:31:09.638 10654 10654 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:31:09.701 10654 10654 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:31:10.755 10654 10654 D AndroidRuntime: Shutting down VM
-10-15 11:31:20.146 10920 10920 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:31:20.150 10920 10920 I AndroidRuntime: Using default boot image
-10-15 11:31:20.150 10920 10920 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:31:20.229 10920 10920 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:31:21.456 10920 10920 D AndroidRuntime: Shutting down VM
-10-15 11:31:26.083 11035 11035 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:31:26.088 11035 11035 I AndroidRuntime: Using default boot image
-10-15 11:31:26.088 11035 11035 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:31:26.164 11035 11035 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:31:27.205 11035 11035 D AndroidRuntime: Shutting down VM
-10-15 11:31:31.021 10165 10165 I FlixTownQA: screen_awake HomeActivity=false
-10-15 11:31:31.084 10165 10165 I FlixTownQA: screen_awake DetailsActivity=true
-10-15 11:31:35.243 11107 11107 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:31:35.245 11107 11107 I AndroidRuntime: Using default boot image
-10-15 11:31:35.245 11107 11107 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:31:35.325 11107 11107 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:31:36.360 11107 11107 D AndroidRuntime: Shutting down VM
-10-15 11:31:37.261 10165 10165 I FlixTownQA: screen_awake DetailsActivity=false
-10-15 11:31:37.274 10165 10165 I FlixTownQA: screen_awake HomeActivity=true
-10-15 11:31:49.878 11551 11551 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:31:49.880 11551 11551 I AndroidRuntime: Using default boot image
-10-15 11:31:49.880 11551 11551 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:31:49.942 11551 11551 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:31:50.990 11551 11551 D AndroidRuntime: Shutting down VM
-10-15 11:31:57.718 11608 11608 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:31:57.720 11608 11608 I AndroidRuntime: Using default boot image
-10-15 11:31:57.720 11608 11608 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:31:57.783 11608 11608 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:31:58.821 11608 11608 D AndroidRuntime: Shutting down VM
-10-15 11:32:00.354 10165 10165 I FlixTown: Refresh started (from Settings)
-10-15 11:32:01.862 10165 10165 I FlixTown: Refresh finished: updated
-10-15 11:32:41.558 11720 11720 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:32:41.560 11720 11720 I AndroidRuntime: Using default boot image
-10-15 11:32:41.560 11720 11720 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:32:41.623 11720 11720 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:32:42.657 11720 11720 D AndroidRuntime: Shutting down VM
-10-15 11:32:44.485 11804 11804 I FlixTown: Refresh started
-10-15 11:32:46.797 11804 11804 I FlixTownQA: screen_awake HomeActivity=true
-10-15 11:32:47.472 11804 11804 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
-10-15 11:32:49.050 11804 11804 I FlixTown: Refresh finished: updated
-10-15 11:32:58.591 11980 11980 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-10-15 11:32:58.593 11980 11980 I AndroidRuntime: Using default boot image
-10-15 11:32:58.593 11980 11980 I AndroidRuntime: Leaving lock profiling enabled
-10-15 11:32:58.656 11980 11980 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-10-15 11:32:59.722 11980 11980 D AndroidRuntime: Shutting down VM
+12-28 18:10:25.322  2839  2877 I FlixTownQA: seasonal_refresh_done
+12-28 18:10:40.548  2839  2839 I FlixTown: Refresh started
+12-28 18:10:40.731  2839  2839 I FlixTownQA: splash event=new_year image=false file= display_ms=1500
+12-28 18:10:42.228  2839  2839 I FlixTownQA: splash end shown_ms=1504
+12-28 18:10:42.523  2839  2839 I FlixTownQA: screen_awake ProfilesActivity=true
+12-28 18:10:42.950  2839  2839 I FlixTown: Refresh finished: updated
+12-28 18:10:54.065  3479  3479 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:10:54.081  3479  3479 I AndroidRuntime: Using default boot image
+12-28 18:10:54.081  3479  3479 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:10:54.239  3479  3479 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:10:55.359  3479  3479 D AndroidRuntime: Shutting down VM
+12-28 18:11:25.651  3585  3585 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:11:25.653  3585  3585 I AndroidRuntime: Using default boot image
+12-28 18:11:25.653  3585  3585 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:11:25.713  3585  3585 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:11:26.728  3585  3585 D AndroidRuntime: Shutting down VM
+12-28 18:11:32.864  3683  3683 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:11:32.866  3683  3683 I AndroidRuntime: Using default boot image
+12-28 18:11:32.866  3683  3683 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:11:32.930  3683  3683 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:11:33.951  3683  3683 D AndroidRuntime: Shutting down VM
+12-28 18:11:41.749  3733  3733 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:11:41.751  3733  3733 I AndroidRuntime: Using default boot image
+12-28 18:11:41.751  3733  3733 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:11:41.817  3733  3733 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:11:42.833  3733  3733 D AndroidRuntime: Shutting down VM
+12-28 18:11:47.258  3764  3764 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:11:47.260  3764  3764 I AndroidRuntime: Using default boot image
+12-28 18:11:47.260  3764  3764 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:11:47.327  3764  3764 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:11:48.349  3764  3764 D AndroidRuntime: Shutting down VM
+12-28 18:11:51.590  2839  2839 I FlixTownQA: screen_awake ProfilesActivity=false
+12-28 18:11:51.853  2839  2839 I FlixTownQA: home_resumed
+12-28 18:11:51.853  2839  2839 I FlixTownQA: screen_awake HomeActivity=true
+12-28 18:11:52.035  2839  2839 W FlixTown: Update check failed: Couldn't reach the Flix Town panel. Check the TV's internet connection and try again.
+12-28 18:11:52.130  2839  2839 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-28 18:11:52.434  2839  2839 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-28 18:11:53.064  2839  2839 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
+12-28 18:11:53.234  2839  2839 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-28 18:11:53.727  2839  2839 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-28 18:11:55.652  3833  3833 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:11:55.654  3833  3833 I AndroidRuntime: Using default boot image
+12-28 18:11:55.654  3833  3833 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:11:55.716  3833  3833 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:11:56.801  3833  3833 D AndroidRuntime: Shutting down VM
+12-28 18:12:05.655  2839  2839 I FlixTownQA: home_art key=series:5002 branded (unsuitable 480x270)
+12-28 18:12:09.547  3900  3900 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:12:09.549  3900  3900 I AndroidRuntime: Using default boot image
+12-28 18:12:09.549  3900  3900 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:12:09.611  3900  3900 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:12:10.691  3900  3900 D AndroidRuntime: Shutting down VM
+12-28 18:12:11.541  2839  2839 I FlixTownQA: nav_open
+12-28 18:12:15.189  2839  2839 I FlixTownQA: screen_awake HomeActivity=false
+12-28 18:12:17.436  3954  3954 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:12:17.438  3954  3954 I AndroidRuntime: Using default boot image
+12-28 18:12:17.438  3954  3954 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:12:17.503  3954  3954 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:12:18.549  3954  3954 D AndroidRuntime: Shutting down VM
+12-28 18:12:59.798  4118  4118 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:12:59.800  4118  4118 I AndroidRuntime: Using default boot image
+12-28 18:12:59.800  4118  4118 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:12:59.862  4118  4118 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:13:00.891  4118  4118 D AndroidRuntime: Shutting down VM
+12-28 18:13:03.062  4146  4146 I FlixTown: Refresh started
+12-28 18:13:03.137  4146  4146 I FlixTownQA: splash event=new_year image=false file= display_ms=1500
+12-28 18:13:04.610  4146  4146 I FlixTownQA: splash end shown_ms=1501
+12-28 18:13:04.684  4146  4146 I FlixTownQA: screen_awake ProfilesActivity=true
+12-28 18:13:05.123  4146  4146 I FlixTown: Refresh finished: updated
+12-28 18:13:15.886  4238  4238 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 18:13:15.888  4238  4238 I AndroidRuntime: Using default boot image
+12-28 18:13:15.888  4238  4238 I AndroidRuntime: Leaving lock profiling enabled
+12-28 18:13:15.948  4238  4238 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 18:13:16.970  4238  4238 D AndroidRuntime: Shutting down VM
