@@ -1,200 +1,200 @@
-12-10 22:45:38.876  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[] subs=[] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:39.831  4494  4494 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=- | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-10 22:45:39.900  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:40.503  4494  4494 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=- | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-10 22:45:40.896  4494  4494 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-10 22:45:41.505  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:42.078  4494  4494 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
-12-10 22:45:42.105  4494  4494 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=play elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:45.072  4494  4494 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
-12-10 22:45:45.134  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:48.982  4494  4494 I FlixTownQA: screen_awake PlayerActivity=false
-12-10 22:45:52.183  4494  4494 I FlixTown: Back from background in the player: refresh waits
-12-10 22:45:52.224  4494  4494 I FlixTownQA: screen_awake PlayerActivity=true
-12-10 22:45:53.002  4494  4494 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-10 22:45:53.389  4494  4494 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-10 22:45:53.443  4494  4494 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
-12-10 22:45:54.019  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:54.565  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=1 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:55.082  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=2 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:56.106  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=3 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:57.631  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=4 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:58.642  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=5 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:45:59.655  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=6 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:00.665  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=7 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:01.682  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=8 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:02.696  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=9 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:03.728  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=10 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:04.742  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=11 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:05.789  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:06.143  5375  5375 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:46:06.146  5375  5375 I AndroidRuntime: Using default boot image
-12-10 22:46:06.146  5375  5375 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:46:06.268  5375  5375 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:46:06.813  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=13 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:07.312  5375  5375 D AndroidRuntime: Shutting down VM
-12-10 22:46:07.826  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=14 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:08.262  5444  5444 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:46:08.265  5444  5444 I AndroidRuntime: Using default boot image
-12-10 22:46:08.265  5444  5444 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:46:08.375  5444  5444 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:46:08.838  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=15 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:09.516  5444  5444 D AndroidRuntime: Shutting down VM
-12-10 22:46:09.861  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=16 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:10.471  4494  4494 I FlixTownQA: screen_awake PlayerActivity=false
-12-10 22:46:10.637  4494  4494 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-10 22:46:10.644  4494  4494 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-10 22:46:10.751  4494  4494 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-10 22:46:10.775  4494  4494 I FlixTown: Back from background
-12-10 22:46:10.775  4494  4494 I FlixTown: Refresh started
-12-10 22:46:11.014  4494  4494 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-10 22:46:11.085  4494  4494 I FlixTownQA: screen_awake HomeActivity=false
-12-10 22:46:11.192  4494  4494 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=17 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
-12-10 22:46:11.223  4494  4805 W FlixTown: Startup refresh failed; cached titles remain: IOException: Demo: network unreachable
-12-10 22:46:11.277  4494  4494 I FlixTownQA: screen_awake ProfilesActivity=true
-12-10 22:46:11.556  4494  4494 I FlixTown: Refresh finished: failed
-12-10 22:46:12.887  4494  4494 I FlixTownQA: screen_awake ProfilesActivity=false
-12-10 22:46:23.758  5619  5619 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:46:23.760  5619  5619 I AndroidRuntime: Using default boot image
-12-10 22:46:23.760  5619  5619 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:46:23.823  5619  5619 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:46:24.897  5619  5619 D AndroidRuntime: Shutting down VM
-12-10 22:46:31.362  4494  4494 I FlixTown: Refresh started
-12-10 22:46:31.438  4494  4494 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-10 22:46:31.447  4494  4494 I FlixTown: Back from background
-12-10 22:46:32.936  4494  4494 I FlixTownQA: splash end shown_ms=1500
-12-10 22:46:32.992  4494  4494 I FlixTownQA: screen_awake ProfilesActivity=true
-12-10 22:46:33.217  4494  4494 I FlixTown: Refresh finished: updated
-12-10 22:46:42.258  5689  5689 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:46:42.261  5689  5689 I AndroidRuntime: Using default boot image
-12-10 22:46:42.261  5689  5689 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:46:42.328  5689  5689 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:46:43.359  5689  5689 D AndroidRuntime: Shutting down VM
-12-10 22:46:44.232  5707  5707 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:46:44.234  5707  5707 I AndroidRuntime: Using default boot image
-12-10 22:46:44.234  5707  5707 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:46:44.299  5707  5707 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:46:45.316  5707  5707 D AndroidRuntime: Shutting down VM
-12-10 22:46:46.210  5725  5725 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:46:46.212  5725  5725 I AndroidRuntime: Using default boot image
-12-10 22:46:46.212  5725  5725 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:46:46.276  5725  5725 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:46:47.295  5725  5725 D AndroidRuntime: Shutting down VM
-12-10 22:46:48.181  4494  4494 I FlixTownQA: screen_awake ProfilesActivity=false
-12-10 22:46:50.076  5749  5749 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:46:50.079  5749  5749 I AndroidRuntime: Using default boot image
-12-10 22:46:50.079  5749  5749 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:46:50.215  5749  5749 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:46:51.900  5749  5749 D AndroidRuntime: Shutting down VM
-12-10 22:46:54.624  5773  5773 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:46:54.626  5773  5773 I AndroidRuntime: Using default boot image
-12-10 22:46:54.626  5773  5773 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:46:54.687  5773  5773 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:46:55.728  5773  5773 D AndroidRuntime: Shutting down VM
-12-10 22:46:58.331  5796  5796 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:46:58.334  5796  5796 I AndroidRuntime: Using default boot image
-12-10 22:46:58.334  5796  5796 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:46:58.400  5796  5796 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:46:59.449  5796  5796 D AndroidRuntime: Shutting down VM
-12-10 22:47:04.947  4494  4494 I FlixTown: Refresh skipped: the last one finished under a minute ago
-12-10 22:47:05.053  4494  4494 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-10 22:47:05.061  4494  4494 I FlixTown: Back from background
-12-10 22:47:05.061  4494  4494 I FlixTown: Refresh skipped: the last one finished under a minute ago
-12-10 22:47:06.546  4494  4494 I FlixTownQA: splash end shown_ms=1501
-12-10 22:47:06.613  4494  4494 I FlixTownQA: screen_awake ProfilesActivity=true
-12-10 22:47:22.252  5860  5860 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:47:22.254  5860  5860 I AndroidRuntime: Using default boot image
-12-10 22:47:22.254  5860  5860 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:47:22.326  5860  5860 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:47:23.352  5860  5860 D AndroidRuntime: Shutting down VM
-12-10 22:47:24.234  5881  5881 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:47:24.236  5881  5881 I AndroidRuntime: Using default boot image
-12-10 22:47:24.236  5881  5881 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:47:24.301  5881  5881 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:47:25.319  5881  5881 D AndroidRuntime: Shutting down VM
-12-10 22:47:26.929  4494  4494 I FlixTownQA: screen_awake ProfilesActivity=false
-12-10 22:47:27.079  4494  4494 I FlixTownQA: home_resumed
-12-10 22:47:27.079  4494  4494 I FlixTownQA: screen_awake HomeActivity=true
-12-10 22:47:27.108  4494  4494 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-10 22:47:27.620  4494  4494 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-10 22:47:28.122  4494  4494 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
-12-10 22:47:28.715  4494  4494 I FlixTownQA: focus_recovery window=com.myflixtown.tv.native.qa/com.flixtown.tv.HomeActivity try=1
-12-10 22:47:30.848  4494  4494 I FlixTownQA: focus_recovery window=com.myflixtown.tv.native.qa/com.flixtown.tv.HomeActivity try=1
-12-10 22:47:37.163  5970  5970 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:47:37.165  5970  5970 I AndroidRuntime: Using default boot image
-12-10 22:47:37.165  5970  5970 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:47:37.226  5970  5970 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:47:38.124  4494  4494 I FlixTownQA: home_art key=series:5002 branded (unsuitable 480x270)
-12-10 22:47:39.672  5970  5970 D AndroidRuntime: Shutting down VM
-12-10 22:47:40.556  5995  5995 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:47:40.558  5995  5995 I AndroidRuntime: Using default boot image
-12-10 22:47:40.558  5995  5995 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:47:40.624  5995  5995 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:47:41.678  5995  5995 D AndroidRuntime: Shutting down VM
-12-10 22:47:43.440  6024  6024 I FlixTown: Refresh started
-12-10 22:47:43.502  6024  6024 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-10 22:47:44.982  6024  6024 I FlixTownQA: splash end shown_ms=1501
-12-10 22:47:45.042  6024  6024 I FlixTownQA: screen_awake ProfilesActivity=true
-12-10 22:47:45.297  6024  6024 I FlixTown: Refresh finished: updated
-12-10 22:48:00.759  6077  6077 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:48:00.762  6077  6077 I AndroidRuntime: Using default boot image
-12-10 22:48:00.762  6077  6077 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:48:00.829  6077  6077 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:48:01.861  6077  6077 D AndroidRuntime: Shutting down VM
-12-10 22:48:01.865  6077  6093 I AndroidRuntime: NOTE: attach of thread 'Binder:6077_3' failed
-12-10 22:48:02.732  6024  6024 I FlixTownQA: screen_awake ProfilesActivity=false
-12-10 22:48:04.546  6112  6112 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:48:04.548  6112  6112 I AndroidRuntime: Using default boot image
-12-10 22:48:04.548  6112  6112 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:48:04.617  6112  6112 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:48:05.639  6112  6112 D AndroidRuntime: Shutting down VM
-12-10 22:48:17.662  6164  6164 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:48:17.664  6164  6164 I AndroidRuntime: Using default boot image
-12-10 22:48:17.664  6164  6164 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:48:17.731  6164  6164 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:48:18.785  6164  6164 D AndroidRuntime: Shutting down VM
-12-10 22:48:35.958  6024  6024 I FlixTown: Refresh skipped: the last one finished under a minute ago
-12-10 22:48:36.087  6024  6024 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-10 22:48:36.114  6024  6024 I FlixTown: Back from background
-12-10 22:48:36.114  6024  6024 I FlixTown: Refresh skipped: the last one finished under a minute ago
-12-10 22:48:37.560  6024  6024 I FlixTownQA: splash end shown_ms=1501
-12-10 22:48:37.621  6024  6024 I FlixTownQA: screen_awake ProfilesActivity=true
-12-10 22:48:53.126  6232  6232 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:48:53.128  6232  6232 I AndroidRuntime: Using default boot image
-12-10 22:48:53.128  6232  6232 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:48:53.197  6232  6232 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:48:54.217  6232  6232 D AndroidRuntime: Shutting down VM
-12-10 22:48:55.107  6250  6250 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:48:55.109  6250  6250 I AndroidRuntime: Using default boot image
-12-10 22:48:55.109  6250  6250 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:48:55.178  6250  6250 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:48:56.206  6250  6250 D AndroidRuntime: Shutting down VM
-12-10 22:48:57.085  6268  6268 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:48:57.087  6268  6268 I AndroidRuntime: Using default boot image
-12-10 22:48:57.087  6268  6268 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:48:57.150  6268  6268 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:48:58.173  6268  6268 D AndroidRuntime: Shutting down VM
-12-10 22:49:15.452  6384  6384 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:49:15.454  6384  6384 I AndroidRuntime: Using default boot image
-12-10 22:49:15.454  6384  6384 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:49:15.521  6384  6384 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:49:16.537  6384  6384 D AndroidRuntime: Shutting down VM
-12-10 22:49:17.447  6024  6024 I FlixTownQA: screen_awake ProfilesActivity=false
-12-10 22:49:17.578  6024  6024 I FlixTownQA: home_resumed
-12-10 22:49:17.578  6024  6024 I FlixTownQA: screen_awake HomeActivity=true
-12-10 22:49:17.841  6024  6024 I FlixTownQA: home_art key=movie:1000 branded (unsuitable 480x270)
-12-10 22:49:18.685  6436  6436 I FlixTown: Refresh started
-12-10 22:49:18.742  6436  6436 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
-12-10 22:49:20.213  6436  6436 I FlixTownQA: splash end shown_ms=1501
-12-10 22:49:20.285  6436  6436 I FlixTownQA: screen_awake ProfilesActivity=true
-12-10 22:49:20.558  6436  6436 I FlixTown: Refresh finished: updated
-12-10 22:49:36.032  6486  6486 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:49:36.034  6486  6486 I AndroidRuntime: Using default boot image
-12-10 22:49:36.034  6486  6486 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:49:36.098  6486  6486 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:49:37.118  6486  6486 D AndroidRuntime: Shutting down VM
-12-10 22:49:37.999  6504  6504 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-10 22:49:38.001  6504  6504 I AndroidRuntime: Using default boot image
-12-10 22:49:38.001  6504  6504 I AndroidRuntime: Leaving lock profiling enabled
-12-10 22:49:38.069  6504  6504 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
-12-10 22:49:39.090  6504  6504 D AndroidRuntime: Shutting down VM
+12-25 22:47:58.050  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=0 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:47:59.055  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=1 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:47:59.175  3762  3762 I FlixTownQA: subtitle_lift controls=true screen=298 frame=298 bar_top=804
+12-25 22:47:59.563  3762  3762 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=false reporting=false focus=play elapsed=1 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:02.150  3762  3762 I FlixTownQA: subtitle_lift controls=false screen=0 frame=0 bar_top=804
+12-25 22:48:02.577  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=false reporting=false focus=other elapsed=1 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:06.045  3762  3762 I FlixTownQA: screen_awake PlayerActivity=false
+12-25 22:48:09.196  3762  3762 I FlixTown: Back from background in the player: refresh waits
+12-25 22:48:09.209  3762  3762 I FlixTownQA: screen_awake PlayerActivity=true
+12-25 22:48:09.577  3762  3762 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
+12-25 22:48:10.140  3762  3762 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
+12-25 22:48:10.260  3762  3762 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder
+12-25 22:48:11.394  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=1 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:11.906  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=2 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:12.922  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=3 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:13.929  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=4 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:15.436  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=5 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:16.443  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=6 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:17.448  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=7 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:18.454  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=8 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:19.460  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=9 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:20.466  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=10 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:21.473  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=11 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:22.477  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=12 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:22.836  4678  4678 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:48:22.839  4678  4678 I AndroidRuntime: Using default boot image
+12-25 22:48:22.839  4678  4678 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:48:22.965  4678  4678 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:48:23.517  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=13 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:24.040  4678  4678 D AndroidRuntime: Shutting down VM
+12-25 22:48:24.523  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=14 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:25.000  4751  4751 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:48:25.002  4751  4751 I AndroidRuntime: Using default boot image
+12-25 22:48:25.002  4751  4751 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:48:25.088  4751  4751 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:48:25.529  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=15 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:26.150  4751  4751 D AndroidRuntime: Shutting down VM
+12-25 22:48:26.540  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=16 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:27.166  3762  3762 I FlixTownQA: screen_awake PlayerActivity=false
+12-25 22:48:27.231  3762  3762 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-25 22:48:27.246  3762  3762 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-25 22:48:27.255  3762  3762 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-25 22:48:27.261  3762  3762 I FlixTown: Back from background
+12-25 22:48:27.262  3762  3762 I FlixTown: Refresh started
+12-25 22:48:27.327  3762  3762 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-25 22:48:27.391  3762  3762 I FlixTownQA: screen_awake HomeActivity=false
+12-25 22:48:27.539  3762  3762 I FlixTownQA: screen_awake ProfilesActivity=true
+12-25 22:48:27.688  3762  4073 W FlixTown: Startup refresh failed; cached titles remain: IOException: Demo: network unreachable
+12-25 22:48:27.810  3762  3762 I FlixTownQA: player controls=false pending=-1 status=[] dialog=false playing=true reporting=false focus=other elapsed=17 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · EN] subs=[Subtitles · Off] controls_fit=true episode_controls=false episode= previous=false next=false card=[] cardmsg=[] subtitle=
+12-25 22:48:27.853  3762  3762 I FlixTown: Refresh finished: failed
+12-25 22:48:27.854  3762  3762 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder | errors=underrun
+12-25 22:48:27.855  3762  3762 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder | errors=underrun
+12-25 22:48:27.909  3762  3762 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder | errors=underrun
+12-25 22:48:27.986  3762  3762 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder | errors=underrun
+12-25 22:48:28.054  3762  3762 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder | errors=underrun
+12-25 22:48:28.054  3762  3762 I FlixTownQA: audio tracks=aac 2ch en ok *selected, aac 2ch de ok, aac 2ch it ok, aac 2ch fr ok, aac 2ch es ok, aac 6ch en ok | decoder=OMX.google.aac.decoder | output=pcm16 2ch 48k decoded | device=pass=none max10ch out=speaker+telephony dec[aac]=OMX.google.aac.decoder | errors=underrun
+12-25 22:48:29.446  3762  3762 I FlixTownQA: screen_awake ProfilesActivity=false
+12-25 22:48:40.237  4910  4910 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:48:40.239  4910  4910 I AndroidRuntime: Using default boot image
+12-25 22:48:40.239  4910  4910 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:48:40.298  4910  4910 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:48:41.365  4910  4910 D AndroidRuntime: Shutting down VM
+12-25 22:48:47.761  3762  3762 I FlixTown: Refresh started
+12-25 22:48:47.800  3762  3762 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-25 22:48:47.853  3762  3762 I FlixTown: Back from background
+12-25 22:48:49.287  3762  3762 I FlixTownQA: splash end shown_ms=1501
+12-25 22:48:49.328  3762  3762 I FlixTownQA: screen_awake ProfilesActivity=true
+12-25 22:48:49.961  3762  3762 I FlixTown: Refresh finished: updated
+12-25 22:48:58.603  4981  4981 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:48:58.605  4981  4981 I AndroidRuntime: Using default boot image
+12-25 22:48:58.605  4981  4981 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:48:58.658  4981  4981 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:48:59.674  4981  4981 D AndroidRuntime: Shutting down VM
+12-25 22:49:00.537  5000  5000 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:49:00.539  5000  5000 I AndroidRuntime: Using default boot image
+12-25 22:49:00.539  5000  5000 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:49:00.592  5000  5000 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:49:01.605  5000  5000 D AndroidRuntime: Shutting down VM
+12-25 22:49:02.473  5018  5018 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:49:02.474  5018  5018 I AndroidRuntime: Using default boot image
+12-25 22:49:02.474  5018  5018 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:49:02.534  5018  5018 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:49:03.550  5018  5018 D AndroidRuntime: Shutting down VM
+12-25 22:49:04.395  3762  3762 I FlixTownQA: screen_awake ProfilesActivity=false
+12-25 22:49:06.230  5043  5043 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:49:06.234  5043  5043 I AndroidRuntime: Using default boot image
+12-25 22:49:06.234  5043  5043 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:49:06.336  5043  5043 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:49:07.643  5043  5043 D AndroidRuntime: Shutting down VM
+12-25 22:49:10.434  5067  5067 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:49:10.436  5067  5067 I AndroidRuntime: Using default boot image
+12-25 22:49:10.436  5067  5067 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:49:10.495  5067  5067 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:49:11.541  5067  5067 D AndroidRuntime: Shutting down VM
+12-25 22:49:14.130  5089  5089 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:49:14.132  5089  5089 I AndroidRuntime: Using default boot image
+12-25 22:49:14.132  5089  5089 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:49:14.189  5089  5089 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:49:15.228  5089  5089 D AndroidRuntime: Shutting down VM
+12-25 22:49:20.546  3762  3762 I FlixTown: Refresh skipped: the last one finished under a minute ago
+12-25 22:49:20.659  3762  3762 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-25 22:49:20.722  3762  3762 I FlixTown: Back from background
+12-25 22:49:20.722  3762  3762 I FlixTown: Refresh skipped: the last one finished under a minute ago
+12-25 22:49:22.157  3762  3762 I FlixTownQA: splash end shown_ms=1501
+12-25 22:49:22.188  3762  3762 I FlixTownQA: screen_awake ProfilesActivity=true
+12-25 22:49:37.819  5155  5155 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:49:37.820  5155  5155 I AndroidRuntime: Using default boot image
+12-25 22:49:37.820  5155  5155 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:49:37.880  5155  5155 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:49:38.894  5155  5155 D AndroidRuntime: Shutting down VM
+12-25 22:49:39.760  5215  5215 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:49:39.762  5215  5215 I AndroidRuntime: Using default boot image
+12-25 22:49:39.762  5215  5215 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:49:39.814  5215  5215 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:49:40.826  5215  5215 D AndroidRuntime: Shutting down VM
+12-25 22:49:42.416  3762  3762 I FlixTownQA: screen_awake ProfilesActivity=false
+12-25 22:49:42.543  3762  3762 I FlixTownQA: home_resumed
+12-25 22:49:42.543  3762  3762 I FlixTownQA: screen_awake HomeActivity=true
+12-25 22:49:42.591  3762  3762 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-25 22:49:43.331  3762  3762 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-25 22:49:43.430  3762  3762 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-25 22:49:44.121  3762  3762 I FlixTownQA: focus_recovery window=com.myflixtown.tv.native.qa/com.flixtown.tv.HomeActivity try=1
+12-25 22:49:52.470  5297  5297 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:49:52.472  5297  5297 I AndroidRuntime: Using default boot image
+12-25 22:49:52.472  5297  5297 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:49:52.528  5297  5297 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:49:53.436  3762  3762 I FlixTownQA: home_art key=series:5002 branded (unsuitable 480x270)
+12-25 22:49:55.673  5297  5297 D AndroidRuntime: Shutting down VM
+12-25 22:49:56.539  5315  5315 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:49:56.541  5315  5315 I AndroidRuntime: Using default boot image
+12-25 22:49:56.541  5315  5315 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:49:56.596  5315  5315 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:49:57.627  5315  5315 D AndroidRuntime: Shutting down VM
+12-25 22:49:59.059  5346  5346 I FlixTown: Refresh started
+12-25 22:49:59.107  5346  5346 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-25 22:50:00.586  5346  5346 I FlixTownQA: splash end shown_ms=1501
+12-25 22:50:00.635  5346  5346 I FlixTownQA: screen_awake ProfilesActivity=true
+12-25 22:50:00.856  5346  5346 I FlixTown: Refresh finished: updated
+12-25 22:50:16.180  5404  5404 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:50:16.181  5404  5404 I AndroidRuntime: Using default boot image
+12-25 22:50:16.181  5404  5404 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:50:16.234  5404  5404 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:50:17.251  5404  5404 D AndroidRuntime: Shutting down VM
+12-25 22:50:18.105  5346  5346 I FlixTownQA: screen_awake ProfilesActivity=false
+12-25 22:50:19.843  5443  5443 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:50:19.844  5443  5443 I AndroidRuntime: Using default boot image
+12-25 22:50:19.844  5443  5443 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:50:19.897  5443  5443 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:50:20.909  5443  5443 D AndroidRuntime: Shutting down VM
+12-25 22:50:32.651  5496  5496 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:50:32.653  5496  5496 I AndroidRuntime: Using default boot image
+12-25 22:50:32.653  5496  5496 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:50:32.711  5496  5496 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:50:33.753  5496  5496 D AndroidRuntime: Shutting down VM
+12-25 22:50:50.765  5346  5346 I FlixTown: Refresh skipped: the last one finished under a minute ago
+12-25 22:50:50.892  5346  5346 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-25 22:50:50.916  5346  5346 I FlixTown: Back from background
+12-25 22:50:50.916  5346  5346 I FlixTown: Refresh skipped: the last one finished under a minute ago
+12-25 22:50:52.354  5346  5346 I FlixTownQA: splash end shown_ms=1501
+12-25 22:50:52.402  5346  5346 I FlixTownQA: screen_awake ProfilesActivity=true
+12-25 22:51:07.914  5574  5574 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:51:07.916  5574  5574 I AndroidRuntime: Using default boot image
+12-25 22:51:07.916  5574  5574 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:51:07.971  5574  5574 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:51:08.986  5574  5574 D AndroidRuntime: Shutting down VM
+12-25 22:51:09.852  5592  5592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:51:09.854  5592  5592 I AndroidRuntime: Using default boot image
+12-25 22:51:09.854  5592  5592 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:51:09.915  5592  5592 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:51:10.932  5592  5592 D AndroidRuntime: Shutting down VM
+12-25 22:51:11.804  5609  5609 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:51:11.806  5609  5609 I AndroidRuntime: Using default boot image
+12-25 22:51:11.806  5609  5609 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:51:11.858  5609  5609 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:51:12.873  5609  5609 D AndroidRuntime: Shutting down VM
+12-25 22:51:30.014  5728  5728 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:51:30.015  5728  5728 I AndroidRuntime: Using default boot image
+12-25 22:51:30.015  5728  5728 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:51:30.068  5728  5728 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:51:31.084  5728  5728 D AndroidRuntime: Shutting down VM
+12-25 22:51:31.965  5346  5346 I FlixTownQA: screen_awake ProfilesActivity=false
+12-25 22:51:32.103  5346  5346 I FlixTownQA: home_resumed
+12-25 22:51:32.103  5346  5346 I FlixTownQA: screen_awake HomeActivity=true
+12-25 22:51:32.623  5346  5346 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-25 22:51:32.726  5346  5346 I FlixTownQA: home_art key=movie:1003 branded (unsuitable 480x270)
+12-25 22:51:33.280  5778  5778 I FlixTown: Refresh started
+12-25 22:51:33.357  5778  5778 I FlixTownQA: splash event=christmas image=false file= display_ms=1500
+12-25 22:51:34.822  5778  5778 I FlixTownQA: splash end shown_ms=1501
+12-25 22:51:34.875  5778  5778 I FlixTownQA: screen_awake ProfilesActivity=true
+12-25 22:51:35.106  5778  5778 I FlixTown: Refresh finished: updated
+12-25 22:51:50.564  5824  5824 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:51:50.566  5824  5824 I AndroidRuntime: Using default boot image
+12-25 22:51:50.566  5824  5824 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:51:50.624  5824  5824 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:51:51.643  5824  5824 D AndroidRuntime: Shutting down VM
+12-25 22:51:52.505  5843  5843 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-25 22:51:52.507  5843  5843 I AndroidRuntime: Using default boot image
+12-25 22:51:52.507  5843  5843 I AndroidRuntime: Leaving lock profiling enabled
+12-25 22:51:52.559  5843  5843 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-25 22:51:53.576  5843  5843 D AndroidRuntime: Shutting down VM
