@@ -40,7 +40,7 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
     private static final int[] ALL_ROWS={ACCOUNT,PROFILES,RENEW,REFRESH,IMAGES,AUTOPLAY_ROW,AUDIO,SUBTITLES,SUBTITLE_LANG,REMOTE_GUIDE,UPDATES,VERSION,SIGN_OUT};
     /** "Renew subscription" is listed only when the panel offers in-app renewal. */
     private int[] ROWS=ALL_ROWS;
-    static final int ROW_WIDTH_DP=760;
+    static final int ROW_WIDTH_DP=760,ROW_COLOR=0xFF17161B;
 
     private final Activity a;private final Host host;private final SharedPreferences prefs;
     private long imageBytes=-1;
@@ -88,8 +88,12 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
         group.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));
         group.setPadding(Ui.dp(a,4),Ui.dp(a,22),0,Ui.dp(a,10));item.addView(group);
         // Rows of one group are joined into one rounded panel, with a hairline between them.
-        View divider=new View(a);divider.setBackgroundColor(0x14FFFFFF);
-        LinearLayout.LayoutParams dv=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,Ui.dp(a,1));dv.leftMargin=Ui.dp(a,78);
+        // The hairline sits on the panel colour, so the panel stays one piece; it starts after the icons.
+        View divider=new View(a);
+        android.graphics.drawable.LayerDrawable line=new android.graphics.drawable.LayerDrawable(new android.graphics.drawable.Drawable[]{
+            new android.graphics.drawable.ColorDrawable(ROW_COLOR),new android.graphics.drawable.ColorDrawable(0x1AFFFFFF)});
+        line.setLayerInset(1,Ui.dp(a,78),0,0,0);divider.setBackground(line);
+        LinearLayout.LayoutParams dv=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,Ui.dp(a,1));
         item.addView(divider,dv);
 
         LinearLayout card=new LinearLayout(a);card.setOrientation(LinearLayout.HORIZONTAL);card.setGravity(Gravity.CENTER_VERTICAL);
@@ -174,7 +178,7 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
         float r=Ui.dp(a,16);
         GradientDrawable bg=new GradientDrawable();
         if(focused){bg.setColor(Ui.FOCUS_FILL);bg.setStroke(Ui.dp(a,2),Ui.GLOW);bg.setCornerRadius(Ui.dp(a,14));}
-        else{bg.setColor(0xFF17161B);float t=h.first?r:0,b=h.last?r:0;bg.setCornerRadii(new float[]{t,t,t,t,b,b,b,b});}
+        else{bg.setColor(ROW_COLOR);float t=h.first?r:0,b=h.last?r:0;bg.setCornerRadii(new float[]{t,t,t,t,b,b,b,b});}
         h.card.setBackground(bg);
         LinearLayout.LayoutParams cp=(LinearLayout.LayoutParams)h.card.getLayoutParams();int gap=h.last?Ui.dp(a,4):0;
         if(cp.bottomMargin!=gap){cp.bottomMargin=gap;h.card.setLayoutParams(cp);}

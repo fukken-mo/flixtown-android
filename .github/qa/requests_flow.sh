@@ -25,7 +25,9 @@ has(){ dump; grep -q -- "$1" "$OUT/ui.xml"; }
 wait_for(){ local t=0; while [ $t -lt "$2" ]; do has "$1" && return 0; sleep 1; t=$((t+1)); done; return 1; }
 resumed(){ adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | head -1; }
 in_activity(){ resumed | grep -q "$1"; }
-wait_activity(){ local t=0; while [ $t -lt "$2" ]; do in_activity "$1" && return 0; sleep 1; t=$((t+1)); done; return 1; }
+# The "Who's watching?" picker (several profiles) is answered with the first profile, as a viewer would.
+wait_activity(){ local t=0; while [ $t -lt "$2" ]; do in_activity "$1" && return 0
+  [ "$1" != ProfilesActivity ] && in_activity ProfilesActivity && { sleep 1.5; key DPAD_CENTER; sleep 2; }; sleep 1; t=$((t+1)); done; return 1; }
 focused(){ dump; python3 - "$OUT/ui.xml" <<'EOF'
 import sys, xml.etree.ElementTree as ET
 r=ET.parse(sys.argv[1]).getroot()
