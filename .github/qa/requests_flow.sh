@@ -62,7 +62,11 @@ import sys, xml.etree.ElementTree as ET
 for n in ET.parse(sys.argv[1]).getroot().iter("node"):
     if n.get("focused")=="true": print(n.get("class","")); break
 ' "$OUT/ui.xml"; }
-in_field(){ focused_class | grep -q EditText; }
+# On Flix Town's own keyboard (the alphabet strip): a letter or one of its keys has focus.
+in_field(){ focused | grep -Eq '^([a-z0-9]|123|ABC|Space|Delete|Clear)$'; }
+# Up from the results (or Down from the alphabet) to the Search tab.
+to_tabs(){ local f; for i in $(seq 1 10); do f="$(focused)"; [ "$f" = "Search" ] && return 0
+  if in_field; then key DPAD_DOWN; else key DPAD_UP; fi; done; [ "$(focused)" = "Search" ]; }
 # Grid columns, from the cards sharing the first card's top edge.
 span(){ dump; python3 -c '
 import sys, re, xml.etree.ElementTree as ET
@@ -94,8 +98,7 @@ print("over header:", over[:3], file=sys.stderr)
 sys.exit(1 if over else 0)
 ' "$OUT/ui.xml"; }
 # Focus result number N (0-based): back to the search box, then down and across.
-go_card(){ local n=$1 s; for i in $(seq 1 8); do in_field && break; key DPAD_UP; done
-  sleep 0.5; close_kb; key DPAD_DOWN; sleep 0.5; in_field && { close_kb; key DPAD_DOWN; }; sleep 0.5; s=$(span)
+go_card(){ local n=$1 s; to_tabs; sleep 0.5; key DPAD_DOWN; sleep 0.5; s=$(span)
   for i in $(seq 1 $((n / s))); do key DPAD_DOWN; done
   for i in $(seq 1 $((n % s))); do key DPAD_RIGHT; done; sleep 0.8
   # When a title is given, make sure the move landed on it (the grid may still have been scrolling).
@@ -111,18 +114,18 @@ menu_to "Requests"
 dump
 order="$(python3 - "$OUT/ui.xml" <<'EOF'
 import sys, xml.etree.ElementTree as ET
-names=["Search","Home","Movies","TV Shows","My List","Requests","Settings"]
+names=["Search","Home","Movies","TV Shows","My List","Requests","Refresh","Settings"]
 seen=[n.get('content-desc') for n in ET.parse(sys.argv[1]).getroot().iter('node') if n.get('content-desc') in names]
 print("|".join(seen))
 EOF
 )"
-check "side menu: Requests between My List and Settings ($order)" '[ "$order" = "Search|Home|Movies|TV Shows|My List|Requests|Settings" ]'
+check "side menu: Requests after My List, then Refresh and Settings ($order)" '[ "$order" = "Search|Home|Movies|TV Shows|My List|Requests|Refresh|Settings" ]'
 check "Requests focused in the menu" 'focused | grep -q "^Requests$"'
 shot 01-menu-requests
 key DPAD_CENTER
 wait_activity RequestsActivity 10 && ok "Requests opens its own screen" || bad "Requests screen not opened ($(resumed))"
 sleep 1; dump
-check "Search is the main focus: the search box is focused" 'in_field'
+check "Search is the main focus: the on-screen alphabet is focused" 'in_field'
 check "tabs Search and My Requests" 'text "Search" && text "My Requests"'
 
 # ---------------- search, results and paging ----------------
@@ -131,17 +134,15 @@ check "typing searches after a short pause (debounced, one search)" '[ "$(qa | g
 dump
 check "results: Movie, year and state on the cards" 'desc "Alpha Movie. Movie, 1990. Requestable"'
 check "states: Available, Pending approval, Approved" 'desc "Alpha Title 1. Movie, 1991. Available" && desc "Alpha Title 2. Movie, 1992. Pending approval" && desc "Alpha Title 3. Movie, 1993. Approved · processing"'
-kb_shown || { key DPAD_CENTER; sleep 1.5; }   # OK on the search box opens the keyboard
-check "the on-screen keyboard is open on the search box" 'kb_shown'
-key BACK; sleep 1
-check "Back closes the keyboard first and stays on Requests" 'in_activity RequestsActivity && in_field && ! kb_shown'
-key ENTER; sleep 1.5
-check "the keyboard's Search action moves focus to the first result" 'focused | grep -q "Alpha Movie"'
-key DPAD_UP; sleep 0.5; close_kb
-check "Up from the first result returns to the search box" 'in_field'
+check "no system keyboard: Flix Town's own alphabet is used" '! kb_shown && in_field'
+key DPAD_DOWN; sleep 0.8
+check "Down from the alphabet: the Search tab" '[ "$(focused)" = "Search" ]'
 key DPAD_DOWN; sleep 1
-check "Down from the search box: first result" 'focused | grep -q "Alpha Movie"'
-check "four posters across, like the rest of the app" '[ "$(span)" = 4 ]'
+check "Down from the tabs: first result" 'focused | grep -q "Alpha Movie"'
+key DPAD_UP; sleep 0.8
+check "Up from the first result returns to the tabs" '[ "$(focused)" = "Search" ]'
+key DPAD_DOWN; sleep 1
+check "six posters across, like Search" '[ "$(span)" = 6 ]'
 check "first card and its text fully visible" 'card_visible'
 shot 02-search-results
 key DPAD_DOWN; sleep 1; dump
@@ -154,8 +155,8 @@ for i in 1 2 3 4; do key DPAD_DOWN; sleep 0.8; check "scrolling down (row $((i+1
   check "scrolling down (row $((i+1))): nothing drawn over the header" 'header_clear'; done
 shot 02b-search-scrolled; sleep 1.5
 check "scrolling near the end loads page 2 (30 results)" 'qa | grep -q "search q=alpha page=2 results=30"'
-for i in $(seq 1 8); do in_field && break; key DPAD_UP; done; close_kb
-check "Up from the first row returns to the search box" 'in_field'
+to_tabs
+check "Up from the first row returns to the tabs" '[ "$(focused)" = "Search" ]'
 
 # ---------------- movie details and request ----------------
 go_card 0 "Alpha Movie"; key DPAD_CENTER; sleep 1.5
@@ -221,8 +222,8 @@ check "Back from the picker returns to the series details" 'dump; [ "$(focused)"
 key BACK; sleep 1
 
 # ---------------- My Requests ----------------
-for i in $(seq 1 10); do close_kb; [ "$(focused)" = "Search" ] && break; key DPAD_UP; done
-check "Up from the search box reaches the tabs" '[ "$(focused)" = "Search" ]'
+to_tabs
+check "the tabs are reachable from the results" '[ "$(focused)" = "Search" ]'
 key DPAD_RIGHT; check "Right: My Requests" '[ "$(focused)" = "My Requests" ]'
 key DPAD_CENTER; sleep 3; dump
 check "My Requests: my movie (Pending approval) and my season (S3)" 'grep -q "Alpha Movie" "$OUT/ui.xml" && grep -q "Alpha Show" "$OUT/ui.xml" && grep -q "S3" "$OUT/ui.xml"'
@@ -235,8 +236,7 @@ shot 08-my-requests
 # this TV's catalog already has, Alpha Earlier Request.
 check "older pending request for a movie already here: the card says In Flix Town, not Pending" 'grep -q "content-desc=\"[^\"]*Movie, [0-9]*\. In Flix Town\"" "$OUT/ui.xml"'
 reenter_mine(){ for i in $(seq 1 6); do [ "$(focused)" = "My Requests" ] && break; key DPAD_UP; done
-  key DPAD_LEFT DPAD_CENTER; sleep 2; close_kb; key DPAD_UP; sleep 0.5
-  for i in $(seq 1 4); do [ "$(focused)" = "Search" ] && break; key DPAD_UP; done
+  key DPAD_LEFT DPAD_CENTER; sleep 2; to_tabs
   key DPAD_RIGHT DPAD_CENTER; sleep 3; dump; }
 # Focus the My Requests card whose description matches $1: into the grid from the tabs, then along the row.
 card_to(){ for i in $(seq 1 6); do [ "$(focused)" = "My Requests" ] && break; key DPAD_UP; done; key DPAD_DOWN; sleep 0.8

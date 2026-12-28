@@ -79,7 +79,7 @@ check "series without episode times, first check: no badge ($S3)" '! card "$S3" 
 check "first import: not every poster is NEW" '[ "$(grep -o "text=\"NEW [A-Z]*\"" "$OUT/ui.xml" | wc -l)" -le 2 ]'
 check "recently premiered series leads Latest TV Shows" 'python3 - "$OUT/ui.xml" "$S1" "$S1" <<EOF
 import sys, xml.etree.ElementTree as ET
-menu={"Search","Home","Movies","TV Shows","My List","Requests","Settings"}
+menu={"Search","Home","Movies","TV Shows","My List","Requests","Refresh","Settings"}
 r=ET.parse(sys.argv[1]).getroot(); order=[n.get("content-desc") for n in r.iter("node") if n.get("content-desc") and n.get("content-desc") not in menu]
 sys.exit(0 if sys.argv[2] in order[:4] and sys.argv[3] in order[:4] else 1)
 EOF'

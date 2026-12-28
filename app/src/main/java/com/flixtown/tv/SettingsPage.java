@@ -8,6 +8,7 @@ import android.text.format.DateUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
@@ -54,28 +55,59 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
     @Override public long getItemId(int position){return ROWS[position];}
 
     static final class Holder extends RecyclerView.ViewHolder{
-        final TextView group,title,detail,value;final LinearLayout card,stats;int row;
-        Holder(View v,TextView group,LinearLayout card,TextView title,TextView detail,TextView value,LinearLayout stats){
-            super(v);this.group=group;this.card=card;this.title=title;this.detail=detail;this.value=value;this.stats=stats;}
+        final TextView group,title,detail,value,avatar;final LinearLayout card,stats;final FrameLayout iconBox;final NavIcon icon;
+        final Toggle toggle;final View divider;int row;boolean first,last;
+        Holder(View v,TextView group,LinearLayout card,FrameLayout iconBox,NavIcon icon,TextView avatar,TextView title,TextView detail,TextView value,
+               Toggle toggle,LinearLayout stats,View divider){
+            super(v);this.group=group;this.card=card;this.iconBox=iconBox;this.icon=icon;this.avatar=avatar;this.title=title;this.detail=detail;
+            this.value=value;this.toggle=toggle;this.stats=stats;this.divider=divider;}
+    }
+
+    /** An on/off switch: a rounded track with a knob, red when on. */
+    static final class Toggle extends View {
+        private final android.graphics.Paint paint=new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private boolean on,focused;
+        Toggle(android.content.Context c){super(c);}
+        void set(boolean on,boolean focused){this.on=on;this.focused=focused;invalidate();}
+        @Override protected void onDraw(android.graphics.Canvas c){
+            float w=getWidth(),h=getHeight(),r=h/2f;
+            paint.setStyle(android.graphics.Paint.Style.FILL);
+            paint.setColor(on?(focused?0xFFFFFFFF:Ui.GLOW):(focused?0x59FFFFFF:0x33FFFFFF));
+            c.drawRoundRect(0,0,w,h,r,r,paint);
+            float inset=h*0.14f,knob=r-inset,cx=on?w-r:r;
+            paint.setColor(on&&focused?Ui.PRIMARY_FOCUS:0xFFFFFFFF);
+            c.drawCircle(cx,r,knob,paint);
+        }
     }
 
     @Override public Holder onCreateViewHolder(ViewGroup parent,int type){
         LinearLayout item=new LinearLayout(a);item.setOrientation(LinearLayout.VERTICAL);item.setClipChildren(false);item.setClipToPadding(false);
         item.setLayoutParams(new RecyclerView.LayoutParams(Ui.dp(a,ROW_WIDTH_DP+16),ViewGroup.LayoutParams.WRAP_CONTENT));
         item.setPadding(Ui.dp(a,8),0,Ui.dp(a,8),0);
-        TextView group=Ui.text(a,"",12);group.setTextColor(Ui.TEXT_3);group.setLetterSpacing(0.16f);group.setAllCaps(true);
-        group.setPadding(Ui.dp(a,6),Ui.dp(a,18),0,Ui.dp(a,8));item.addView(group);
+        TextView group=Ui.text(a,"",13);group.setTextColor(Ui.TEXT_3);group.setLetterSpacing(0.18f);group.setAllCaps(true);
+        group.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));
+        group.setPadding(Ui.dp(a,4),Ui.dp(a,22),0,Ui.dp(a,10));item.addView(group);
+        // Rows of one group are joined into one rounded panel, with a hairline between them.
+        View divider=new View(a);divider.setBackgroundColor(0x14FFFFFF);
+        LinearLayout.LayoutParams dv=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,Ui.dp(a,1));dv.leftMargin=Ui.dp(a,78);
+        item.addView(divider,dv);
 
         LinearLayout card=new LinearLayout(a);card.setOrientation(LinearLayout.HORIZONTAL);card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setMinimumHeight(Ui.dp(a,62));Ui.pad(card,a,22,10,22,10);
+        card.setMinimumHeight(Ui.dp(a,64));Ui.pad(card,a,18,10,22,10);
         card.setFocusable(true);card.setFocusableInTouchMode(true);card.setClickable(true);
         item.addView(card,new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout.LayoutParams ip=(LinearLayout.LayoutParams)card.getLayoutParams();ip.bottomMargin=Ui.dp(a,6);
+
+        FrameLayout iconBox=new FrameLayout(a);
+        LinearLayout.LayoutParams ib=new LinearLayout.LayoutParams(Ui.dp(a,42),Ui.dp(a,42));ib.rightMargin=Ui.dp(a,18);card.addView(iconBox,ib);
+        NavIcon icon=new NavIcon(a,0);
+        FrameLayout.LayoutParams ip=new FrameLayout.LayoutParams(Ui.dp(a,24),Ui.dp(a,24),Gravity.CENTER);iconBox.addView(icon,ip);
+        TextView avatar=Ui.heading(a,"",26);avatar.setGravity(Gravity.CENTER);avatar.setTextColor(0xFFFFFFFF);avatar.setVisibility(View.GONE);
+        iconBox.addView(avatar,new FrameLayout.LayoutParams(-1,-1));
 
         LinearLayout words=Ui.column(a);
         card.addView(words,new LinearLayout.LayoutParams(0,ViewGroup.LayoutParams.WRAP_CONTENT,1f));
         TextView title=Ui.heading(a,"",18);title.setSingleLine(true);title.setEllipsize(TextUtils.TruncateAt.END);words.addView(title);
-        TextView detail=Ui.text(a,"",14);detail.setTextColor(Ui.TEXT_2);detail.setMaxLines(2);detail.setEllipsize(TextUtils.TruncateAt.END);
+        TextView detail=Ui.text(a,"",14);detail.setTextColor(Ui.TEXT_3);detail.setMaxLines(2);detail.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams dp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT);dp.topMargin=Ui.dp(a,2);
         words.addView(detail,dp);
         // Account only: Status, Expiration and Devices as large tiles under the title.
@@ -85,12 +117,13 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
         TextView value=Ui.text(a,"",15);value.setSingleLine(true);value.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams vp=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,ViewGroup.LayoutParams.WRAP_CONTENT);vp.leftMargin=Ui.dp(a,20);
         card.addView(value,vp);
+        Toggle toggle=new Toggle(a);toggle.setVisibility(View.GONE);
+        LinearLayout.LayoutParams tg=new LinearLayout.LayoutParams(Ui.dp(a,48),Ui.dp(a,26));tg.leftMargin=Ui.dp(a,20);card.addView(toggle,tg);
 
-        Holder h=new Holder(item,group,card,title,detail,value,stats);
-        GradientDrawable normal=Ui.pill(a,false,false,14),focused=Ui.pill(a,true,false,14);card.setBackground(normal);
-        card.setOnFocusChangeListener((v,f)->{card.setBackground(f?focused:normal);
-            card.animate().scaleX(f?1.015f:1f).scaleY(f?1.015f:1f).setDuration(130).start();
-            styleValue(h,f);});
+        Holder h=new Holder(item,group,card,iconBox,icon,avatar,title,detail,value,toggle,stats,divider);
+        card.setOnFocusChangeListener((v,f)->{styleRow(h,f);
+            item.setTranslationZ(f?Ui.dp(a,2):0);
+            card.animate().scaleX(f?1.012f:1f).scaleY(f?1.012f:1f).setDuration(130).start();});
         card.setOnClickListener(v->onSelect(h));
         return h;
     }
@@ -98,26 +131,63 @@ final class SettingsPage extends RecyclerView.Adapter<SettingsPage.Holder> {
     @Override public void onBindViewHolder(Holder h,int position){
         h.row=ROWS[position];
         String group=groupFor(h.row);
+        h.first=position==0||group!=null;h.last=position==ROWS.length-1||groupFor(ROWS[position+1])!=null;
         h.group.setVisibility(group==null?View.GONE:View.VISIBLE);if(group!=null)h.group.setText(group);
+        h.divider.setVisibility(h.first?View.GONE:View.VISIBLE);
         h.title.setText(title(h.row));
         String detail=detail(h.row);h.detail.setVisibility(detail.isEmpty()?View.GONE:View.VISIBLE);h.detail.setText(detail);
-        h.value.setText(value(h.row));
+        boolean toggle=isToggle(h.row);
+        h.value.setText(toggle?"":value(h.row));h.value.setVisibility(toggle?View.GONE:View.VISIBLE);h.toggle.setVisibility(toggle?View.VISIBLE:View.GONE);
+        boolean account=h.row==ACCOUNT;
+        h.icon.setVisibility(account?View.GONE:View.VISIBLE);h.avatar.setVisibility(account?View.VISIBLE:View.GONE);
+        h.icon.setType(icon(h.row));
+        LinearLayout.LayoutParams ib=(LinearLayout.LayoutParams)h.iconBox.getLayoutParams();
+        ib.width=ib.height=Ui.dp(a,account?60:42);ib.gravity=account?Gravity.TOP:Gravity.CENTER_VERTICAL;h.iconBox.setLayoutParams(ib);
+        if(account)h.avatar.setText(initial());
         bindStats(h);
         h.card.setContentDescription(h.row==ACCOUNT?accountSummary():title(h.row)+". "+value(h.row));
-        styleValue(h,h.card.isFocused());
+        styleRow(h,h.card.isFocused());
     }
 
-    /** On/Off values are small pills; other values are plain text with a chevron for pickers. */
-    private void styleValue(Holder h,boolean focused){
-        boolean toggle=h.row==AUTOPLAY_ROW||h.row==SUBTITLES;
-        if(toggle){boolean on=prefs.getBoolean(h.row==AUTOPLAY_ROW?AUTOPLAY:SUBTITLES_ON,h.row==AUTOPLAY_ROW);
-            GradientDrawable pill=Ui.rounded(on?(focused?0x40FFFFFF:0x33CE4B4A):0x1AFFFFFF,8,a);
-            pill.setStroke(Ui.dp(a,1),on?(focused?0x80FFFFFF:0x80CE4B4A):0x33FFFFFF);
-            h.value.setBackground(pill);Ui.pad(h.value,a,14,4,14,4);h.value.setMinWidth(Ui.dp(a,64));
-            h.value.setTextColor(on||focused?Ui.TEXT:Ui.TEXT_2);
-        }else{h.value.setBackground(null);h.value.setPadding(0,0,0,0);h.value.setMinWidth(0);
-            h.value.setTextColor(focused?Ui.TEXT:Ui.TEXT_2);}
+    private boolean isToggle(int row){return row==AUTOPLAY_ROW||row==SUBTITLES;}
+    private boolean toggleOn(int row){return row==AUTOPLAY_ROW?prefs.getBoolean(AUTOPLAY,true):prefs.getBoolean(SUBTITLES_ON,false);}
+    private static int icon(int row){
+        switch(row){
+            case PROFILES:return NavIcon.PEOPLE;case RENEW:return NavIcon.CARD;case REFRESH:return NavIcon.REFRESH;case IMAGES:return NavIcon.PICTURE;
+            case AUTOPLAY_ROW:return NavIcon.AUTOPLAY;case AUDIO:return NavIcon.SPEAKER;case SUBTITLES:return NavIcon.CAPTIONS;case SUBTITLE_LANG:return NavIcon.GLOBE;
+            case REMOTE_GUIDE:return NavIcon.REMOTE;case UPDATES:return NavIcon.DOWNLOAD;case VERSION:return NavIcon.INFO;case SIGN_OUT:return NavIcon.EXIT;
+            default:return NavIcon.PERSON;
+        }
+    }
+    /** The active profile's first letter for the account picture. */
+    private String initial(){
+        for(ProfileCatalog.Profile p:Profiles.catalog(a).profiles)if(p.id.equals(Profiles.activeId(a))&&p.name!=null&&!p.name.trim().isEmpty())
+            return p.name.trim().substring(0,1).toUpperCase(Locale.getDefault());
+        return "F";
+    }
+
+    /**
+     * One panel per group: the first row rounds its top corners, the last its bottom ones. The focused
+     * row lifts out of the panel with the app's focus style (red-tinted fill, red edge) on all corners.
+     */
+    private void styleRow(Holder h,boolean focused){
+        float r=Ui.dp(a,16);
+        GradientDrawable bg=new GradientDrawable();
+        if(focused){bg.setColor(Ui.FOCUS_FILL);bg.setStroke(Ui.dp(a,2),Ui.GLOW);bg.setCornerRadius(Ui.dp(a,14));}
+        else{bg.setColor(0xFF17161B);float t=h.first?r:0,b=h.last?r:0;bg.setCornerRadii(new float[]{t,t,t,t,b,b,b,b});}
+        h.card.setBackground(bg);
+        LinearLayout.LayoutParams cp=(LinearLayout.LayoutParams)h.card.getLayoutParams();int gap=h.last?Ui.dp(a,4):0;
+        if(cp.bottomMargin!=gap){cp.bottomMargin=gap;h.card.setLayoutParams(cp);}
+        // Icon tile: a soft square; red while focused.
+        boolean account=h.row==ACCOUNT;
+        GradientDrawable tile;
+        if(account){tile=new GradientDrawable(GradientDrawable.Orientation.TL_BR,new int[]{0xFFE0605C,0xFF8E2A2A});tile.setShape(GradientDrawable.OVAL);}
+        else{tile=Ui.rounded(focused?Ui.PRIMARY_FOCUS:0x14FFFFFF,12,a);}
+        h.iconBox.setBackground(tile);h.icon.setActive(focused);
         h.title.setTextColor(h.row==SIGN_OUT&&!focused?0xFFF0A29F:Ui.TEXT);
+        h.detail.setTextColor(focused?Ui.TEXT_2:Ui.TEXT_3);
+        h.value.setTextColor(focused?Ui.TEXT:Ui.TEXT_2);
+        if(isToggle(h.row))h.toggle.set(toggleOn(h.row),focused);
     }
 
     private static String groupFor(int row){

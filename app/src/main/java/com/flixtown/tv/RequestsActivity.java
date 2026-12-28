@@ -7,20 +7,14 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Editable;
-import android.text.InputType;
 import android.text.TextUtils;
-import android.text.TextWatcher;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -51,8 +45,8 @@ public class RequestsActivity extends Activity {
     private static final long SEARCH_DELAY_MS=700;
     private static final int MAX_PAGES=10;
     private final Handler handler=new Handler(Looper.getMainLooper());
-    private FrameLayout root;private EditText field;private TextView status;private VerticalGridView grid;
-    private Button tabSearch,tabMine;private boolean mine;
+    private FrameLayout root;private TypeKeys keys;private TextView status,heading;private VerticalGridView grid;
+    private boolean mine;
     private final List<Entry> entries=new ArrayList<>();private Adapter adapter;
     private String query="";private int page,pages,generation;private boolean loading;
     /** Titles on this TV's own catalog, by "movie:tmdb" / "tv:tmdb" (only a hint for Watch). */
@@ -74,6 +68,10 @@ public class RequestsActivity extends Activity {
 
     /* ---------------- layout ---------------- */
 
+    /**
+     * The same layout as Search: the search bar, the alphabet on one line and the tabs (Search, My Requests),
+     * then a heading and one poster grid. My Requests hides the bar and the alphabet.
+     */
     private void draw(){
         root=new FrameLayout(this);root.setBackgroundColor(Ui.BG);setContentView(root);
         View glow=new View(this);glow.setBackgroundResource(R.drawable.renew_glow);root.addView(glow,new FrameLayout.LayoutParams(-1,-1));
@@ -81,69 +79,51 @@ public class RequestsActivity extends Activity {
         page.setPadding(Ui.safeX(this),Ui.safeY(this),Ui.safeX(this),0);
         root.addView(page,new FrameLayout.LayoutParams(-1,-1));
 
-        LinearLayout header=Ui.row(this);header.setGravity(Gravity.CENTER_VERTICAL);header.setClipChildren(false);
-        page.addView(header,new LinearLayout.LayoutParams(-1,-2));
-        TextView title=Ui.heading(this,"Requests",30);header.addView(title,new LinearLayout.LayoutParams(-2,-2));
-        field=new EditText(this);
-        LinearLayout.LayoutParams fp=new LinearLayout.LayoutParams(0,Ui.dp(this,46),1);fp.leftMargin=Ui.dp(this,24);fp.rightMargin=Ui.dp(this,8);
-        header.addView(field,fp);
-        tabSearch=Ui.button(this,"Search");tabMine=Ui.button(this,"My Requests");
-        for(Button t:new Button[]{tabSearch,tabMine}){t.setTextSize(16);t.setId(View.generateViewId());
-            LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,Ui.dp(this,46));p.leftMargin=Ui.dp(this,10);header.addView(t,p);}
-        tabSearch.setOnClickListener(v->showSearch());tabMine.setOnClickListener(v->showMine());
-
-        field.setHint("Search movies and TV shows");field.setSingleLine(true);field.setTextSize(17);
-        field.setTextColor(Ui.TEXT);field.setHintTextColor(Ui.TEXT_3);field.setBackgroundResource(R.drawable.edit_field);
-        field.setPadding(Ui.dp(this,18),0,Ui.dp(this,18),0);field.setId(View.generateViewId());
-        field.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        field.setImeOptions(EditorInfo.IME_ACTION_SEARCH|EditorInfo.IME_FLAG_NO_EXTRACT_UI);
-        field.addTextChangedListener(new TextWatcher(){
-            @Override public void beforeTextChanged(CharSequence s,int a,int b,int c){}
-            @Override public void onTextChanged(CharSequence s,int a,int b,int c){}
-            @Override public void afterTextChanged(Editable s){focusResults=false;handler.removeCallbacks(debounced);handler.postDelayed(debounced,SEARCH_DELAY_MS);}
+        keys=new TypeKeys(this,"Search movies and TV shows to request",new String[]{"Search","My Requests"},new TypeKeys.Listener(){
+            @Override public void changed(String q){focusResults=false;handler.removeCallbacks(debounced);handler.postDelayed(debounced,SEARCH_DELAY_MS);}
+            @Override public void tab(int i){if(i==0)showSearch();else showMine();}
         });
-        // The keyboard's Search key: search now, close the keyboard and go to the results (now, or when they arrive).
-        field.setOnEditorActionListener((v,action,event)->{handler.removeCallbacks(debounced);focusResults=true;startSearch(true);hideKeyboard();
-            if(!entries.isEmpty()){focusResults=false;grid.post(this::focusGrid);}return true;});
-        field.setOnFocusChangeListener((v,has)->{if(!has)hideKeyboard();});
-        // D-pad on the box itself (keyboard closed): Down to the results, Up to the tabs, on every Android version.
-        field.setOnKeyListener((v,code,ev)->{
-            if(ev.getAction()!=KeyEvent.ACTION_DOWN)return false;
-            if(code==KeyEvent.KEYCODE_DPAD_DOWN&&!entries.isEmpty()){hideKeyboard();focusGrid();return true;}
-            if(code==KeyEvent.KEYCODE_DPAD_UP){hideKeyboard();tabSearch.requestFocus();return true;}
-            return false;});
-        field.setNextFocusUpId(tabSearch.getId());
+        page.addView(keys.header,new LinearLayout.LayoutParams(-1,-2));
+        // Down from the alphabet goes to the tabs; Down from the tabs to the results.
+        for(int i=0;i<keys.strip.getChildCount();i++)keys.strip.getChildAt(i).setNextFocusDownId(View.NO_ID);
 
-        // Results: the same leanback grid as Movies and TV Shows, four posters across. The status line
-        // sits over the grid so it never pushes the cards down.
-        // The area clips at its top so rows scrolled up never draw over the header; the grid's own top
-        // padding leaves room for the focused card's glow and zoom.
+        heading=Ui.heading(this,"",22);heading.setSingleLine(true);
+        LinearLayout.LayoutParams hp=new LinearLayout.LayoutParams(-1,Ui.dp(this,34));hp.topMargin=Ui.dp(this,8);page.addView(heading,hp);
+
+        // Results: the same leanback grid as Movies and TV Shows. The status line sits over the grid so it
+        // never pushes the cards down. The area clips at its top so rows scrolled up never draw over the
+        // header; the grid's own top padding leaves room for the focused card's glow and zoom.
         FrameLayout area=new FrameLayout(this);area.setClipChildren(true);area.setClipToPadding(true);
-        LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(-1,0,1);ap.topMargin=Ui.dp(this,4);page.addView(area,ap);
+        LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(-1,0,1);page.addView(area,ap);
         grid=new VerticalGridView(this);grid.setClipChildren(false);grid.setClipToPadding(false);grid.setItemAnimator(null);
         grid.setNumColumns(COLUMNS);grid.setHorizontalSpacing(0);grid.setVerticalSpacing(Ui.dp(this,4));
         grid.setPadding(0,Ui.dp(this,GRID_TOP_DP),0,Ui.safeY(this));grid.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
         sizeCards();
         adapter=new Adapter();grid.setAdapter(adapter);
         area.addView(grid,new FrameLayout.LayoutParams(-1,-1));
-        status=Ui.text(this,"",16);status.setTextColor(Ui.TEXT_2);Ui.pad(status,this,PosterAdapter.GLOW_DP,6,0,0);
+        View fade=new View(this);fade.setBackgroundResource(R.drawable.bottom_fade);
+        area.addView(fade,new FrameLayout.LayoutParams(-1,Ui.dp(this,56),Gravity.BOTTOM));
+        status=Ui.text(this,"",18);status.setTextColor(Ui.TEXT_3);Ui.pad(status,this,0,6,0,0);
         area.addView(status,new FrameLayout.LayoutParams(-1,-2));
         details=new Details();
     }
+    /** The tab the remote returns to from the results (and when nothing else can take focus). */
+    private View currentTab(){return keys.tab(mine?1:0);}
+    private void defaultFocus(){if(mine)currentTab().requestFocus();else keys.focusKeys();}
     private final Runnable debounced=()->startSearch(false);
-    static final int COLUMNS=4,GRID_TOP_DP=16;
+    static final int COLUMNS=6,GRID_TOP_DP=10;
     static final String SUBMITTED="Request submitted. Track its status in My Requests.";
     /** Text under a poster: title (16sp), year · type (14sp) and the request state (14sp). */
     static final int TEXT_DP=70;
     private int cardWidth,artWidth,artHeight;
     /**
-     * Four columns across the page, 2:3 artwork as on Movies. The artwork is also kept short enough
+     * Six columns across the page, 2:3 artwork as on Movies. The artwork is also kept short enough
      * that one whole card (glow, poster and its text) fits under the header at 720p and 1080p.
      */
     private void sizeCards(){
         android.util.DisplayMetrics m=getResources().getDisplayMetrics();int glow=Ui.dp(this,PosterAdapter.GLOW_DP);
         cardWidth=(m.widthPixels-2*Ui.safeX(this))/COLUMNS;
-        int gridHeight=m.heightPixels-Ui.safeY(this)-Ui.dp(this,46+4)-Ui.dp(this,GRID_TOP_DP)-Ui.safeY(this);
+        int gridHeight=m.heightPixels-Ui.safeY(this)-Ui.dp(this,56+10+46+8+48+8+34)-Ui.dp(this,GRID_TOP_DP)-Ui.safeY(this);
         artWidth=cardWidth-2*glow;artHeight=artWidth*3/2;
         int maxArt=gridHeight-2*glow-Ui.dp(this,TEXT_DP)-Ui.dp(this,8);
         if(artHeight>maxArt){artHeight=maxArt;artWidth=artHeight*2/3;}
@@ -151,33 +131,31 @@ public class RequestsActivity extends Activity {
     private boolean focusResults;
 
     private void showSearch(){
-        mine=false;styleTabs();field.setVisibility(View.VISIBLE);
-        generation++;entries.clear();adapter.notifyDataSetChanged();query="";
-        if(RequestsApi.url(this).isEmpty()){status.setText(RequestsApi.UNAVAILABLE);tabSearch.requestFocus();return;}
-        status.setText("Type a title to search. Press OK on the search box to open the keyboard.");
-        String text=field.getText().toString().trim();
-        if(text.length()>=2)startSearch(true);
-        field.requestFocus();
+        mine=false;keys.select(0,false);keys.showTyping(true);
+        generation++;entries.clear();adapter.notifyDataSetChanged();query="";heading.setText("");keys.setCount("");
+        if(RequestsApi.url(this).isEmpty()){status.setText(RequestsApi.UNAVAILABLE);currentTab().requestFocus();return;}
+        status.setText("Type a title to search. Anything not in Flix Town yet can be requested.");
+        if(keys.query().trim().length()>=2)startSearch(true);
+        keys.focusKeys();
     }
     private void showMine(){
-        mine=true;styleTabs();field.setVisibility(View.GONE);hideKeyboard();
-        generation++;entries.clear();adapter.notifyDataSetChanged();page=0;pages=1;
-        if(RequestsApi.url(this).isEmpty()){status.setText(RequestsApi.UNAVAILABLE);tabMine.requestFocus();return;}
-        status.setText("Loading your requests…");loadHistory(1);tabMine.requestFocus();
+        mine=true;keys.select(1,true);keys.showTyping(false);
+        generation++;entries.clear();adapter.notifyDataSetChanged();page=0;pages=1;heading.setText("My Requests");
+        if(RequestsApi.url(this).isEmpty()){status.setText(RequestsApi.UNAVAILABLE);currentTab().requestFocus();return;}
+        status.setText("Loading your requests…");loadHistory(1);currentTab().requestFocus();
     }
-    private void styleTabs(){Ui.styleButton(tabSearch,mine?Ui.SECONDARY:Ui.SELECTED);Ui.styleButton(tabMine,mine?Ui.SELECTED:Ui.SECONDARY);}
 
     /* ---------------- search and history ---------------- */
 
     private void startSearch(boolean now){
-        String text=field.getText().toString().trim();
+        String text=keys.query().trim();
         if(mine)return;
-        if(text.length()<2){if(text.isEmpty()){generation++;entries.clear();adapter.notifyDataSetChanged();query="";
+        if(text.length()<2){if(text.isEmpty()){generation++;entries.clear();adapter.notifyDataSetChanged();query="";heading.setText("");keys.setCount("");
             status.setText("Type a title to search.");}return;}
         if(text.length()>80)text=text.substring(0,80);
         if(text.equals(query) && !entries.isEmpty())return;
         query=text;page=0;pages=1;generation++;entries.clear();adapter.notifyDataSetChanged();
-        status.setText("Searching…");loadSearch(1);
+        heading.setText("");status.setText("Searching…");loadSearch(1);
     }
     private void loadSearch(int p){
         if(loading||p>Math.min(pages,MAX_PAGES))return;
@@ -194,7 +172,7 @@ public class RequestsActivity extends Activity {
                     entries.add(e);}
                 showReadyNotice();adapter.notifyItemRangeInserted(before,entries.size()-before);
                 if(BuildConfig.DEMO)Log.i("FlixTownQA","requests search q="+q+" page="+p+" results="+entries.size());
-                status.setText(entries.isEmpty()?"No movies or TV shows match “"+q+"”.":"");
+                status.setText(entries.isEmpty()?"No movies or TV shows match “"+q+"”.":"");heading.setText(entries.isEmpty()?"":"Results");
                 if(focusResults && p==1){focusResults=false;if(!entries.isEmpty())grid.post(this::focusGrid);}
             });});
     }
@@ -303,7 +281,6 @@ public class RequestsActivity extends Activity {
         }
         return item;
     }
-    private void hideKeyboard(){((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(field.getWindowToken(),0);}
 
     static String label(String state){
         switch(state){
@@ -361,10 +338,10 @@ public class RequestsActivity extends Activity {
             TextView badge=Ui.text(a,"",14);badge.setSingleLine(true);badge.setEllipsize(TextUtils.TruncateAt.END);badge.setGravity(Gravity.CENTER_HORIZONTAL);
             text.addView(name,new LinearLayout.LayoutParams(-1,-2));text.addView(meta,new LinearLayout.LayoutParams(-1,-2));text.addView(badge,new LinearLayout.LayoutParams(-1,-2));
             Card c=new Card(card,poster,image,fallback,name,meta,badge,glowDrawable,ring);
-            // Up from the top row goes back to the search box (or the tabs in My Requests), whichever column.
+            // Up from the top row goes back to the tabs, whichever column.
             card.setOnKeyListener((v,code,ev)->{if(ev.getAction()!=KeyEvent.ACTION_DOWN||code!=KeyEvent.KEYCODE_DPAD_UP)return false;
                 int p=c.getBindingAdapterPosition();if(p<0||p>=COLUMNS)return false;
-                (mine?tabMine:field).requestFocus();return true;});
+                currentTab().requestFocus();return true;});
             card.setOnFocusChangeListener((v,f)->{c.glow.setOn(f);art.setForeground(f?ring:null);name.setTextColor(f?Ui.TEXT:Ui.TEXT_2);Ui.scrollLabel(name,f);
                 float s=f?PosterAdapter.FOCUS_SCALE:1f;poster.animate().scaleX(s).scaleY(s).setDuration(120).start();
                 if(f){int p=c.getBindingAdapterPosition();if(p>=0)maybeLoadMore(p);}});
@@ -435,8 +412,7 @@ public class RequestsActivity extends Activity {
             closeSeasons();
             if(removable())setButtons(new String[]{"Back","Remove"},new Runnable[]{this::close,this::confirmRemove});
             else setButtons(new String[]{"Back"},new Runnable[]{this::close});
-            grid.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);field.setFocusable(false);
-            tabSearch.setFocusable(false);tabMine.setFocusable(false);
+            grid.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);keys.header.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
             overlay.setVisibility(View.VISIBLE);
             load();
         }
@@ -573,7 +549,7 @@ public class RequestsActivity extends Activity {
                     int i=entries.indexOf(e);
                     if(t==token&&isOpen()){from=null;close();}
                     if(i>=0){entries.remove(i);adapter.notifyItemRemoved(i);}
-                    if(entries.isEmpty()){status.setText("You haven't requested anything yet. Use Search to find a movie or show.");tabMine.requestFocus();}
+                    if(entries.isEmpty()){status.setText("You haven't requested anything yet. Use Search to find a movie or show.");currentTab().requestFocus();}
                     else{int f=Math.min(i<0?0:i,entries.size()-1);grid.setSelectedPosition(f);
                         grid.post(()->{RecyclerView.ViewHolder h=grid.findViewHolderForAdapterPosition(f);if(h!=null)h.itemView.requestFocus();});}
                     Toast.makeText(RequestsActivity.this,"Removed from My Requests",Toast.LENGTH_SHORT).show();
@@ -581,9 +557,8 @@ public class RequestsActivity extends Activity {
         }
         void close(){
             token++;overlay.setVisibility(View.GONE);
-            grid.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);field.setFocusable(true);field.setFocusableInTouchMode(true);
-            tabSearch.setFocusable(true);tabMine.setFocusable(true);
-            if(from!=null&&from.isAttachedToWindow())from.requestFocus();else if(!entries.isEmpty())focusGrid();else(mine?tabMine:field).requestFocus();
+            grid.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);keys.header.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+            if(from!=null&&from.isAttachedToWindow())from.requestFocus();else if(!entries.isEmpty())focusGrid();else defaultFocus();
             if(refreshAfterDetails){refreshAfterDetails=false;refreshMine();}
         }
         /** Back inside the overlay: seasons -> details -> the card it came from. */
@@ -595,6 +570,10 @@ public class RequestsActivity extends Activity {
             if(event.getAction()==KeyEvent.ACTION_UP)details.back();
             return true;
         }
+        // Letters typed on a remote or keyboard go into the search (not while the details are open).
+        if(event.getAction()==KeyEvent.ACTION_DOWN&&(details==null||!details.isOpen())&&!mine&&keys.typeKey(event.getKeyCode(),event)){
+            View f=getCurrentFocus();if(f==null||!keys.header.hasFocus())keys.focusKeys();
+            return true;}
         return super.dispatchKeyEvent(event);
     }
     @Override protected void onDestroy(){generation++;handler.removeCallbacksAndMessages(null);super.onDestroy();}

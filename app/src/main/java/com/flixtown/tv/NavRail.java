@@ -37,13 +37,13 @@ final class NavRail {
         edge=new View(a);edge.setBackgroundColor(0x1FFFFFFF);root.addView(edge,new FrameLayout.LayoutParams(Ui.dp(a,1),-1));
 
         ImageView logo=new ImageView(a);logo.setImageResource(R.drawable.flix_logo);logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(Ui.dp(a,70),Ui.dp(a,48));lp.leftMargin=Ui.dp(a,13);lp.bottomMargin=Ui.dp(a,28);
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(Ui.dp(a,70),Ui.dp(a,48));lp.leftMargin=Ui.dp(a,13);lp.bottomMargin=Ui.dp(a,16);
         panel.addView(logo,lp);
         for(int i=0;i<tabs.length;i++){final String tab=tabs[i];final int index=i;
             LinearLayout entry=new LinearLayout(a);entry.setOrientation(LinearLayout.HORIZONTAL);entry.setGravity(Gravity.CENTER_VERTICAL);
             entry.setFocusable(true);entry.setFocusableInTouchMode(true);entry.setClickable(true);entry.setContentDescription(names[i]);
             entry.setBackgroundResource(R.drawable.nav_item);
-            LinearLayout.LayoutParams ep=new LinearLayout.LayoutParams(Ui.dp(a,EXPANDED_DP-20),Ui.dp(a,46));ep.leftMargin=Ui.dp(a,10);ep.bottomMargin=Ui.dp(a,6);
+            LinearLayout.LayoutParams ep=new LinearLayout.LayoutParams(Ui.dp(a,EXPANDED_DP-20),Ui.dp(a,46));ep.leftMargin=Ui.dp(a,10);ep.bottomMargin=Ui.dp(a,4);
             panel.addView(entry,ep);
             View marker=new View(a);marker.setBackground(Ui.rounded(Ui.GLOW,2,a));
             LinearLayout.LayoutParams mp=new LinearLayout.LayoutParams(Ui.dp(a,3),Ui.dp(a,18));mp.leftMargin=Ui.dp(a,4);entry.addView(marker,mp);
