@@ -37,11 +37,11 @@ PASS  the code closes by itself and the renewal screen shows the new expiry
 PASS  heading: You are all set; message: Renewal successful
 PASS  account refreshed from the backend: Active, not expired
 PASS  focus on Start watching
-FAIL  did not reach Home (    mResumedActivity: ActivityRecord{b437805 u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t13})
+FAIL  did not reach Home (    mResumedActivity: ActivityRecord{5ba2d7e u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t13})
       server now: {"connections":2,"plan":3,"exp":"1759968000","pay":"failed"}
 FAIL  Settings lists Renew subscription and says Devices
       at: ProfilesActivity focus='My profile, current profile'
-FAIL  early renewal not opened (    mResumedActivity: ActivityRecord{b437805 u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t13})
+FAIL  early renewal not opened (    mResumedActivity: ActivityRecord{5ba2d7e u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t13})
 FAIL  active account: Expires on (not Expired on), Back instead of sign out
       at: ProfilesActivity focus='My profile, current profile'
 FAIL  failed state not shown

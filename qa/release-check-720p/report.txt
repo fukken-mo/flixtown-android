@@ -1,4 +1,4 @@
-FAIL  QR activation did not reach Home (    mResumedActivity: ActivityRecord{acd4a1c u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t5})
+FAIL  QR activation did not reach Home (    mResumedActivity: ActivityRecord{4ce0f07 u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t5})
 FAIL  QR account changed: ''
 PASS  QR activation: code shown next to the QR
 PASS  QR activation: QR image drawn
@@ -19,7 +19,7 @@ PASS  digits keypad: number input type
 PASS  username keeps its leading zeros (0012345678)
 PASS  Next moves to Password
 PASS  password uses the digits keypad
-FAIL  remote sign-in did not reach Home (    mResumedActivity: ActivityRecord{ebb04e8 u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t6})
+FAIL  remote sign-in did not reach Home (    mResumedActivity: ActivityRecord{9631986 u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t6})
 FAIL  remote account changed: ''
 FAIL  saved login: relaunch goes straight to Home
 PASS  startup: one catalog refresh on launch
@@ -53,12 +53,12 @@ PASS  Start over plays from the beginning (5s)
 PASS  Up shows the player controls
 PASS  controls hide by themselves
 PASS  seeking: Right +10s, Left ×2 −20s (11s → 22s → 3s)
-INFO  12-28 18:19:44.067  6566  6566 I FlixTownQA: tracks type=1 count=6 [English · Stereo · AAC, German · Stereo · AAC, Italian · Stereo · AAC, French · Stereo · AAC, Spanish · Stereo · AAC, English · 5.1 · AAC]
-INFO  12-28 18:19:44.070  6566  6566 I FlixTownQA: picker Audio: English · Stereo · AAC|German · Stereo · AAC|Italian · Stereo · AAC|French · Stereo · AAC|Spanish · Stereo · AAC|English · 5.1 · AAC selected=0
+INFO  12-28 19:06:48.379  5857  5857 I FlixTownQA: tracks type=1 count=6 [English · Stereo · AAC, German · Stereo · AAC, Italian · Stereo · AAC, French · Stereo · AAC, Spanish · Stereo · AAC, English · 5.1 · AAC]
+INFO  12-28 19:06:48.382  5857  5857 I FlixTownQA: picker Audio: English · Stereo · AAC|German · Stereo · AAC|Italian · Stereo · AAC|French · Stereo · AAC|Spanish · Stereo · AAC|English · 5.1 · AAC selected=0
 PASS  audio picker lists the stream's audio tracks
 PASS  audio track changed (Audio · EN → Audio · DE)
-INFO  player focus: 12-28 18:19:58.846  6566  6566 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=next elapsed=23 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · DE] subs=[Subtitles · Off] controls_fit=true episode_controls=true episode=9202 previous=true next=true card=[] cardmsg=[] subtitle=S2 · E2   Chapter 2: Empire
-INFO  12-28 18:19:44.072  6566  6566 I FlixTownQA: picker Subtitles: Off|English|Greek|French|Portuguese (Brazil) selected=0
+INFO  player focus: 12-28 19:07:03.022  5857  5857 I FlixTownQA: player controls=true pending=-1 status=[] dialog=false playing=true reporting=false focus=next elapsed=23 speed=1.0 subtitle_size=1.0 subtitle_style=0 audio=[Audio · DE] subs=[Subtitles · Off] controls_fit=true episode_controls=true episode=9202 previous=true next=true card=[] cardmsg=[] subtitle=S2 · E2   Chapter 2: Empire
+INFO  12-28 19:06:48.385  5857  5857 I FlixTownQA: picker Subtitles: Off|English|Greek|French|Portuguese (Brazil) selected=0
 PASS  subtitle picker offers Off and the stream's languages
 FAIL  subtitle label unchanged (Subtitles · Off)
 PASS  Back with controls shown: hides them, stays in the player
@@ -66,18 +66,18 @@ PASS  Back again leaves the player
 INFO  playing: S2 · E3   Chapter 3: Tide
 PASS  seeking: Right × 4 jumps forward (8s → 49s)
 PASS  next episode offered near the end ('Up next')
-PASS  Up next shows the countdown (Starts in 9 seconds  ·  S2 · E4   Chapter 4: Orchard)
+PASS  Up next shows the countdown (Starts in 10 seconds  ·  S2 · E4   Chapter 4: Orchard)
 PASS  Play now starts the next episode (S2 · E3   Chapter 3: Tide → S2 · E4   Chapter 4: Orchard)
 PASS  expired account opens the renewal screen
 PASS  renewal shows plans with panel prices
 PASS  renewal shows the panel's Cash App details
 PASS  renewal request is sent
-FAIL  active account did not leave renewal (    mResumedActivity: ActivityRecord{36593c2 u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t11})
+FAIL  active account did not leave renewal (    mResumedActivity: ActivityRecord{5659b15 u0 com.myflixtown.tv.native.qa/com.flixtown.tv.ProfilesActivity t11})
 FAIL  account after renewal: ''
-INFO  emulator frames: Total frames rendered: 32
-INFO  emulator frames: Janky frames: 11 (34.38%)
-INFO  emulator frames: Janky frames (legacy): 17 (53.12%)
-INFO  emulator frames: 50th percentile: 29ms
-INFO  emulator frames: 90th percentile: 150ms
+INFO  emulator frames: Total frames rendered: 26
+INFO  emulator frames: Janky frames: 11 (42.31%)
+INFO  emulator frames: Janky frames (legacy): 23 (88.46%)
+INFO  emulator frames: 50th percentile: 32ms
+INFO  emulator frames: 90th percentile: 300ms
 PASS  no crash during the run
 release check: 49 passed, 23 failed
