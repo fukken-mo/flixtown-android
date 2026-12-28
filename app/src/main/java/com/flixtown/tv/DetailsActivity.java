@@ -73,6 +73,8 @@ public class DetailsActivity extends Activity {
         if(id==null||kind==null){finish();return;}
         if(title==null)title="";if(categoryId==null)categoryId="";
         movie="movie".equals(kind);
+        // Subtitle list ahead of time: the player then attaches the files at once and switching is instant.
+        if(movie&&!BuildConfig.DEMO)try{ExternalSubtitles.prefetch(Api.subtitles(this,"movie",id));}catch(Exception ignored){}
         Images.init(this);self=catalogItem();draw();details();cast();if(movie)loadSimilar();
         Ratings.init(this);Ratings.listen(ratingChanged);Ratings.want(self);
     }
@@ -696,6 +698,7 @@ public class DetailsActivity extends Activity {
     private void playEpisode(String streamId,String ext,String nextId,String nextExt,String label,String nextLabel){
         String url=Api.stream(this,"series",streamId,ext==null||ext.isEmpty()?"mp4":ext);
         String next=nextId.isEmpty()?"":Api.stream(this,"series",nextId,nextExt);
+        if(!BuildConfig.DEMO)try{ExternalSubtitles.prefetch(Api.subtitles(this,"episode",streamId));}catch(Exception ignored){}
         Catalog.remember(this,new Catalog.Item(itemJson(),kind));
         Intent intent=new Intent(this,PlayerActivity.class);intent.putExtra("url",url);intent.putExtra("title",title);intent.putExtra("next_url",next);
         intent.putExtra("content_kind",kind);intent.putExtra("content_id",id);

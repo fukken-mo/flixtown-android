@@ -36,4 +36,31 @@ public class ExternalSubtitlesTest {
         assertTrue(ExternalSubtitles.parse(ENDPOINT,reply(new JSONArray())).isEmpty());
         try{ExternalSubtitles.parse(ENDPOINT,new JSONObject().put("schema",2));fail();}catch(java.io.IOException expected){}
     }
+    private ExternalSubtitles.Track t(String name,String lang,boolean hi,boolean forced){
+        return new ExternalSubtitles.Track(name,lang,"application/x-subrip","https://x/"+name,hi,forced);
+    }
+    @Test public void attachesPreferredLanguageFirstThenEnglishAtMostThree(){
+        List<ExternalSubtitles.Track> all=Arrays.asList(t("a.fr.srt","fr",false,false),t("a.en.hi.srt","en",true,false),
+            t("a.es.srt","es",false,false),t("a.en.srt","en",false,false),t("a.es.forced.srt","es",false,true),t("a.de.srt","de",false,false));
+        List<ExternalSubtitles.Track> picked=ExternalSubtitles.attachable(all,"spa");     // three-letter code from a stream
+        assertEquals(ExternalSubtitles.ATTACH_LIMIT,picked.size());
+        assertEquals("a.es.srt",picked.get(0).name);            // full before forced
+        assertEquals("a.es.forced.srt",picked.get(1).name);
+        assertEquals("a.en.srt",picked.get(2).name);            // then English, full before SDH
+        assertEquals(2,ExternalSubtitles.attachable(all.subList(0,2),"en").size());
+        assertTrue(ExternalSubtitles.attachable(Collections.emptyList(),"en").isEmpty());
+    }
+    @Test public void languageMatchingIgnoresUndeterminedAndCodeLength(){
+        assertTrue(ExternalSubtitles.sameLanguage("en","eng"));
+        assertTrue(ExternalSubtitles.sameLanguage("pt-br","pt"));
+        assertFalse(ExternalSubtitles.sameLanguage("und","und"));
+        assertFalse(ExternalSubtitles.sameLanguage("en",""));
+    }
+    @Test public void cacheReturnsRememberedTracksPerEndpoint(){
+        String e="https://panel.example/api/subtitles/movie/1?username=a&password=b";
+        assertNull(ExternalSubtitles.cached(e));
+        ExternalSubtitles.remember(e,Collections.singletonList(t("x.en.srt","en",false,false)));
+        assertEquals("x.en.srt",ExternalSubtitles.cached(e).get(0).name);
+        assertNull(ExternalSubtitles.cached(e+"2"));
+    }
 }

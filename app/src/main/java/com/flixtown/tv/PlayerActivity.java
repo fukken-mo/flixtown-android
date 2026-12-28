@@ -62,6 +62,10 @@ public class PlayerActivity extends Activity {
     private SubtitlePlacement subtitles;
     private List<ExternalSubtitles.Track> externalTracks=new ArrayList<>();
     private ExternalSubtitles.Track selectedExternal;private boolean selectExternalPending;
+    /** Sidecars attached to the current media item: choosing one of these is a track switch, not a reload. */
+    private List<ExternalSubtitles.Track> attachedExternal=new ArrayList<>();private int openGeneration;
+    /** How long a video waits for the subtitle list before starting without attached sidecars. */
+    private static final long SUBTITLE_WAIT_MS=1200;
     private java.util.concurrent.Future<?> externalRequest;
     private int externalGeneration;private boolean externalLoading,externalUnavailable;
 
@@ -149,43 +153,107 @@ public class PlayerActivity extends Activity {
             introMarker=marker;updateIntroButton();
         }));
     }
-    private void loadExternalSubtitles(){
+    private void loadExternalSubtitles(){loadExternalSubtitles(null);}
+    /** Fetches the sidecar list (from the in-app cache when the details page already asked); then runs once known. */
+    private void loadExternalSubtitles(Runnable then){
         if(externalRequest!=null){externalRequest.cancel(true);externalRequest=null;}
         final int generation=++externalGeneration;
         externalTracks=new ArrayList<>();selectedExternal=null;selectExternalPending=false;externalLoading=false;externalUnavailable=false;
         // Test in the side-by-side Preview first. The production variant keeps its existing behavior.
-        if(BuildConfig.DEMO)return;
+        if(BuildConfig.DEMO){if(then!=null)then.run();return;}
         final String endpoint;
         try{endpoint=Api.subtitles(this,"series".equals(kind)?"episode":"movie","series".equals(kind)?episodeId:contentId);}
-        catch(Exception ignored){externalUnavailable=true;return;}
+        catch(Exception ignored){externalUnavailable=true;if(then!=null)then.run();return;}
+        List<ExternalSubtitles.Track> hit=ExternalSubtitles.cached(endpoint);
+        if(hit!=null){externalTracks=new ArrayList<>(hit);if(then!=null)then.run();return;}
         externalLoading=true;
         externalRequest=ExternalSubtitles.load(endpoint,(tracks,unavailable)->runOnUiThread(()->{
             if(generation!=externalGeneration||stopping||isFinishing()||isDestroyed())return;
             externalLoading=false;externalUnavailable=unavailable;externalTracks=tracks;
+            if(then!=null)then.run();
         }));
+    }
+    private MediaItem.SubtitleConfiguration sidecar(ExternalSubtitles.Track track){
+        return new MediaItem.SubtitleConfiguration.Builder(android.net.Uri.parse(track.url))
+            .setId(ExternalSubtitles.ID_PREFIX+track.name).setMimeType(track.mime).setLanguage(track.language)
+            .setLabel(track.label()).setRoleFlags(track.hearingImpaired?C.ROLE_FLAG_CAPTION:0).build();
+    }
+    /** The video plus the attached sidecars (none: the plain video, exactly as before). */
+    private MediaItem mediaItem(String address){
+        if(attachedExternal.isEmpty())return MediaItem.fromUri(address);
+        List<MediaItem.SubtitleConfiguration> subs=new ArrayList<>();
+        for(ExternalSubtitles.Track track:attachedExternal)subs.add(sidecar(track));
+        return new MediaItem.Builder().setUri(address).setSubtitleConfigurations(subs).build();
+    }
+    private boolean isAttached(ExternalSubtitles.Track track){
+        for(ExternalSubtitles.Track t:attachedExternal)if(t.name.equals(track.name))return true;
+        return false;
+    }
+    /**
+     * Opens {@link #url}: prepares as soon as the subtitle list is known (at once when cached, at most
+     * {@link #SUBTITLE_WAIT_MS} otherwise) with a few sidecars attached, so picking one later is instant.
+     */
+    private void openCurrent(long at){
+        attachedExternal=new ArrayList<>();
+        if(at>0)player.setMediaItem(MediaItem.fromUri(url),at);else player.setMediaItem(MediaItem.fromUri(url));
+        loadIntro();
+        final int generation=++openGeneration;final boolean[] done={false};
+        Runnable go=()->{
+            if(done[0]||generation!=openGeneration||player==null||stopping||isFinishing())return;
+            done[0]=true;
+            String preferred=Api.prefs(this).getString(SettingsPage.SUBTITLE_LANGUAGE,"");
+            if(preferred.isEmpty())preferred=Locale.getDefault().getLanguage();
+            attachedExternal=ExternalSubtitles.attachable(externalTracks,preferred);
+            if(!attachedExternal.isEmpty())player.setMediaItem(mediaItem(url),Math.max(0,player.getCurrentPosition()));
+            player.prepare();
+            prefetchNextSubtitles();
+        };
+        loadExternalSubtitles(go);
+        if(!done[0])handler.postDelayed(go,SUBTITLE_WAIT_MS);
+    }
+    /** The next episode's list is fetched while this one plays, so autoplay / Next start with subtitles ready. */
+    private void prefetchNextSubtitles(){
+        if(BuildConfig.DEMO||!"series".equals(kind)||nextEpisodeId==null||nextEpisodeId.isEmpty())return;
+        try{ExternalSubtitles.prefetch(Api.subtitles(this,"episode",nextEpisodeId));}catch(Exception ignored){}
     }
     private void selectExternalSubtitle(ExternalSubtitles.Track track){
         if(player==null)return;
         selectedExternal=track;selectExternalPending=true;
-        long at=Math.max(0,player.getCurrentPosition());boolean ready=player.getPlayWhenReady();
-        MediaItem.SubtitleConfiguration sub=new MediaItem.SubtitleConfiguration.Builder(android.net.Uri.parse(track.url))
-            .setId(ExternalSubtitles.ID_PREFIX+track.name).setMimeType(track.mime).setLanguage(track.language)
-            .setLabel(track.label()).setSelectionFlags(C.SELECTION_FLAG_DEFAULT)
-            .setRoleFlags(track.hearingImpaired?C.ROLE_FLAG_CAPTION:0).build();
         player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon()
             .clearOverridesOfType(C.TRACK_TYPE_TEXT).setTrackTypeDisabled(C.TRACK_TYPE_TEXT,false)
             .setPreferredTextLanguage(track.language).setSelectUndeterminedTextLanguage(true).setIgnoredTextSelectionFlags(0).build());
         Api.prefs(this).edit().putBoolean(SettingsPage.SUBTITLES_ON,true).putString(SettingsPage.SUBTITLE_LANGUAGE,track.language).apply();
+        // Already attached when the video opened: switch tracks, no reload.
+        if(isAttached(track)){applySelectedExternal(player.getCurrentTracks());return;}
+        // Not attached (the list arrived late, or another language): attach it; this once the video reloads.
+        long at=Math.max(0,player.getCurrentPosition());boolean ready=player.getPlayWhenReady();
+        attachedExternal.add(track);
         if(watchCoverage!=null)watchCoverage.discontinuity();
-        player.setMediaItem(new MediaItem.Builder().setUri(url).setSubtitleConfigurations(java.util.Collections.singletonList(sub)).build(),at);
+        player.setMediaItem(mediaItem(url),at);
         player.prepare();player.setPlayWhenReady(ready);
     }
+    /** Selects the chosen sidecar as soon as the player lists it. */
+    private void applySelectedExternal(Tracks tracks){
+        if(!selectExternalPending||selectedExternal==null||player==null)return;
+        for(Tracks.Group group:tracks.getGroups())if(group.getType()==C.TRACK_TYPE_TEXT){
+            for(int i=0;i<group.length;i++)if((ExternalSubtitles.ID_PREFIX+selectedExternal.name).equals(group.getTrackFormat(i).id)&&group.isTrackSupported(i)){
+                selectExternalPending=false;
+                player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon().clearOverridesOfType(C.TRACK_TYPE_TEXT)
+                    .setTrackTypeDisabled(C.TRACK_TYPE_TEXT,false).addOverride(new TrackSelectionOverride(group.getMediaTrackGroup(),i)).build());
+                return;
+            }
+        }
+    }
+    /** A sidecar failed to load (or broke playback): play the video without sidecars, once. */
     private boolean recoverExternalSubtitle(){
-        if(player==null||selectedExternal==null)return false;
-        selectedExternal=null;selectExternalPending=false;long at=Math.max(0,player.getCurrentPosition());boolean ready=player.getPlayWhenReady();
+        if(player==null||(selectedExternal==null&&attachedExternal.isEmpty()))return false;
+        boolean chosen=selectedExternal!=null;
+        selectedExternal=null;selectExternalPending=false;attachedExternal=new ArrayList<>();
+        long at=Math.max(0,player.getCurrentPosition());boolean ready=player.getPlayWhenReady();
         player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon().clearOverridesOfType(C.TRACK_TYPE_TEXT).build());
         player.setMediaItem(MediaItem.fromUri(url),at);player.prepare();player.setPlayWhenReady(ready);
-        flash("External subtitles unavailable. Video playback retried without them.");return true;
+        if(chosen)flash("External subtitles unavailable. Video playback retried without them.");
+        return true;
     }
     private void updateIntroButton(){
         if(skipIntro==null)return;
@@ -401,20 +469,12 @@ public class PlayerActivity extends Activity {
                 if(watchCoverage!=null)watchCoverage.discontinuity();
             }
             @Override public void onTracksChanged(Tracks tracks){
-                if(selectExternalPending&&selectedExternal!=null){
-                    for(Tracks.Group group:tracks.getGroups())if(group.getType()==C.TRACK_TYPE_TEXT){
-                        for(int i=0;i<group.length;i++)if((ExternalSubtitles.ID_PREFIX+selectedExternal.name).equals(group.getTrackFormat(i).id)&&group.isTrackSupported(i)){
-                            selectExternalPending=false;
-                            player.setTrackSelectionParameters(player.getTrackSelectionParameters().buildUpon().clearOverridesOfType(C.TRACK_TYPE_TEXT)
-                                .setTrackTypeDisabled(C.TRACK_TYPE_TEXT,false).addOverride(new TrackSelectionOverride(group.getMediaTrackGroup(),i)).build());
-                        }
-                    }
-                }
+                applySelectedExternal(tracks);
                 updateTrackLabels();collectAudio(tracks);
             }
             @Override public void onCues(androidx.media3.common.text.CueGroup cueGroup){if(subtitles!=null)subtitles.show(cueGroup.cues);}
             @Override public void onPlayerError(PlaybackException error){
-                if(recoverExternalSubtitle())return;
+                if(subtitleCaused(error)&&recoverExternalSubtitle())return;
                 android.util.Log.w("FlixTownPlayer","Playback failed: "+error.getErrorCodeName()+" "+Logs.safe(error));
                 hideNow();
                 // Connection problems (including a stream that timed out) are not a format problem.
@@ -444,10 +504,8 @@ public class PlayerActivity extends Activity {
             }
         });
         if(watchCoverage!=null)watchCoverage.discontinuity();
-        player.setMediaItem(MediaItem.fromUri(url));loadIntro();loadExternalSubtitles();
-        if(position>0)player.seekTo(position);
         player.setPlayWhenReady(reportRestartReady==null?resumeAsked:reportRestartReady);reportRestartReady=null;
-        player.prepare();
+        openCurrent(position>0?position:0);
         if(!resumeAsked)askResume();
         handler.post(progress);
     }
@@ -498,6 +556,21 @@ public class PlayerActivity extends Activity {
 
     /** The server's HTTP answer behind a playback error, or 0 when there was none. */
     @androidx.annotation.OptIn(markerClass=androidx.media3.common.util.UnstableApi.class)
+    /**
+     * Whether a player error should drop the sidecars: a chosen external subtitle (as before), a failed request to the
+     * subtitle route, or a parsing error while sidecars are attached. Video network errors keep the normal recovery.
+     */
+    private boolean subtitleCaused(PlaybackException error){
+        if(selectedExternal!=null)return true;
+        if(attachedExternal.isEmpty())return false;
+        for(Throwable c=error;c!=null;c=c.getCause())
+            if(c instanceof androidx.media3.datasource.HttpDataSource.HttpDataSourceException){
+                android.net.Uri u=((androidx.media3.datasource.HttpDataSource.HttpDataSourceException)c).dataSpec.uri;
+                if(u!=null&&u.getPath()!=null&&u.getPath().contains("/api/subtitles/"))return true;
+            }
+        return error.errorCode>=PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED
+            &&error.errorCode<=PlaybackException.ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED;
+    }
     private static int httpStatus(Throwable error){
         for(Throwable c=error;c!=null;c=c.getCause())
             if(c instanceof androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException)
@@ -515,7 +588,7 @@ public class PlayerActivity extends Activity {
         android.util.Log.i("FlixTownPlayer","Trying the "+next+" file after "+current+" failed ("+lastPlayerError+")");
         url=StreamFallback.withType(url,next);resetRecovery();
         if(watchCoverage!=null)watchCoverage.discontinuity();
-        player.setMediaItem(MediaItem.fromUri(url),at);player.prepare();player.setPlayWhenReady(ready);
+        player.setMediaItem(mediaItem(url),at);player.prepare();player.setPlayWhenReady(ready);
         return true;
     }
     private void resetTitleFailures(){triedTypes.clear();autoReported.clear();lastHttpStatus=0;}
@@ -825,7 +898,12 @@ public class PlayerActivity extends Activity {
             for(int i=0;i<group.length;i++){
                 number++;
                 Format f=group.getTrackFormat(i);
-                if(type==C.TRACK_TYPE_TEXT&&f.id!=null&&f.id.startsWith(ExternalSubtitles.ID_PREFIX))continue;
+                if(type==C.TRACK_TYPE_TEXT&&f.id!=null&&f.id.startsWith(ExternalSubtitles.ID_PREFIX)){
+                    // An attached sidecar the player picked by itself (subtitles on, preferred language): show it as chosen.
+                    if(group.isTrackSelected(i)&&selectedExternal==null){String name=f.id.substring(ExternalSubtitles.ID_PREFIX.length());
+                        for(ExternalSubtitles.Track t:externalTracks)if(t.name.equals(name))selectedExternal=t;}
+                    continue;
+                }
                 String label=trackLabel(f,type,number);
                 if(!group.isTrackSupported(i))label+=" — not supported on this TV";
                 else if(group.isTrackSelected(i) && !anySelected){selected=labels.size();anySelected=true;}
@@ -850,7 +928,7 @@ public class PlayerActivity extends Activity {
             if(player==null||indexes.get(index)==-3)return;
             ExternalSubtitles.Track external=listedExternal.get(index);
             if(external!=null){selectExternalSubtitle(external);return;}
-            if(type==C.TRACK_TYPE_TEXT)selectExternalPending=false;
+            if(type==C.TRACK_TYPE_TEXT){selectExternalPending=false;selectedExternal=null;}
             Tracks.Group group=groups.get(index);
             if(group!=null && !group.isTrackSupported(indexes.get(index))){
                 flash("That audio format can't be played on this TV");return;}
@@ -1125,7 +1203,7 @@ public class PlayerActivity extends Activity {
         subtitle=nextSubtitle;nextSubtitle="";showSubtitle();
         queueFollowingEpisode();
         if(watchCoverage!=null)watchCoverage.discontinuity();
-        player.setMediaItem(MediaItem.fromUri(url));loadIntro();loadExternalSubtitles();player.prepare();player.play();
+        player.play();openCurrent(0);
     }
     private void syncEpisodeNeighbors(){
         EpisodeNavigation.Episode next=episodeNavigation.adjacent(1);
@@ -1162,7 +1240,7 @@ public class PlayerActivity extends Activity {
         // Persist the selected episode immediately, even if Back is pressed before the 15-second save threshold.
         Catalog.selectEpisode(this,contentId,episodeId,episodeExt,nextEpisodeId,nextEpisodeExt,subtitle);
         if(watchCoverage!=null)watchCoverage.discontinuity();
-        player.setMediaItem(MediaItem.fromUri(url));loadIntro();loadExternalSubtitles();player.prepare();player.setPlayWhenReady(keepPlaying);
+        player.setPlayWhenReady(keepPlaying);openCurrent(0);
         if(manual){View focus=direction<0?previousButton:nextButton;showControls(focus!=null&&focus.isEnabled()?focus:playButton);}
     }
     /** After moving on to the next episode: the one after it becomes "next" (Up next card, autoplay, Continue Watching). */
